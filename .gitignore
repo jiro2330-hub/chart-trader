@@ -1,0 +1,9 @@
+# 키·작업 파일 (올리지 않음)
+.env
+*.key
+_to_delete/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
