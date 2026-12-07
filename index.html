@@ -205,13 +205,13 @@
          [SCREEN 1] 로비: 프로필·레벨 · 이어하기 · 오늘의 차트 · 퀘스트 · 모드 · 내 기록 탭
          ===================================================================== -->
     <div id="lobbyScreen" class="flex-1 flex flex-col h-full bg-[#f4f5f7] overflow-hidden">
-      <main id="lobbyMain" class="flex-1 overflow-y-auto no-scrollbar">
-        <!-- 히어로: 브랜드 · 닉네임 · 티어 · 연속 · 레벨 -->
-        <section class="lobby-hero safe-top-pad px-5 pb-9 text-white">
+      <!-- 히어로(고정): 브랜드 · 닉네임 · 레벨 버튼 · 티어 · 연속 · 자산 -->
+      <section id="lobbyHero" class="lobby-hero shrink-0 relative z-10 safe-top-pad px-5 pb-6 text-white shadow-lg shadow-blue-900/10">
           <div class="relative z-[1] flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <span class="w-8 h-8 rounded-[10px] bg-white/15 flex items-center justify-center text-base">📈</span>
+              <img src="assets/icons/icon-192.png" alt="" class="w-8 h-8 rounded-[10px] shadow-sm ring-1 ring-white/30" />
               <span class="text-[0.9375rem] font-extrabold tracking-tight">차트 트레이더</span>
+              <button id="levelChip" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white text-[#1d3fc4] text-[0.75rem] font-extrabold shadow-sm cursor-pointer">Lv.<span id="levelChipNum" class="font-mono-num">1</span><span class="text-[#1d3fc4]/50">›</span></button>
             </div>
             <div class="flex items-center gap-1.5">
               <span id="streakBox" class="px-2.5 py-1 rounded-full bg-white/15 flex items-center gap-1 text-xs font-extrabold"></span>
@@ -227,18 +227,10 @@
             </div>
             <div id="heroAsset" class="shrink-0 text-right"></div>
           </div>
-          <div class="relative z-[1] mt-4 rounded-[18px] bg-white/10 border border-white/15 p-3.5 backdrop-blur">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-extrabold text-[0.875rem]">Lv.<span id="levelLabel" class="font-mono-num">1</span></span>
-              <span id="xpText" class="font-mono-num font-semibold text-white/80">0 / 100 XP</span>
-            </div>
-            <div class="mt-2 h-2 rounded-full bg-white/15 overflow-hidden">
-              <div id="xpBar" class="h-full rounded-full bg-gradient-to-r from-[#8ee3ff] to-white transition-all duration-700" style="width:0%"></div>
-            </div>
-          </div>
-        </section>
+      </section>
+      <main id="lobbyMain" class="flex-1 overflow-y-auto no-scrollbar">
 
-        <div class="relative px-4 -mt-5 pb-8 space-y-3 stagger">
+        <div class="relative px-4 pt-4 pb-8 space-y-3 stagger">
           <!-- 이어하기 -->
           <div id="continueCard" class="hidden card p-4 ring-2 ring-[#3182f6]"></div>
 
@@ -779,6 +771,28 @@
           <button id="styleCloseBtn" class="w-8 h-8 rounded-full bg-[#f2f4f6] text-[#4e5968] text-sm font-bold cursor-pointer">✕</button>
         </div>
         <div id="styleBody" class="flex-1 overflow-y-auto px-5 pb-6 safe-bottom-pad"></div>
+      </div>
+    </div>
+
+    <!-- 레벨 상태 창 -->
+    <div id="levelModal" class="hidden fixed inset-0 z-[56] flex items-center justify-center p-5">
+      <div data-lv-close class="absolute inset-0 bg-black/55"></div>
+      <div class="relative w-full max-w-[340px] bg-white rounded-[24px] p-5 shadow-2xl animate-pop">
+        <div class="flex items-center justify-between">
+          <span class="text-[1.0625rem] font-extrabold text-[#191f28]">내 레벨</span>
+          <button data-lv-close class="w-8 h-8 rounded-full bg-[#f2f4f6] text-[#6b7684] text-sm font-bold cursor-pointer">✕</button>
+        </div>
+        <div class="mt-3 rounded-[18px] bg-gradient-to-br from-[#3f8bff] to-[#1d3fc4] text-white p-4">
+          <div class="flex items-end justify-between">
+            <span class="font-extrabold text-[1.75rem] leading-none">Lv.<span id="levelLabel" class="font-mono-num">1</span></span>
+            <span id="xpText" class="font-mono-num text-xs font-semibold text-white/85">0 / 100 XP</span>
+          </div>
+          <div class="mt-3 h-2.5 rounded-full bg-white/20 overflow-hidden">
+            <div id="xpBar" class="h-full rounded-full bg-gradient-to-r from-[#8ee3ff] to-white transition-all duration-700" style="width:0%"></div>
+          </div>
+          <div id="levelNeed" class="mt-2 text-[0.6875rem] text-white/80"></div>
+        </div>
+        <div id="levelBody" class="mt-3 text-xs"></div>
       </div>
     </div>
 
@@ -4787,6 +4801,7 @@
         });
         const home = this.lobbyTab === 'home';
         document.getElementById('lobbyMain').classList.toggle('hidden', !home);
+        document.getElementById('lobbyHero').classList.toggle('hidden', !home);
         document.getElementById('lobbyPage').classList.toggle('hidden', home);
         if (home) return;
         document.getElementById('lobbyPageTitle').textContent = { pnl: '손익', rank: '랭킹', stats: '내 기록' }[this.lobbyTab] || '';
@@ -4857,6 +4872,42 @@
         document.getElementById('levelLabel').textContent = lv.max ? '100 MAX' : lv.level;
         document.getElementById('xpText').textContent = lv.max ? `누적 ${(this.profile.data.xp || 0).toLocaleString()} XP` : `${lv.into.toLocaleString()} / ${lv.need.toLocaleString()} XP`;
         document.getElementById('xpBar').style.width = lv.max ? '100%' : `${Math.min(100, (lv.into / lv.need) * 100)}%`;
+        const chip = document.getElementById('levelChipNum');
+        if (chip) chip.textContent = lv.max ? '100 MAX' : lv.level;
+        const need = document.getElementById('levelNeed');
+        if (need) need.textContent = lv.max ? '최고 레벨에 도달했어요' : `다음 레벨까지 ${(lv.need - lv.into).toLocaleString()} XP · 최고 Lv.100`;
+      }
+
+      openLevelModal() {
+        this.renderLevel();
+        const p = this.profile;
+        const lv = levelFromXp(p.data.xp);
+        const rewards = TITLES.map(t => ({ kind: '칭호', name: t.name, cond: t.cond }))
+          .concat(THEMES.map(t => ({ kind: '테마', name: t.name, cond: t.cond })))
+          .map(r => ({ ...r, lv: /^Lv\.(\d+)$/.test(r.cond) ? +r.cond.slice(3) : 0 }))
+          .filter(r => r.lv > 0)
+          .sort((a, b) => a.lv - b.lv);
+        const next = rewards.filter(r => r.lv > lv.level).slice(0, 3);
+        const got = rewards.filter(r => r.lv <= lv.level).length;
+        document.getElementById('levelBody').innerHTML = `
+          <div class="rounded-[14px] bg-[#f9fafb] border border-[#e5e8eb] px-3 divide-y divide-[#eef0f3]">
+            <div class="flex justify-between py-2"><span class="text-[#6b7684] font-bold">누적 XP</span><b class="font-mono-num text-[#191f28]">${(p.data.xp || 0).toLocaleString()} XP</b></div>
+            <div class="flex justify-between py-2"><span class="text-[#6b7684] font-bold">레벨 보상</span><b class="text-[#191f28]">${got} / ${rewards.length}개 받음</b></div>
+          </div>
+          <div class="mt-3 font-extrabold text-[#191f28]">다음 레벨 보상</div>
+          ${next.length ? `<div class="mt-1.5 space-y-1.5">${next.map(r => `
+            <div class="flex items-center justify-between rounded-[12px] bg-[#f5f9ff] px-3 py-2">
+              <span><span class="text-[0.625rem] font-bold text-[#3182f6]">${r.kind}</span> <b class="text-[#191f28]">${r.name}</b></span>
+              <span class="font-mono-num font-extrabold text-[#3182f6]">Lv.${r.lv}</span>
+            </div>`).join('')}</div>` : '<p class="mt-1.5 text-[#8b95a1]">레벨 보상을 모두 받았어요.</p>'}
+          <div class="mt-3 font-extrabold text-[#191f28]">XP 얻는 법</div>
+          <ul class="mt-1.5 space-y-1 text-[#4e5968]">
+            <li>· 종목 마감 30 XP · 수익으로 마감 +20</li>
+            <li>· 초과수익 1%p당 +2 XP (최대 +60)</li>
+            <li>· 퀘스트 완료 30~40 XP · 업적 40 XP</li>
+            <li>· 업다운 퀴즈 10 + 정답 1개당 8 XP</li>
+          </ul>`;
+        document.getElementById('levelModal').classList.remove('hidden');
       }
 
       renderQuests() {
@@ -6539,6 +6590,10 @@
       bindLobbyEvents() {
         document.getElementById('modeScalpBtn').addEventListener('click', () => this.startScalp());
         document.getElementById('titleChip').addEventListener('click', () => this.openStyleModal());
+        document.getElementById('levelChip').addEventListener('click', () => this.openLevelModal());
+        document.getElementById('levelModal').addEventListener('click', (e) => {
+          if (e.target.closest('[data-lv-close]')) document.getElementById('levelModal').classList.add('hidden');
+        });
         document.getElementById('styleCloseBtn').addEventListener('click', () => document.getElementById('styleModal').classList.add('hidden'));
         document.getElementById('styleBackdrop').addEventListener('click', () => document.getElementById('styleModal').classList.add('hidden'));
         document.getElementById('styleBody').addEventListener('click', (e) => {
