@@ -1,5 +1,5 @@
 // 차트 트레이더 서비스 워커 — 한 번 연 뒤에는 인터넷 없이도 실행
-const CORE = 'ct-core-v5';          // 게임 화면을 고쳐 올릴 때 이 숫자를 올리면 새 버전으로 바뀜
+const CORE = 'ct-core-v13';          // 게임 화면을 고쳐 올릴 때 이 숫자를 올리면 새 버전으로 바뀜
 const DATA = 'ct-data-20261118-k1000';    // 주가 데이터 기준일 (tools/build_game_data.py 가 자동으로 바꿈)
 const CORE_FILES = [
   './', './index.html', './manifest.webmanifest',
