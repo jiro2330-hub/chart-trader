@@ -237,7 +237,7 @@
           <!-- 이어하기 -->
           <div id="continueCard" class="hidden card p-4 ring-2 ring-[#3182f6]"></div>
 
-<!-- 메인 게임 (월간 자산 경쟁) -->
+<!-- 메인 게임 (주간 자산 불리기) -->
           <div id="mainCard" class="card overflow-hidden"></div>
 
           <!-- 추가 입금 -->
@@ -269,6 +269,7 @@
           </div>
 
           <p class="text-center text-[0.625rem] text-[#b0b8c1] pt-1">코스피·코스닥 1,000종목 · 공공데이터포털 금융위원회 주식시세정보 · 실제 투자 권유가 아니에요</p>
+          <div id="homeBanner" class="hidden pt-2" style="width:100%"></div>
         </div>
       </main>
       <!-- 하단 탭 화면: 손익 · 랭킹 · 내 기록 -->
@@ -359,7 +360,7 @@
               <div class="flex items-center gap-2 text-[11px] text-[#6b7684] font-mono-num mt-0.5">
                 <span id="currentDateLabel">09:00</span>
                 <span class="text-[#d1d6db]">|</span>
-                <span id="dayProgressLabel" class="font-bold text-[#3182f6]">1/60일</span>
+                <span id="dayProgressLabel" class="font-bold text-[#3182f6]">1/30일</span>
               </div>
             </div>
           </div>
@@ -846,12 +847,13 @@
     <!-- 종목 마감 결과 창 (가운데) -->
     <div id="endModal" class="hidden fixed inset-0 z-[55] flex items-center justify-center p-5">
       <div class="absolute inset-0 bg-black/55"></div>
-      <div class="relative w-full max-w-[360px] bg-white rounded-[24px] p-5 shadow-2xl animate-pop">
+      <div class="relative w-full max-w-[360px] bg-white rounded-[24px] p-5 shadow-2xl animate-pop" style="max-height:92vh;overflow-y:auto">
         <div id="endBody"></div>
         <div class="mt-4 grid grid-cols-2 gap-2">
           <button id="endNextBtn" class="btn-trendy btn-trendy-blue h-12 rounded-[14px] text-white text-sm font-extrabold cursor-pointer transition-opacity disabled:opacity-40">다음 종목 ▶</button>
           <button id="endExitBtn" class="h-12 rounded-[14px] bg-[#f2f4f6] text-[#4e5968] text-sm font-extrabold cursor-pointer transition-opacity disabled:opacity-40">나가기</button>
         </div>
+        <button id="endShareBtn" class="hidden mt-2 w-full h-10 rounded-[12px] bg-[#ebf4ff] text-[#1b64da] text-xs font-extrabold cursor-pointer">💬 친구에게 도전장 보내기</button>
         <button id="endDetailBtn" class="mt-2 w-full py-1.5 text-xs font-bold text-[#6b7684] cursor-pointer disabled:opacity-40">복기 자세히 보기 ›</button>
       </div>
     </div>
@@ -1094,12 +1096,18 @@
     };
     // 앱인토스 광고 그룹 ID — 콘솔에서 발급받은 보상형 광고 ID로 바꿔 주세요 (지금은 테스트 ID)
     const AD_REWARDED_ID = 'ait-ad-test-rewarded-id';
+    // 홈 하단 배너 광고 그룹 ID (콘솔 발급 후 교체. 테스트 ID로 실제 노출 금지)
+    const AD_BANNER_ID = 'ait-ad-test-banner-id';
+    const APP_DEEPLINK = 'intoss://chart-trader';
+    // 토스 기능 도우미: 실패해도 게임은 그대로 진행
+    function aitHaptic(type) { try { if (IN_TOSS && window.AIT && window.AIT.haptic) window.AIT.haptic(type).catch(() => {}); } catch (e) {} }
+    function aitLog(name, params) { try { if (IN_TOSS && window.AIT && window.AIT.log) window.AIT.log(name, params).catch(() => {}); } catch (e) {} }
     const IN_TOSS = !!window.AIT_ENV;
 
     // 저장소: 토스 안에서는 토스 SDK 저장소(앱을 종료해도 유지)와 브라우저 저장소에 함께 저장.
     // 시작할 때 토스 저장소를 한 번에 읽어 메모리에 두고, 읽기는 동기로 처리한다.
     // 토스 저장소에 아직 없는 값은 브라우저 저장소 값을 그대로 옮긴다(기존 기록 이전).
-    const STORE_KEYS = ['ct_profile_v1', 'ct_main_v1', 'ct_save_v1', 'chart_trader_nick', 'ct_autoexit', 'chart_trader_rankings_v3'];
+    const STORE_KEYS = ['ct_profile_v1', 'ct_main_v1', 'ct_save_v1', 'chart_trader_nick', 'ct_autoexit', 'chart_trader_rankings_v3', 'ct_uid'];
     const KV = {
       mem: {},
       toss: false,
@@ -1149,16 +1157,12 @@
       { icon: '🎯', title: '하루 10종목 + 보너스', text: '하루 기본 10종목을 할 수 있어요.<br/>업다운 퀴즈를 맞히거나 보너스로 더 할 수 있어요.' }
     ];
     const TUT_STEPS = [
-      { t: ['#chartContainer'], text: '실제 주식 차트예요. <b class="kr-up">빨간 봉</b>은 오른 날, <b class="kr-down">파란 봉</b>은 내린 날이에요.' },
-      { t: ['#currentPriceLabel'], pad: 10, text: '지금 가격과 오늘 등락률이에요. 하루는 1분 단위로 실제 시세대로 흘러가요.' },
-      { t: ['#speedBtn'], text: '시간은 멈추지 않고 계속 흘러요. 이 버튼으로 속도를 1·10·30·100배로 바꿀 수 있어요.' },
-      { t: ['#nextDayBtn'], text: '「다음 날」은 오늘을 건너뛰고 다음 거래일로 가요. 마지막 날에는 「마감하기」로 바뀌어요.' },
-      { t: ['#quickBar', '#orderTicket'], act: 'buy', run: true, text: '이제 직접 사 볼까요? 「매수」를 누르고 비율(예: 50%)을 골라 보세요.',
-        textWide: '이제 직접 사 볼까요? 오른쪽 주문 칸에서 비율(예: 50%)을 고르고 「매수」 버튼을 눌러 보세요.' },
-      { t: ['#hudSection'], text: '샀어요! 내 순자산과 보유 주식의 수익이 여기 나와요.' },
-      { t: ['#openOrderSheetBtn'], text: '「호가·주문」에서는 원하는 가격에 거는 지정가 주문, 신용(빌려서 사기), 자동 손절도 쓸 수 있어요.' },
-      { t: ['#quickBar', '#orderTicket'], act: 'sell', run: true, text: '이제 시간이 흘러요. 차트를 보다가 원할 때 「매도」로 팔아 수익을 확정해 보세요.' },
-      { t: [], text: '잘했어요! 이렇게 사고팔며 자산을 불리면 돼요. 연습 판은 30거래일이에요.', end: true }
+      { t: ['#chartContainer'], text: '실제 주식 차트예요. <b class="kr-up">빨간 봉</b>은 오른 날, <b class="kr-down">파란 봉</b>은 내린 날이에요. 시간은 멈추지 않고 흘러요.' },
+      { t: ['#quickBar', '#orderTicket'], act: 'buy', run: true, text: '직접 사 볼까요? 「매수」를 누르고 비율(예: 50%)을 골라 보세요.',
+        textWide: '직접 사 볼까요? 오른쪽 주문 칸에서 비율(예: 50%)을 고르고 「매수」 버튼을 눌러 보세요.' },
+      { t: ['#quickBar', '#orderTicket'], act: 'sell', run: true, text: '샀어요! 수익은 위에 나와요. 차트를 보다가 원할 때 「매도」로 팔아 보세요.' },
+      { t: ['#nextDayBtn'], text: '「다음 날」로 하루를 건너뛰고, 속도 버튼으로 1·10·30·100배를 고를 수 있어요. 「마감」을 누르면 언제든 끝내요.' },
+      { t: [], text: '잘했어요! 지정가·신용·자동 손절은 「호가·주문」에 있어요. 연습 판은 30거래일이에요.', end: true }
     ];
 
     // 도전 코드: CT-종목.시작일.시드.일수 (36진수)
@@ -1495,7 +1499,7 @@
 
     /**
      * ============================================================================
-     * 1-5. 주간 기록 (한국 시간 기준) · 칭호/차트 테마 (AI 라이벌 데이터는 쓰지 않음)
+     * 1-5. 주간 기록 (한국 시간 기준) · 칭호/차트 테마
      * ============================================================================
      */
     const pad2 = (n) => String(n).padStart(2, '0');
@@ -1609,9 +1613,10 @@
     }
 
     const MAIN = {
-      DAYS: 60, BASE: 10, AD_STEP: 2, MAX_ADS: 5, DEPOSIT_AT: 10000000, DEPOSIT: 10000000,
+      DAYS: 60, FIRST: 30, BASE: 10, AD_STEP: 2, MAX_ADS: 5, DEPOSIT_AT: 10000000, DEPOSIT: 10000000,
       GAP: 60, HIST: MIN_HISTORY_DAYS
     };
+    // 메인 판: 먼저 30거래일(FIRST) 플레이 → 끝나면 광고 보고 30일 더(총 DAYS=60) 이어 갈 수 있음. 데이터는 처음부터 60일치 준비.
     // 내 목표: 한 주 +20%(400만 원), 한 달 주간 수익 합계 +50%(1,000만 원) — 2,000만 원 기준
     const WEEK_GOAL = INITIAL_SEED * 0.2;
     const MONTH_GOAL = INITIAL_SEED * 0.5;
@@ -2135,7 +2140,7 @@
         this.mainKey = null;
         this.mainWeek = null;
         this.baseInvested = INITIAL_SEED;
-        this.rankTab = 'month';
+        this.rankTab = 'hof'; // 랭킹 탭 첫 화면: 명예의 전당(토스 랭킹)
         this.pnlMonth = null;
         this.pnlSel = null;
         this.quizInd = { ma: true, bb: false, ichi: false, vol: true, rsi: false, macd: false };
@@ -2152,7 +2157,8 @@
 
         // 게임 모드 · 저장 · 기록 추적 상태
         this.mode = GAME_MODES.main;
-        this.playDays = GAME_MODES.main.days;
+        this.playDays = MAIN.FIRST;
+        this.dataDays = GAME_MODES.main.days;
         this.saveKey = 'ct_save_v1';
         this.lobbyTab = 'home';
         this.histOpen = null;
@@ -2182,7 +2188,7 @@
 
         // 시세 데이터 상태
         this.historyDailyBars = []; // 과거 4년치 일봉 (HISTORY_DAYS)
-        this.minuteBars = [];       // 과거 15거래일 + 플레이 120거래일 1분봉
+        this.minuteBars = [];       // 과거 15거래일 + 플레이 구간(메인 60거래일) 1분봉
         this.playDailyCache = [];   // 플레이 중 지난 거래일 일봉 캐시
         this.currentIndex = HISTORY_MINUTE_COUNT; // minuteBars 상의 현재 1분봉 인덱스
         this.currentPlayDay = 0;    // 0 ~ MAX_PLAY_DAYS-1
@@ -2206,7 +2212,7 @@
         this.orderSide = 'buy';     // 'buy' | 'sell'
         this.fundType = 'cash';     // 'cash' | 'credit'
 
-        // 보조지표 설정 (5/20/60/120, 일목균형표, 거래량, MACD OSC, RSI+Signal 기본 ON)
+        // 보조지표 설정 (5/20/60/120, 거래량, MACD OSC, RSI+Signal 기본 ON · 일목균형표는 기본 OFF, 「지표」에서 켬)
         this.indicators = {
           maList: [
             { type: 'SMA', period: 5, color: '#e68a2e', active: true },
@@ -2215,7 +2221,7 @@
             { type: 'SMA', period: 120, color: '#2e9463', active: true }
           ],
           bb: false,
-          ichimoku: true,
+          ichimoku: false,
           volume: true,
           macdOsc: true,
           macdLine: false,
@@ -2265,7 +2271,7 @@
         this.resizeCanvas();
       }
 
-      showToast(msg) {
+      showToast(msg, ms = 2000) {
         const toastEl = document.getElementById('toastEl');
         const toastMsg = document.getElementById('toastMsg');
         if (!toastEl || !toastMsg) return;
@@ -2276,7 +2282,7 @@
         this.toastTimer = setTimeout(() => {
           toastEl.classList.remove('opacity-100');
           toastEl.classList.add('opacity-0');
-        }, 2000);
+        }, ms);
       }
 
       /**
@@ -2424,6 +2430,11 @@
           : this.mode.key === 'tutorial' ? '연습 판이에요. 기록에는 남지 않아요!'
           : `${this.playDays}거래일 시작! 3초 뒤 장이 시작돼요.`);
         this.beginCountdown();
+        // 첫 메인 판에서만 한 번: 「다음 날」·「마감」 안내 (판이 길게 느껴지지 않도록)
+        if (!resume && mk === 'main' && !this.profile.data.hintSkip) {
+          this.profile.data.hintSkip = true; this.profile.save();
+          setTimeout(() => { if (this.mode && this.mode.key === 'main') this.showToast('💡 「다음 날」로 하루를 건너뛰고, 「마감」으로 언제든 이 종목을 끝낼 수 있어요.', 5000); }, 3800);
+        }
         return true;
       }
 
@@ -2533,9 +2544,11 @@
         if (qty <= 0) { this.showToast(buy ? '살 수 있는 현금이 부족해요' : '팔 수 있는 주식이 없어요'); return; }
         if (buy) {
           this.buyShares(qty, price, credit ? 'credit' : 'cash', credit ? '신용매수' : '현금매수');
+          aitHaptic('tickWeak');
           this.showToast(`⚡ ${credit ? '신용 ' : ''}매수 ${qty.toLocaleString()}주 · ${price.toLocaleString()}원`);
         } else {
           const r = this.sellShares(qty, price, '매도');
+          aitHaptic(r.pnlPct >= 0 ? 'tickMedium' : 'tickWeak');
           this.showToast(`⚡ 매도 ${qty.toLocaleString()}주 · ${r.pnlPct >= 0 ? '+' : ''}${r.pnlPct.toFixed(2)}%${r.combo >= 2 ? ` 🔥${r.combo}연속` : ''}`);
           if (r.combo >= 3) celebrate(0.5);
         }
@@ -2578,12 +2591,12 @@
 
       /**
        * 실제 일봉 데이터로 라운드 구성
-       * - 5년 데이터 중 무작위 시작일을 골라, 그 이전은 과거 차트 / 이후 120거래일은 플레이 구간
+       * - 5년 데이터 중 무작위 시작일을 골라, 그 이전은 과거 차트 / 이후 플레이 일수(메인 60거래일)는 플레이 구간
        * - 1분봉은 각 거래일의 실제 시가·고가·저가·종가·거래량에 정확히 맞도록 재구성
        */
       generateStockData(sd, seed, start) {
         const rng = mulberry32(seed);
-        const days = this.playDays;
+        const days = this.dataDays || this.playDays; // 연장 가능 일수까지 미리 준비
         const histFrom = Math.max(0, start - HISTORY_DAYS);
 
         const makeDaily = (i) => {
@@ -2616,7 +2629,8 @@
 
         this.historyDailyBars = historyBars;
         this.minuteBars = allMinutes;
-        this.playRange = { from: playDays[0].dateStr, to: playDays[days - 1].dateStr };
+        this.playDates = playDays.map(b => b.dateStr);
+        this.playRange = { from: playDays[0].dateStr, to: playDays[Math.min(days, this.playDays) - 1].dateStr };
       }
 
       /**
@@ -2849,11 +2863,41 @@
       /**
        * 시간 진행 (1분봉 n개 전진) 및 날짜 전환(이자 정산 + 익일 시가 반대매매) 처리
        */
+      // 지금 플레이할 수 있는 마지막 분봉(연장 전에는 30일째 15:30)
+      lastPlayIdx() {
+        return Math.min(this.minuteBars.length - 1, HISTORY_MINUTE_COUNT + this.playDays * MINUTES_PER_DAY - 1);
+      }
+
+      // 플레이 마지막 날이 끝났을 때: 메인 판이고 연장 전이면 "광고 보고 30일 더" 제안, 아니면 마감
+      async endOrExtend() {
+        this.stopAutoPlay();
+        const canExtend = this.mode && this.mode.key === 'main' && this.dataDays > this.playDays && !this.roundFinished;
+        if (!canExtend) { this.finishRound(); return; }
+        if (this.extendPending) return;
+        this.extendPending = true;
+        this.updateHUD(); this.renderChart();
+        const more = this.dataDays - this.playDays;
+        const closeBtn = document.getElementById('adCloseBtn');
+        const oldLabel = closeBtn.textContent;
+        closeBtn.textContent = '지금 마감';
+        const ok = await this.showRewardAd(`광고 보고 ${more}거래일 더 하기`,
+          `${this.playDays}거래일이 끝났어요.<br/>같은 종목을 <b>${more}거래일 더</b> 할 수 있어요.<br/>보유 주식·현금은 그대로예요.<br/>「지금 마감」을 누르면 여기서 끝내요.`);
+        closeBtn.textContent = oldLabel;
+        this.extendPending = false;
+        if (!ok || this.roundFinished) { this.finishRound(); return; }
+        this.playDays = this.dataDays;
+        if (this.playDates) this.playRange.to = this.playDates[this.playDays - 1];
+        this.saveGame();
+        this.updateHUD();
+        this.showToast(`${more}거래일 연장! 다음 날부터 이어서 진행해요.`);
+        this.goToNextDay();
+      }
+
       advanceMinutes(steps) {
-        const maxIdx = this.minuteBars.length - 1;
+        if (this.extendPending) return;
+        const maxIdx = this.lastPlayIdx();
         if (this.currentIndex >= maxIdx) {
-          this.stopAutoPlay();
-          this.finishRound();
+          this.endOrExtend();
           return;
         }
 
@@ -2873,9 +2917,8 @@
 
           // 다음날 09:00 진입
           const nextDayOpenIdx = HISTORY_MINUTE_COUNT + (prevDay + 1) * MINUTES_PER_DAY;
-          if (nextDayOpenIdx >= this.minuteBars.length) {
-            this.stopAutoPlay();
-            this.finishRound();
+          if (nextDayOpenIdx > this.lastPlayIdx()) {
+            this.endOrExtend();
             return;
           }
 
@@ -2896,8 +2939,8 @@
 
         if (this.currentIndex >= maxIdx) {
           this.stopAutoPlay();
-          this.showToast(`${this.playDays}거래일이 모두 종료되었습니다!`);
-          this.finishRound();
+          if (!(this.mode && this.mode.key === 'main' && this.dataDays > this.playDays)) this.showToast(`${this.playDays}거래일이 모두 종료되었습니다!`);
+          this.endOrExtend();
         }
       }
 
@@ -2909,8 +2952,8 @@
         // 오늘 남은 장중에 손절·익절가가 닿으면 그 시점에서 멈춤
         if (this.scanAutoExit(this.currentIndex + 1, HISTORY_MINUTE_COUNT + (this.currentPlayDay + 1) * MINUTES_PER_DAY - 1)) return;
         if (this.currentPlayDay >= this.playDays - 1) {
-          this.currentIndex = this.minuteBars.length - 1;
-          this.finishRound();
+          this.currentIndex = this.lastPlayIdx();
+          this.endOrExtend();
           return;
         }
         // 전일 종가 기준 담보비율 평가
@@ -4055,7 +4098,9 @@
         }
         this.readNickname();
         this.mode = GAME_MODES[modeKey];
-        this.playDays = this.mode.days;
+        this.dataDays = this.mode.days;
+        this.playDays = modeKey === 'main' ? MAIN.FIRST : this.mode.days;
+        this.extendPending = false;
         this.mainKey = modeKey === 'main' ? opts.key : null;
         this.mainWeek = modeKey === 'main' ? opts.week : null;
         this.baseInvested = modeKey === 'main' ? opts.invested : INITIAL_SEED;
@@ -4135,6 +4180,7 @@
           v: 2,
           mode: this.mode.key,
           days: this.playDays,
+          dataDays: this.dataDays || this.playDays,
           nick: this.nickname,
           queue: this.stockQueue.map(q => ({ id: q.id, seed: q.seed, start: q.start })),
           roundIdx: between ? this.roundIdx + 1 : this.roundIdx,
@@ -4187,6 +4233,8 @@
         }
         this.mode = GAME_MODES[s.mode];
         this.playDays = s.days;
+        this.dataDays = s.dataDays || s.days; // 옛 저장(60일 판)은 그대로 60일
+        this.extendPending = false;
         this.nickname = s.nick || this.nickname;
         this.stockQueue = queue;
         this.cash = s.cash;
@@ -4513,6 +4561,63 @@
           next.disabled = !canNext;
         }, 1000);
         if ((r.excess > 0 && r.userTrades.length > 0) || r.tierUp) setTimeout(() => celebrate(r.tierUp ? 1.3 : 0.8), 250);
+        // 종목 공개 순간 진동 · 공유 버튼 · 리뷰 요청 · 이벤트 로그
+        aitHaptic(r.tierUp ? 'confetti' : pnl > 0 ? 'success' : 'basicMedium');
+        const canShare = IN_TOSS && !isTut && window.AIT && window.AIT.shareSupported && window.AIT.shareSupported();
+        document.getElementById('endShareBtn').classList.toggle('hidden', !canShare);
+        aitLog('round_end', { mode: this.mode.key, pct: +r.roundPct.toFixed(2), win: pnl > 0 ? 1 : 0, days: r.playedDays });
+        if (isTut) aitLog('tutorial_done', {});
+        this.maybeAskReview(r, pnl);
+      }
+
+      // 리뷰 요청: 3종목 이상 해 본 사람이, 그냥 보유보다 잘한 판을 끝냈을 때만. 세션당 1번 · 14일에 1번.
+      // 노출 여부는 토스가 정하고, 보상·다음 화면과 연결하지 않아요.
+      maybeAskReview(r, pnl) {
+        try {
+          if (!IN_TOSS || this.reviewAsked || this.mode.key === 'tutorial') return;
+          const d = this.profile.data;
+          if ((d.mainCount || 0) < 3 || pnl <= 0 || r.excess <= 0) return;
+          if (Date.now() - (d.reviewAt || 0) < 14 * 86400000) return;
+          this.reviewAsked = true;
+          d.reviewAt = Date.now(); this.profile.save();
+          setTimeout(() => { try { window.AIT.requestReview().catch(() => {}); } catch (e) {} }, 1600);
+        } catch (e) {}
+      }
+
+      // 친구에게 도전장: 토스 공유 링크 + 메시지 공유 시트
+      async shareChallenge() {
+        const r = this.lastResult;
+        if (!r || !IN_TOSS || !window.AIT || !window.AIT.shareSupported()) return;
+        const pct = `${r.roundPct >= 0 ? '+' : ''}${r.roundPct.toFixed(2)}%`;
+        aitLog('share_click', { mode: this.mode.key });
+        try {
+          const link = await window.AIT.createLink(APP_DEEPLINK);
+          const msg = r.roundPct > 0
+            ? `📈 블라인드 차트로 ${this.currentStock.name} 매매해서 ${pct} 벌었어요! 종목 이름 모르고 나보다 잘할 수 있어요? 차트 트레이더에서 도전해 보세요 👉 ${link}`
+            : `📉 블라인드 차트 매매, 생각보다 어렵네요 (${pct}). 종목 이름 모르고 차트만 보고 매매하는 게임이에요. 같이 해 봐요 👉 ${link}`;
+          await window.AIT.sendMessage(msg);
+        } catch (e) {
+          this.showToast('공유를 열지 못했어요. 잠시 뒤 다시 해 주세요.');
+        }
+      }
+
+      // 홈 하단 배너 광고 (토스 앱에서만, 한 번만 붙임 · 실패하면 자리 숨김)
+      initHomeBanner() {
+        if (this.bannerTried || !IN_TOSS) return;
+        this.bannerTried = true;
+        const el = document.getElementById('homeBanner');
+        try {
+          if (!el || !window.AIT || !window.AIT.bannerSupported()) return;
+          const hide = () => el.classList.add('hidden');
+          const attach = () => {
+            try {
+              el.classList.remove('hidden');
+              window.AIT.attachBanner(AD_BANNER_ID, el, { theme: 'light', tone: 'grey', variant: 'card',
+                callbacks: { onNoFill: hide, onAdFailedToRender: hide } });
+            } catch (e) { hide(); }
+          };
+          window.AIT.initBanner({ onInitialized: attach, onInitializationFailed: hide });
+        } catch (e) { el.classList.add('hidden'); }
       }
 
       renderReview() {
@@ -4806,6 +4911,22 @@
           if (!blob) throw new Error('blob');
           const file = new File([blob], `chart-trader-${Date.now()}.png`, { type: 'image/png' });
           const text = `차트 트레이더 ${this.lastResult.roundPct >= 0 ? '+' : ''}${this.lastResult.roundPct.toFixed(2)}%`;
+          if (IN_TOSS) {
+            const save = window.AIT && window.AIT.saveBase64;
+            if (!save || (save.isSupported && !save.isSupported())) {
+              this.showToast('토스 앱을 최신 버전으로 업데이트하면 결과 카드를 저장할 수 있어요');
+              return;
+            }
+            const b64 = await new Promise((res, rej) => {
+              const r = new FileReader();
+              r.onload = () => res(String(r.result).split(',')[1]);
+              r.onerror = rej;
+              r.readAsDataURL(blob);
+            });
+            await save({ data: b64, fileName: file.name, mimeType: 'image/png' });
+            this.showToast('결과 카드 이미지를 휴대폰에 저장했어요.');
+            return;
+          }
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
             await navigator.share({ files: [file], text });
             return;
@@ -4829,7 +4950,7 @@
 
       /**
        * ============================================================================
-       * 10. 로비 (이어하기 · 오늘의 차트 · 모드 · 내 기록/리그/업적/미션 탭)
+       * 10. 로비 (이어하기 · 오늘의 차트 · 모드 · 손익/랭킹/내 기록 탭)
        * ============================================================================
        */
       renderLobby() {
@@ -6112,7 +6233,7 @@
 
       /**
        * ============================================================================
-       * 13. 10일 리그 · 보상형 광고 자리 · AI 라이벌 · 칭호/테마
+       * 13. 주간 메인 게임 · 보상형 광고 자리 · 칭호/테마
        * ============================================================================
        */
       // 진행 중인 메인 종목이 있으면 그 달을 유지(정산 전)
@@ -6247,7 +6368,7 @@
           </div>
           <div class="p-4 space-y-2.5">
             <div class="flex items-center justify-between text-[0.6875rem] font-bold text-[#8b95a1]">
-              <span>오늘 종목 · 1종목 ${MAIN.DAYS}거래일 · ${parts.join(' · ')}</span>
+              <span>오늘 종목 · 1종목 ${MAIN.FIRST}거래일(+광고 ${MAIN.DAYS - MAIN.FIRST}일) · ${parts.join(' · ')}</span>
               <span class="font-mono-num text-[#3182f6]">${done} / ${limit}</span>
             </div>
             <div class="h-2 rounded-full bg-[#f2f4f6] overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-[#3182f6] to-[#7c5cff]" style="width:${Math.min(100, done / Math.max(1, limit) * 100)}%"></div></div>
@@ -6255,7 +6376,7 @@
           </div>`;
       }
 
-      // 추가 입금 카드 (오늘의 퀘스트 위): 자산 1,000만 원 이하일 때 1,000만 원, 횟수 무제한
+      // 추가 입금 카드 (오늘의 퀘스트 위): 자산 1,000만 원 이하일 때만 보임, 광고 1번에 1,000만 원
       renderDepositCard() {
         const el = document.getElementById('depositCard');
         if (!el) return;
@@ -6263,6 +6384,9 @@
         const cur = this.mainCur();
         const low = cur.cash <= MAIN.DEPOSIT_AT;
         const can = low && !save;
+        // 자산이 1,000만 원 이하일 때만 보여요(평소에는 숨김)
+        el.classList.toggle('hidden', !low);
+        if (!low) { el.innerHTML = ''; return; }
         const chip = can
           ? '<span class="px-2 py-0.5 rounded-full bg-[#dcfce7] text-[#15803d] text-[0.6875rem] font-extrabold">지금 가능</span>'
           : save && low
@@ -6283,7 +6407,7 @@
             </div>
           </div>
           <div class="mt-2.5 rounded-[12px] bg-[#f9fafb] px-3 py-2 text-[0.6875rem] text-[#6b7684] leading-relaxed">
-            광고 1번에 <b class="text-[#191f28]">1,000만 원</b> · 횟수 제한 없음 · 이 화면에서만 입금할 수 있어요<br/>
+            광고를 보면 <b class="text-[#191f28]">1,000만 원</b>을 받아요 · 수익금(순위 점수)은 그대로예요<br/>
             ${can ? '자산이 1,000만 원 이하라 지금 입금할 수 있어요.' : save && low ? '진행 중인 종목을 마감하면 입금할 수 있어요.' : `지금 자산 ${fmtKRW(cur.cash)} · 1,000만 원 이하로 내려가면 열려요.`}
           </div>
           ${can ? '<button id="mainDepositBtn" class="mt-3 w-full h-11 rounded-[14px] bg-[#16a34a] text-white text-[0.875rem] font-extrabold cursor-pointer">📺 광고 보고 1,000만 원 입금</button>' : ''}`;
@@ -6854,6 +6978,14 @@
         if (open('styleModal')) { hide('styleModal'); return; }
         if (open('resultModal')) { hide('resultModal'); this.showLobby(); return; }
         if (open('endModal')) { document.getElementById('endExitBtn').click(); return; }
+        // 게임 안 창: 열려 있으면 그 창만 닫기
+        if (open('marginCallModal')) { document.getElementById('closeMarginCallBtn').click(); return; }
+        if (open('repayModal')) { document.getElementById('cancelRepayBtn').click(); return; }
+        if (open('indicatorModal')) { document.getElementById('closeIndicatorBtn').click(); return; }
+        if (open('tradeLogModal')) { document.getElementById('closeTradeLogBtn').click(); return; }
+        if (open('orderSheetOverlay')) { document.getElementById('closeOrderSheetBtn').click(); return; }
+        // 업다운 퀴즈 화면 → 로비
+        if (open('quizScreen')) { document.getElementById('quizBackBtn').click(); return; }
         if (!document.getElementById('gameScreen').classList.contains('hidden')) {
           if (this.showBookMobile) { document.getElementById('bookBackBtn').click(); return; }
           this.leaveGame();
@@ -6864,7 +6996,7 @@
       }
 
       showRewardAd(title, desc = '') {
-        if (IN_TOSS) return this.showTossRewardAd(title, desc);
+        if (IN_TOSS) return this.showTossRewardAd(title, desc).then(ok => { if (ok) aitLog('ad_reward', { place: String(title).slice(0, 24) }); return ok; });
         return new Promise(resolve => {
           const modal = document.getElementById('adModal');
           const bar = document.getElementById('adBar');
@@ -7104,6 +7236,7 @@
         });
 
         document.getElementById('shareCardBtn').addEventListener('click', () => this.shareResult());
+        document.getElementById('endShareBtn').addEventListener('click', () => this.shareChallenge());
 
         // 앱이 백그라운드로 가거나 닫힐 때 저장
         const persist = () => { if (!document.getElementById('gameScreen').classList.contains('hidden')) this.saveGame(); };
@@ -7426,11 +7559,31 @@
       }
     }
 
+    // 토스 사용자 식별키(hash): 서버·동의 없이 같은 사용자면 기기를 바꿔도 같은 값. 받아서 저장만 해요.
+    // 실패하거나 지원하지 않는 앱 버전이면 조용히 넘어가요(게임 진행에는 영향 없음). 한 번만 시도.
+    let userKeyTried = false;
+    async function loadUserKey() {
+      if (!IN_TOSS || userKeyTried) return;
+      userKeyTried = true;
+      try {
+        const fn = window.AIT && window.AIT.getUserKey;
+        if (!fn) return;
+        const r = await Promise.race([fn(), new Promise(res => setTimeout(() => res(null), 5000))]);
+        const hash = r && typeof r === 'object' ? r.hash : null;
+        if (hash && KV.getItem('ct_uid') !== hash) KV.setItem('ct_uid', hash);
+      } catch (e) {}
+    }
+
     let appBooting = false;
     function initChartTraderApp() {
       if (window.chartTraderApp || appBooting) return;
       appBooting = true;
-      const boot = () => { if (!window.chartTraderApp) window.chartTraderApp = new ChartTraderApp(); };
+      const boot = () => {
+        if (!window.chartTraderApp) window.chartTraderApp = new ChartTraderApp();
+        loadUserKey();
+        aitLog('app_open', {});
+        setTimeout(() => { try { window.chartTraderApp.initHomeBanner(); } catch (e) {} }, 1500);
+      };
       KV.hydrate().then(boot, boot);
     }
 
