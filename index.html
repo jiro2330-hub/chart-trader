@@ -263,7 +263,7 @@
             <button id="modeUpDownBtn" class="tap card text-left p-4 cursor-pointer">
               <div class="icon-tile w-11 h-11 text-xl bg-gradient-to-br from-[#5eead4] to-[#0ea5a4] shadow-md shadow-teal-500/25">🎯</div>
               <div class="mt-3 text-[0.9375rem] font-extrabold text-[#191f28]">업다운 퀴즈</div>
-              <div class="text-[0.6875rem] text-[#8b95a1] mt-0.5 leading-snug">10문제 · 8개 이상 맞히면 종목 +1</div>
+              <div class="text-[0.6875rem] text-[#8b95a1] mt-0.5 leading-snug">하루 1번 · 8개 +1 · 9개 +2 · 10개 +3종목</div>
               <div id="upDownBest" class="text-[0.6875rem] font-bold text-[#0f9488] mt-1">최고 0/10</div>
             </button>
           </div>
@@ -1154,7 +1154,7 @@
     const TUT_INTRO = [
       { icon: '📈', title: '진짜 차트로 하는 매매 게임', text: 'KOSPI·KOSDAQ 1,000종목의 실제 주가로 사고팔아요.<br/>종목 이름은 끝날 때 공개돼요.' },
       { icon: '🏆', title: '매주 2,000만 원으로 도전', text: '매주 월요일 2,000만 원으로 새로 시작해요.<br/>한 주 동안 얼마나 불리는지 도전해요. 목표는 +20%예요.' },
-      { icon: '🎯', title: '하루 10종목 + 보너스', text: '하루 기본 10종목을 할 수 있어요.<br/>업다운 퀴즈를 맞히거나 보너스로 더 할 수 있어요.' }
+      { icon: '🎯', title: '하루 2종목 + 보너스', text: '하루 기본 2종목(첫날은 3종목)을 할 수 있어요.<br/>광고를 보거나 업다운 퀴즈를 맞히면 더 할 수 있어요.' }
     ];
     const TUT_STEPS = [
       { t: ['#chartContainer'], text: '실제 주식 차트예요. <b class="kr-up">빨간 봉</b>은 오른 날, <b class="kr-down">파란 봉</b>은 내린 날이에요. 시간은 멈추지 않고 흘러요.' },
@@ -1613,7 +1613,7 @@
     }
 
     const MAIN = {
-      DAYS: 60, FIRST: 30, BASE: 10, AD_STEP: 2, MAX_ADS: 5, DEPOSIT_AT: 10000000, DEPOSIT: 10000000,
+      DAYS: 60, FIRST: 30, BASE: 2, BASE_FIRST: 3, AD_STEP: 2, MAX_ADS: 5, DEPOSIT_AT: 10000000, DEPOSIT: 10000000,
       GAP: 60, HIST: MIN_HISTORY_DAYS
     };
     // 메인 판: 먼저 30거래일(FIRST) 플레이 → 끝나면 광고 보고 30일 더(총 DAYS=60) 이어 갈 수 있음. 데이터는 처음부터 60일치 준비.
@@ -1697,20 +1697,32 @@
       }
       dayOf(cur, key) { return cur.days[key] || null; }
       day(cur, key) {
-        if (!cur.days[key]) cur.days[key] = { done: 0, ads: 0, q8: false, q10: false };
+        if (!cur.days[key]) cur.days[key] = { done: 0, ads: 0, q8: false, q10: false, qz: false, qb: 0 };
         return cur.days[key];
+      }
+      // 하루 기본 종목: 처음 시작한 날 3개, 다음 날부터 2개 (+광고 1번에 2개, 하루 5번 → 최대 12~13개)
+      baseFor(key) {
+        if (!this.data.firstDay) this.data.firstDay = key;
+        return key === this.data.firstDay ? MAIN.BASE_FIRST : MAIN.BASE;
       }
       // 퀴즈 보상은 주가 바뀌어도 그날 기준으로 남김
       limit(cur, key) {
         const d = cur.days[key];
-        if (!d) return MAIN.BASE;
-        return MAIN.BASE + MAIN.AD_STEP * d.ads + (d.q8 ? 1 : 0) + (d.q10 ? 1 : 0);
+        const base = this.baseFor(key);
+        if (!d) return base;
+        return base + MAIN.AD_STEP * d.ads + this.quizBonus(d);
+      }
+      // 퀴즈 보너스: 하루 1번 · 8개 +1, 9개 +2, 10개 +3 (옛 기록은 8개·만점 각 +1)
+      quizBonus(d) {
+        if (!d) return 0;
+        return d.qb != null && (d.qz || d.qb) ? d.qb : (d.q8 ? 1 : 0) + (d.q10 ? 1 : 0);
       }
       recordStock(week, key, equity, rivalRes, info) {
         const cur = this.data.cur;
         if (!cur || cur.week !== week) return null;
         cur.cash = Math.max(0, Math.round(equity));
         const d = this.day(cur, key);
+        this.baseFor(key);
         d.done += 1;
         cur.stocks += 1;
         (this.data.pnl[key] = this.data.pnl[key] || []).push(info);
@@ -4434,9 +4446,7 @@
           if (st >= 7) unlock('daily_7');
         }
 
-        // 사후 최적 타이밍
         const rivalRes = [];
-        const opt = this.optimalTiming(playedDays);
 
         // 메인 게임 · 단타 기록
         let mainInfo = null, scalpInfo = null;
@@ -4506,7 +4516,7 @@
           sells, userTrades, isLast, dailyRecorded,
           tierUp: tierAfter.key !== tierBefore ? tierAfter : null,
           code: '',
-          rivalRes, opt, mainInfo, scalpInfo,
+          rivalRes, mainInfo, scalpInfo,
           mainNext: !!(mainInfo && mainInfo.key === kstKey() && mainInfo.done < mainInfo.limit)
         };
         this.checkCosmeticUnlocks().forEach(m => this.roundUnlocks.push(m));
@@ -4784,25 +4794,6 @@
           ctx.fill();
         });
 
-        // 사후 최적 타이밍 (초록 원)
-        if (r.opt && r.opt.pct > 0) {
-          const mark = (i, p, label, below) => {
-            if (i < from || i > to) return;
-            const cx = x(i), cy = y(p);
-            ctx.strokeStyle = '#16a34a';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.arc(cx, cy, 5, 0, Math.PI * 2);
-            ctx.stroke();
-            ctx.fillStyle = '#16a34a';
-            ctx.font = '800 9.5px "Pretendard Variable", Pretendard, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText(label, cx, below ? Math.min(H - padB + 2, cy + 16) : Math.max(10, cy - 9));
-          };
-          mark(r.opt.buy, sd.l[r.opt.buy], '최적매수', true);
-          mark(r.opt.sell, sd.h[r.opt.sell], '최적매도', false);
-          ctx.lineWidth = 1;
-        }
 
         // 마감 이후 흐름 문장
         const afterEl = document.getElementById('repAfterText');
@@ -5013,7 +5004,7 @@
           ? `최고 <span class="${top.pnl > 0 ? 'kr-up' : top.pnl < 0 ? 'kr-down' : ''}">${fmtKRW(top.pnl, true)} (${fmtPct(top.pct)})</span>` : '기록 없음';
         const qd = this.main.dayOf(cur, kstKey());
         document.getElementById('upDownBest').textContent =
-          `최고 ${this.profile.data.quiz.best || 0}/10 · 오늘 보상 ${qd && qd.q8 ? '✓' : '·'}8 ${qd && qd.q10 ? '✓' : '·'}10`;
+          qd && qd.qz ? `오늘 완료 · 종목 +${this.main.quizBonus(qd)} · 최고 ${this.profile.data.quiz.best || 0}/10` : `오늘 1번 · 최고 ${this.profile.data.quiz.best || 0}/10`;
 
         const t = TITLES.find(x => x.key === this.cosmetic().title) || TITLES[0];
         document.getElementById('titleChipText').textContent = t.name;
@@ -5290,6 +5281,11 @@
        */
       async startQuiz() {
         if (STOCK_POOL.length === 0) return;
+        // 업다운 퀴즈는 하루 1번 (시작하면 그날 기회를 쓴 것으로 봐요 · 다시 뽑기 방지)
+        const qCur = this.mainCur();
+        const qDay = this.main.day(qCur, kstKey());
+        if (qDay.qz) { this.showToast('오늘 퀴즈는 이미 풀었어요. 내일 0시에 다시 열려요.'); return; }
+        qDay.qz = true; qDay.qb = 0; this.main.save();
         this.readNickname();
         this.quiz = { n: 10, idx: 0, correct: 0, answered: false, q: null, marks: [] };
         this.roundUnlocks = [];
@@ -5594,18 +5590,14 @@
         if (qz.correct === qz.n) this.notifyUnlock('ach', 'quiz_perfect');
         this.gainXp(10 + qz.correct * 8);
 
-        // 메인 종목 보상: 8개 이상 +1, 10개 +1 (하루 한 번씩)
+        // 메인 종목 보상 (하루 1번): 8개 +1, 9개 +2, 10개 +3
         const cur = this.mainCur();
         const day = this.main.day(cur, kstKey());
         const rewards = [];
-        if (qz.correct >= 8) {
-          if (!day.q8) { day.q8 = true; rewards.push('🎁 8개 이상 정답 · 오늘 메인 종목 +1'); }
-          else rewards.push('8개 보상은 오늘 이미 받았어요');
-        }
-        if (qz.correct === qz.n) {
-          if (!day.q10) { day.q10 = true; rewards.push('🎁 10문제 만점 · 오늘 메인 종목 +1'); }
-          else rewards.push('만점 보상은 오늘 이미 받았어요');
-        }
+        const bonus = Math.max(0, Math.min(3, qz.correct - 7));
+        day.qz = true; day.qb = bonus;
+        if (bonus > 0) rewards.push(`🎁 ${qz.correct}개 정답 · 오늘 메인 종목 +${bonus}`);
+        else rewards.push('8개부터 보상이 있어요 · 내일 다시 도전해요');
         this.main.save();
 
         const end = document.getElementById('quizEnd');
@@ -5616,13 +5608,12 @@
             <div class="mt-3 text-[0.8125rem] font-bold text-[#8b95a1]">업다운 퀴즈 결과</div>
             <div class="mt-1 font-mono-num text-5xl font-extrabold text-[#191f28]">${qz.correct}<span class="text-2xl text-[#8b95a1]"> / ${qz.n}</span></div>
             ${isBest && qz.correct > 0 ? '<div class="mt-2 inline-block px-3 py-1 rounded-full bg-[#fff8e1] text-[#8a6400] text-xs font-extrabold">🎉 최고 기록 경신!</div>' : `<div class="mt-2 text-xs text-[#8b95a1]">최고 기록 ${p.data.quiz.best || 0} / ${qz.n}</div>`}
-            ${rewards.length ? `<div class="mt-3 space-y-1">${rewards.map(t => `<div class="px-3 py-2 rounded-[12px] ${t.startsWith('🎁') ? 'bg-[#e8f7ee] text-[#15803d]' : 'bg-[#f2f4f6] text-[#6b7684]'} text-xs font-extrabold">${t}</div>`).join('')}</div>` : '<div class="mt-3 text-xs text-[#6b7684]">8개 이상 맞히면 오늘 메인 종목이 1개 늘어나요</div>'}
+            ${rewards.length ? `<div class="mt-3 space-y-1">${rewards.map(t => `<div class="px-3 py-2 rounded-[12px] ${t.startsWith('🎁') ? 'bg-[#e8f7ee] text-[#15803d]' : 'bg-[#f2f4f6] text-[#6b7684]'} text-xs font-extrabold">${t}</div>`).join('')}</div>` : '<div class="mt-3 text-xs text-[#6b7684]">8개 +1 · 9개 +2 · 10개 +3 종목</div>'}
             <div class="mt-4 card p-3"><div class="text-[0.6875rem] text-[#8b95a1]">획득 XP</div><div class="font-mono-num text-lg font-extrabold text-[#3182f6]">+${this.roundXp}</div></div>
             ${this.roundUnlocks.length ? `<div class="mt-3 flex flex-wrap justify-center gap-1.5">${this.roundUnlocks.map(u => `<span class="px-2.5 py-1 rounded-full bg-[#f2f4f6] text-[#333d4b] text-xs font-bold">${u}</span>`).join('')}</div>` : ''}
             <p class="mt-4 text-[0.6875rem] text-[#8b95a1] leading-relaxed">며칠 뒤 주가는 거의 동전 던지기에 가까워요.<br/>8개 이상 맞혔다면 차트 감각이 꽤 좋은 편이에요!</p>
-            <div class="mt-5 grid grid-cols-2 gap-2">
-              <button id="quizLobbyBtn" class="h-12 rounded-[14px] bg-white border border-[#e5e8eb] text-sm font-extrabold text-[#4e5968] cursor-pointer">로비로</button>
-              <button id="quizRetryBtn" class="btn-trendy btn-trendy-blue h-12 rounded-[14px] text-sm font-extrabold text-white cursor-pointer">다시 하기</button>
+            <div class="mt-5">
+              <button id="quizLobbyBtn" class="btn-trendy btn-trendy-blue w-full h-12 rounded-[14px] text-sm font-extrabold text-white cursor-pointer">로비로 · 퀴즈는 내일 다시 열려요</button>
             </div>
           </div>`;
         if (rewards.some(t => t.startsWith('🎁')) || isBest) celebrate(1);
@@ -6328,9 +6319,9 @@
         const profit = this.main.profit(cur);
         const left = weekDaysLeft(cur.week);
         const pcls = profit > 0 ? 'text-[#ff8b90]' : profit < 0 ? 'text-[#85b6ff]' : 'text-white/60';
-        const parts = [`기본 ${MAIN.BASE}`];
+        const parts = [`기본 ${this.main.baseFor(key)}`];
         if (ads) parts.push(`광고 +${ads * MAIN.AD_STEP}`);
-        if (day && (day.q8 || day.q10)) parts.push(`퀴즈 +${(day.q8 ? 1 : 0) + (day.q10 ? 1 : 0)}`);
+        if (day && this.main.quizBonus(day)) parts.push(`퀴즈 +${this.main.quizBonus(day)}`);
         let action = '';
         if (save) {
           action = `<p class="text-xs text-[#6b7684] text-center">진행 중인 ${save.mode === 'main' ? '종목' : '단타'}이 있어요 · 위 <b>이어하기</b>에서 계속하세요</p>`;
@@ -7030,19 +7021,6 @@
       }
 
 
-      // 플레이 구간에서 가장 쌌던 날 저가에 사서 그 뒤 가장 비쌌던 날 고가에 팔았을 때
-      optimalTiming(playedDays) {
-        const sd = this.roundSd, s = this.roundStart, e = s + playedDays - 1;
-        let best = { pct: 0, buy: s, sell: s };
-        let minI = s;
-        for (let j = s; j <= e; j++) {
-          if (sd.l[j] < sd.l[minI]) minI = j;
-          const pct = sd.h[j] / sd.l[minI] - 1;
-          if (pct > best.pct) best = { pct, buy: minI, sell: j };
-        }
-        return best;
-      }
-
       reviewExtraHtml(r) {
         const fmtP = (v, d = 1) => `${v >= 0 ? '+' : ''}${v.toFixed(d)}%`;
         const cc = (v) => (v > 0 ? 'kr-up' : v < 0 ? 'kr-down' : 'text-[#4e5968]');
@@ -7068,17 +7046,6 @@
           parts.push(box(`<div class="font-extrabold text-[#191f28]">⏱️ 단타 타임어택 ${r.scalpInfo.isBest ? '<span class="text-[#e8453c]">· 최고 기록 경신!</span>' : ''}</div>
             <div class="text-[#4e5968]">이번 판 <b class="font-mono-num ${cc(r.endEquity - INITIAL_SEED)}">${fmtKRW(r.endEquity - INITIAL_SEED, true)} (${fmtPct(r.roundPct)})</b></div>
             <div class="text-[#4e5968]">최고 기록 <b class="font-mono-num ${cc(B.pnl)}">${fmtKRW(B.pnl, true)} (${fmtPct(B.pct)})</b></div>`));
-        }
-        if (r.opt && r.opt.pct > 0) {
-          const s = this.roundStart, sd = this.roundSd;
-          const optPct = r.opt.pct * 100;
-          const cap = optPct > 0 ? Math.max(-999, Math.min(100, (r.roundPct / optPct) * 100)) : 0;
-          parts.push(box(`
-            <div class="font-extrabold text-[#191f28]">🎯 사후 최적 타이밍 <span class="text-[#16a34a]">${fmtP(optPct)}</span></div>
-            <div class="text-[#4e5968] leading-relaxed">${r.opt.buy - s + 1}일차 저가 <b class="font-mono-num">${sd.l[r.opt.buy].toLocaleString()}원</b>에 사서
-              ${r.opt.sell - s + 1}일차 고가 <b class="font-mono-num">${sd.h[r.opt.sell].toLocaleString()}원</b>에 팔았다면 가장 많이 벌 수 있었어요.
-              내 수익률은 그중 <b class="${cc(cap)}">${cap.toFixed(0)}%</b>를 잡았어요.</div>
-            <div class="text-[0.625rem] text-[#8b95a1]">복기 차트의 초록 원이 최적 지점이에요 (지나고 나서야 알 수 있는 값)</div>`));
         }
         return parts.join('');
       }
