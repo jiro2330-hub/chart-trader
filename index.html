@@ -153,6 +153,14 @@
       60% { transform: scale(1.03); opacity: 1; }
       100% { transform: scale(1); }
     }
+    /* 종목 이름 공개: 창이 살짝 커졌다가 제자리로 */
+    @keyframes revealBump {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.06); }
+      70% { transform: scale(0.985); }
+      100% { transform: scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) { .end-bump { animation: none !important; } }
     .animate-pop { animation: pop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
     /* ── 태블릿: 게임 화면은 넓게 (차트 + 호가창 나란히) ── */
@@ -263,7 +271,7 @@
             <button id="modeUpDownBtn" class="tap card text-left p-4 cursor-pointer">
               <div class="icon-tile w-11 h-11 text-xl bg-gradient-to-br from-[#5eead4] to-[#0ea5a4] shadow-md shadow-teal-500/25">🎯</div>
               <div class="mt-3 text-[0.9375rem] font-extrabold text-[#191f28]">업다운 퀴즈</div>
-              <div class="text-[0.6875rem] text-[#8b95a1] mt-0.5 leading-snug">하루 1번 · 8개 +1 · 9개 +2 · 10개 +3종목</div>
+              <div class="text-[0.6875rem] text-[#8b95a1] mt-0.5 leading-snug">하루 1번 · 6개 +1 · 8개 +2 · 10개 +3종목</div>
               <div id="upDownBest" class="text-[0.6875rem] font-bold text-[#0f9488] mt-1">최고 0/10</div>
             </button>
           </div>
@@ -847,7 +855,11 @@
     <!-- 종목 마감 결과 창 (가운데) -->
     <div id="endModal" class="hidden fixed inset-0 z-[55] flex items-center justify-center p-5">
       <div class="absolute inset-0 bg-black/55"></div>
-      <div class="relative w-full max-w-[360px] bg-white rounded-[24px] p-5 shadow-2xl animate-pop" style="max-height:92vh;overflow-y:auto">
+      <div id="endCard" class="relative w-full max-w-[360px] bg-white rounded-[24px] p-5 shadow-2xl animate-pop" style="max-height:92vh;overflow-y:auto">
+        <div id="endVeil" class="absolute inset-0 z-10 rounded-[24px] bg-white flex flex-col items-center justify-center text-center">
+          <div class="text-5xl">❓</div>
+          <div class="mt-3 text-xl font-extrabold text-[#191f28]">이 종목은…</div>
+        </div>
         <div id="endBody"></div>
         <div class="mt-4 grid grid-cols-2 gap-2">
           <button id="endNextBtn" class="btn-trendy btn-trendy-blue h-12 rounded-[14px] text-white text-sm font-extrabold cursor-pointer transition-opacity disabled:opacity-40">다음 종목 ▶</button>
@@ -1154,7 +1166,7 @@
     const TUT_INTRO = [
       { icon: '📈', title: '진짜 차트로 하는 매매 게임', text: 'KOSPI·KOSDAQ 1,000종목의 실제 주가로 사고팔아요.<br/>종목 이름은 끝날 때 공개돼요.' },
       { icon: '🏆', title: '매주 2,000만 원으로 도전', text: '매주 월요일 2,000만 원으로 새로 시작해요.<br/>한 주 동안 얼마나 불리는지 도전해요. 목표는 +20%예요.' },
-      { icon: '🎯', title: '하루 2종목 + 보너스', text: '하루 기본 2종목(첫날은 3종목)을 할 수 있어요.<br/>광고를 보거나 업다운 퀴즈를 맞히면 더 할 수 있어요.' }
+      { icon: '🎯', title: '하루 2종목 + 보너스', text: '하루 기본 2종목(첫날은 3종목)을 할 수 있어요.<br/>연속 출석, 업다운 퀴즈, 광고로 더 할 수 있어요.' }
     ];
     const TUT_STEPS = [
       { t: ['#chartContainer'], text: '실제 주식 차트예요. <b class="kr-up">빨간 봉</b>은 오른 날, <b class="kr-down">파란 봉</b>은 내린 날이에요. 시간은 멈추지 않고 흘러요.' },
@@ -1377,11 +1389,11 @@
 
     const QUEST_POOL = [
       { key: 'main_1',       icon: '💰', title: '메인 종목 1개 마감',             goal: 1, xp: 40 },
-      { key: 'main_3',       icon: '🏁', title: '메인 종목 3개 마감',             goal: 3, xp: 60 },
+      { key: 'main_2',       icon: '🏁', title: '메인 종목 2개 마감',             goal: 2, xp: 60 },
       { key: 'profit_sells', icon: '💸', title: '수익 내고 매도 3번',             goal: 3, xp: 40 },
       { key: 'beat_hold',    icon: '🧠', title: '그냥 보유보다 잘하기 1번',       goal: 1, xp: 60 },
       { key: 'quiz_play',    icon: '🎯', title: '업다운 퀴즈 1판',                goal: 1, xp: 30 },
-      { key: 'quiz_8',       icon: '🔮', title: '업다운 퀴즈 8개 이상 맞히기',    goal: 1, xp: 60 },
+      { key: 'quiz_6',       icon: '🔮', title: '업다운 퀴즈 6개 이상 맞히기',    goal: 1, xp: 60 },
       { key: 'scalp_1',      icon: '⏱️', title: '단타 타임어택 1판',              goal: 1, xp: 30 },
       { key: 'signal_buy',   icon: '📐', title: '기술적 신호(RSI·골든크로스 등)에서 매수', goal: 1, xp: 40 }
     ];
@@ -1709,10 +1721,30 @@
       limit(cur, key) {
         const d = cur.days[key];
         const base = this.baseFor(key);
-        if (!d) return base;
-        return base + MAIN.AD_STEP * d.ads + this.quizBonus(d);
+        if (!d) return base + this.attendBonus(key);
+        return base + MAIN.AD_STEP * d.ads + this.quizBonus(d) + this.attendBonus(key);
       }
-      // 퀴즈 보너스: 하루 1번 · 8개 +1, 9개 +2, 10개 +3 (옛 기록은 8개·만점 각 +1)
+      // 연속 출석: 들어오기만 하면 하루로 셈. 7일 한 묶음에서 3일째 +1종목, 7일째 +2종목 (그날만)
+      attendReward(n) {
+        const c = ((n - 1) % 7) + 1;
+        return c === 3 ? 1 : c === 7 ? 2 : 0;
+      }
+      attendDays() { return this.data.attend ? this.data.attend.n : 0; }
+      attendBonus(key) {
+        const at = this.data.attend;
+        return at && at.last === key ? this.attendReward(at.n) : 0;
+      }
+      // 오늘 첫 방문이면 출석 처리하고 받은 보너스 종목 수를 돌려줌 (이미 처리했으면 0)
+      checkAttend(seedDays = 0) {
+        const today = kstKey();
+        const at = this.data.attend;
+        if (at && at.last === today) return 0;
+        const n = !at ? seedDays + 1 : at.last === kstKey(-1) ? at.n + 1 : 1;
+        this.data.attend = { last: today, n };
+        this.save();
+        return this.attendReward(n);
+      }
+      // 퀴즈 보너스: 하루 1번 · 6개 +1, 8개 +2, 10개 +3 (옛 기록은 8개·만점 각 +1)
       quizBonus(d) {
         if (!d) return 0;
         return d.qb != null && (d.qz || d.qb) ? d.qb : (d.q8 ? 1 : 0) + (d.q10 ? 1 : 0);
@@ -4473,7 +4505,7 @@
               .forEach(([v, k]) => { if (skill >= v) unlock(k); });
           }
           this.bumpQuest('main_1');
-          this.bumpQuest('main_3');
+          this.bumpQuest('main_2');
           if (mainInfo) this.lbSubmit(mainInfo.profit);
         }
         if (this.mode.key === 'scalp') {
@@ -4541,43 +4573,83 @@
             <div class="flex justify-between"><span class="text-[#8b95a1]">이번 주 자산</span><b class="font-mono-num">${fmtKRW(M.cash)}</b></div>
             <div class="flex justify-between"><span class="text-[#8b95a1]">이번 주 수익금</span><b class="font-mono-num ${cc(M.profit)}">${fmtKRW(M.profit, true)} (${fmtPct(M.profit / INITIAL_SEED * 100)})</b></div>`
           : S ? `<div class="flex justify-between"><span class="text-[#8b95a1]">단타 최고</span><b class="font-mono-num ${cc(S.best.pnl)}">${fmtKRW(S.best.pnl, true)} (${fmtPct(S.best.pct)})</b></div>` : '';
+        // 쉬운 말 한 줄: 그냥 들고 있었을 때와 비교 (손실이어도 더 잘했으면 칭찬)
+        const traded = r.userTrades.length > 0;
+        const gap = Math.abs(r.excess).toFixed(1);
+        const better = traded && r.excess >= 0.05, worse = traded && r.excess <= -0.05;
+        const face = pnl > 0 ? '🎉' : better ? '👍' : pnl < 0 ? '😮‍💨' : '🙂';
+        const verdict = better ? `그냥 들고 있었을 때보다 ${gap}%p 더 잘했어요!`
+          : !traded ? (r.holdPct < 0 ? `쉬길 잘했어요. 들고 있었다면 ${fmtPct(r.holdPct)}였어요` : '이번 종목은 매매하지 않았어요')
+          : worse ? (pnl > 0 ? `수익을 냈어요! 들고 있었다면 ${gap}%p 더 벌었어요` : `들고 있었을 때보다 ${gap}%p 아쉬웠어요`)
+          : '그냥 들고 있었을 때와 비슷해요';
+        const good = better || (!traded && r.holdPct < 0);
+        // 오늘 마지막 종목이면 다음에 할 일 안내
+        const todayDone = !!M && !r.mainNext && M.key === kstKey();
+        const nextDay = todayDone ? this.main.attendDays() + 1 : 0;
+        const gift = todayDone ? this.main.attendReward(nextDay) : 0;
+        const dayRec = todayDone ? this.main.dayOf(this.main.current(true), M.key) : null;
+        const tomorrow = todayDone ? `
+          <div class="mt-2.5 rounded-[12px] bg-[#ebf4ff] px-3 py-2 text-[0.75rem] font-bold leading-relaxed text-[#1b64da] text-center">오늘 종목을 모두 끝냈어요<br/>내일 ${MAIN.BASE + gift}종목이 새로 열려요 · 🔥 ${nextDay}일 연속${gift ? ` 보너스 +${gift}` : ''}${dayRec && !dayRec.qz ? '<br/>업다운 퀴즈를 풀면 오늘 최대 3종목 더' : ''}</div>` : '';
         document.getElementById('endBody').innerHTML = `
           <div class="text-center">
-            <div class="text-3xl">${pnl > 0 ? '🎉' : pnl < 0 ? '😮‍💨' : '🙂'}</div>
+            <div id="endFace" class="text-3xl">${face}</div>
             <div class="mt-1 text-[0.6875rem] font-bold text-[#8b95a1]">${this.mode.key === 'scalp' ? '단타 타임어택 마감' : this.mode.key === 'tutorial' ? '연습 판 마감 · 기록에 남지 않아요' : '종목 마감'}</div>
-            <div class="mt-1 text-xl font-extrabold text-[#191f28]">${this.currentStock.name}</div>
+            <div id="endName" class="mt-1 text-xl font-extrabold text-[#191f28]">${this.currentStock.name}</div>
             <div class="text-xs text-[#8b95a1] mt-0.5">${this.currentStock.market} · ${ymd(this.playRange.from)} ~ ${ymd(this.playRange.to)}</div>
             <div class="mt-3 font-mono-num text-[1.75rem] font-extrabold leading-tight ${cc(pnl)}">${fmtKRW(pnl, true)}</div>
             <div class="font-mono-num text-base font-extrabold ${cc(r.roundPct)}">${fmtPct(r.roundPct)}</div>
+            <div id="endVerdict" class="mt-2 rounded-[12px] px-3 py-2 text-[0.8125rem] font-extrabold ${good ? 'bg-[#e8f7ee] text-[#15803d]' : 'bg-[#f2f4f6] text-[#4e5968]'}">${verdict}</div>
           </div>
           <div class="mt-3 rounded-[14px] bg-[#f9fafb] border border-[#e5e8eb] p-3 text-xs space-y-1.5">
-            <div class="flex justify-between"><span class="text-[#8b95a1]">그냥 보유</span><b class="font-mono-num ${cc(r.holdPct)}">${fmtPct(r.holdPct)}</b></div>
-            <div class="flex justify-between"><span class="text-[#8b95a1]">초과수익</span><b class="font-mono-num ${cc(r.excess)}">${r.excess >= 0 ? '+' : ''}${r.excess.toFixed(1)}%p</b></div>
+            <div class="flex justify-between"><span class="text-[#8b95a1]">그냥 들고 있었다면</span><b class="font-mono-num ${cc(r.holdPct)}">${fmtPct(r.holdPct)}</b></div>
+            <div class="flex justify-between"><span class="text-[#8b95a1]">들고 있었을 때와 차이</span><b class="font-mono-num ${cc(r.excess)}">${r.excess >= 0 ? '+' : ''}${r.excess.toFixed(1)}%p</b></div>
             <div class="flex justify-between"><span class="text-[#8b95a1]">매매 횟수</span><b class="font-mono-num">${r.userTrades.length}회</b></div>
             ${extra}
           </div>
           ${this.mode.key === 'tutorial' ? '<div class="mt-2.5 rounded-[12px] bg-[#ebf4ff] px-3 py-2 text-[0.75rem] font-bold leading-relaxed text-[#1b64da]">끝나면 이렇게 종목 이름이 공개되고, 그냥 들고 있었을 때보다 잘했는지 보여 줘요. 이제 진짜 게임을 시작해 볼까요?</div>' : ''}
-          ${unlocks.length ? `<div class="mt-2.5 flex flex-wrap gap-1 justify-center">${unlocks.slice(0, 4).map(u => `<span class="px-2 py-0.5 rounded-full bg-[#fff8e1] text-[#8a6400] text-[0.6875rem] font-bold">${u}</span>`).join('')}</div>` : ''}`;
+          ${unlocks.length ? `<div class="mt-2.5 flex flex-wrap gap-1 justify-center">${unlocks.slice(0, 4).map(u => `<span class="px-2 py-0.5 rounded-full bg-[#fff8e1] text-[#8a6400] text-[0.6875rem] font-bold">${u}</span>`).join('')}</div>` : ''}${tomorrow}`;
         const next = document.getElementById('endNextBtn');
         const isTut = this.mode.key === 'tutorial';
-        const canNext = isTut || this.mode.key === 'scalp' || r.mainNext;
-        next.textContent = isTut ? '진짜 게임 시작 ▶' : this.mode.key === 'scalp' ? '한 판 더 ▶' : r.mainNext ? `다음 종목 ▶ (${M.done + 1}/${M.limit})` : '오늘 종목 완료';
+        const newDay = !!M && M.key !== kstKey();              // 하는 동안 자정이 지남 → 새 날 종목으로
+        this.endAdMore = todayDone && (!dayRec || dayRec.ads < MAIN.MAX_ADS);
+        const canNext = isTut || this.mode.key === 'scalp' || r.mainNext || newDay || this.endAdMore;
+        next.textContent = isTut ? '진짜 게임 시작 ▶' : this.mode.key === 'scalp' ? '한 판 더 ▶' : r.mainNext ? `다음 종목 ▶ (${M.done + 1}/${M.limit})` : newDay ? '새로 열린 종목 하기 ▶' : this.endAdMore ? '📺 광고 보고 2종목 더' : '오늘 종목 완료';
         const btns = ['endNextBtn', 'endExitBtn', 'endDetailBtn'].map(id => document.getElementById(id));
         btns.forEach(b => { b.disabled = true; });
         document.getElementById('endModal').classList.remove('hidden');
+        // 종목 이름 공개: 1초쯤 뜸 들인 뒤 이름 → 결과. 수익이면 창이 살짝 커졌다 돌아오고 진동 (폭죽 없음)
+        const card = document.getElementById('endCard');
+        const veil = document.getElementById('endVeil');
+        veil.classList.remove('hidden');
+        card.scrollTop = 0;
+        card.classList.remove('end-bump');
+        card.style.animation = '';
+        this.endReveal = () => {
+          if (!this.endReveal) return;
+          this.endReveal = null;
+          clearTimeout(this.endRevealTimer);
+          veil.classList.add('hidden');
+          if (pnl > 0) {
+            card.classList.add('end-bump');
+            card.style.animation = 'revealBump 0.5s ease-out';
+            aitHaptic('success');
+          }
+          clearTimeout(this.endLockTimer);
+          this.endLockTimer = setTimeout(() => {
+            btns.forEach(b => { b.disabled = false; });
+            next.disabled = !canNext;
+          }, 500);
+        };
+        this.endShownAt = Date.now();
         clearTimeout(this.endLockTimer);
-        this.endLockTimer = setTimeout(() => {
-          btns.forEach(b => { b.disabled = false; });
-          next.disabled = !canNext;
-        }, 1000);
-        if ((r.excess > 0 && r.userTrades.length > 0) || r.tierUp) setTimeout(() => celebrate(r.tierUp ? 1.3 : 0.8), 250);
-        // 종목 공개 순간 진동 · 공유 버튼 · 리뷰 요청 · 이벤트 로그
-        aitHaptic(r.tierUp ? 'confetti' : pnl > 0 ? 'success' : 'basicMedium');
+        clearTimeout(this.endRevealTimer);
+        this.endRevealTimer = setTimeout(() => this.endReveal && this.endReveal(), 1200);
+        // 공유 버튼 · 리뷰 요청 · 이벤트 로그
         const canShare = IN_TOSS && !isTut && window.AIT && window.AIT.shareSupported && window.AIT.shareSupported();
         document.getElementById('endShareBtn').classList.toggle('hidden', !canShare);
         aitLog('round_end', { mode: this.mode.key, pct: +r.roundPct.toFixed(2), win: pnl > 0 ? 1 : 0, days: r.playedDays });
         if (isTut) aitLog('tutorial_done', {});
-        this.maybeAskReview(r, pnl);
+        setTimeout(() => this.maybeAskReview(r, pnl), 1300);
       }
 
       // 리뷰 요청: 3종목 이상 해 본 사람이, 그냥 보유보다 잘한 판을 끝냈을 때만. 세션당 1번 · 14일에 1번.
@@ -4881,7 +4953,7 @@
         ctx.fillStyle = tier.color;
         ctx.font = `800 40px ${F}`;
         ctx.fillText(`🏅 ${tier.name}`, 80, 1120);
-        const streak = this.profile.streak();
+        const streak = this.main.attendDays();
         if (streak > 0) {
           ctx.fillStyle = '#e15258';
           ctx.textAlign = 'right';
@@ -4951,7 +5023,8 @@
         tierEl.style.color = info.tier.color;
         tierEl.style.background = info.tier.bg;
 
-        const streak = this.profile.streak();
+        this.checkAttendance();
+        const streak = this.main.attendDays();
         document.getElementById('streakBox').innerHTML = `<span>${streak > 0 ? '🔥' : '🌱'}</span><span class="font-mono-num">${streak}일</span>`;
         this.renderLevel();
         this.renderQuests();
@@ -5074,7 +5147,7 @@
           const msg = `🎉 레벨 ${lv} 달성!`;
           this.roundUnlocks.push(msg);
           this.showToast(msg);
-          celebrate(1.2);
+          if (!this.roundFinished) celebrate(1.2); // 종목 공개 화면에는 폭죽 없음
         }
       }
 
@@ -5581,8 +5654,8 @@
         p.data.quiz.plays += 1;
         p.save();
         this.bumpQuest('quiz_play');
+        if (qz.correct >= 6) this.bumpQuest('quiz_6');
         if (qz.correct >= 8) {
-          this.bumpQuest('quiz_8');
           p.data.quiz.eight = (p.data.quiz.eight || 0) + 1;
           p.save();
           if (p.data.quiz.eight >= 10) this.notifyUnlock('ach', 'quiz_master');
@@ -5590,14 +5663,14 @@
         if (qz.correct === qz.n) this.notifyUnlock('ach', 'quiz_perfect');
         this.gainXp(10 + qz.correct * 8);
 
-        // 메인 종목 보상 (하루 1번): 8개 +1, 9개 +2, 10개 +3
+        // 메인 종목 보상 (하루 1번): 6개 +1, 8개 +2, 10개 +3
         const cur = this.mainCur();
         const day = this.main.day(cur, kstKey());
         const rewards = [];
-        const bonus = Math.max(0, Math.min(3, qz.correct - 7));
+        const bonus = qz.correct >= 10 ? 3 : qz.correct >= 8 ? 2 : qz.correct >= 6 ? 1 : 0;
         day.qz = true; day.qb = bonus;
         if (bonus > 0) rewards.push(`🎁 ${qz.correct}개 정답 · 오늘 메인 종목 +${bonus}`);
-        else rewards.push('8개부터 보상이 있어요 · 내일 다시 도전해요');
+        else rewards.push('6개부터 보상이 있어요 · 내일 다시 도전해요');
         this.main.save();
 
         const end = document.getElementById('quizEnd');
@@ -5608,7 +5681,7 @@
             <div class="mt-3 text-[0.8125rem] font-bold text-[#8b95a1]">업다운 퀴즈 결과</div>
             <div class="mt-1 font-mono-num text-5xl font-extrabold text-[#191f28]">${qz.correct}<span class="text-2xl text-[#8b95a1]"> / ${qz.n}</span></div>
             ${isBest && qz.correct > 0 ? '<div class="mt-2 inline-block px-3 py-1 rounded-full bg-[#fff8e1] text-[#8a6400] text-xs font-extrabold">🎉 최고 기록 경신!</div>' : `<div class="mt-2 text-xs text-[#8b95a1]">최고 기록 ${p.data.quiz.best || 0} / ${qz.n}</div>`}
-            ${rewards.length ? `<div class="mt-3 space-y-1">${rewards.map(t => `<div class="px-3 py-2 rounded-[12px] ${t.startsWith('🎁') ? 'bg-[#e8f7ee] text-[#15803d]' : 'bg-[#f2f4f6] text-[#6b7684]'} text-xs font-extrabold">${t}</div>`).join('')}</div>` : '<div class="mt-3 text-xs text-[#6b7684]">8개 +1 · 9개 +2 · 10개 +3 종목</div>'}
+            ${rewards.length ? `<div class="mt-3 space-y-1">${rewards.map(t => `<div class="px-3 py-2 rounded-[12px] ${t.startsWith('🎁') ? 'bg-[#e8f7ee] text-[#15803d]' : 'bg-[#f2f4f6] text-[#6b7684]'} text-xs font-extrabold">${t}</div>`).join('')}</div>` : '<div class="mt-3 text-xs text-[#6b7684]">6개 +1 · 8개 +2 · 10개 +3 종목</div>'}
             <div class="mt-4 card p-3"><div class="text-[0.6875rem] text-[#8b95a1]">획득 XP</div><div class="font-mono-num text-lg font-extrabold text-[#3182f6]">+${this.roundXp}</div></div>
             ${this.roundUnlocks.length ? `<div class="mt-3 flex flex-wrap justify-center gap-1.5">${this.roundUnlocks.map(u => `<span class="px-2.5 py-1 rounded-full bg-[#f2f4f6] text-[#333d4b] text-xs font-bold">${u}</span>`).join('')}</div>` : ''}
             <p class="mt-4 text-[0.6875rem] text-[#8b95a1] leading-relaxed">며칠 뒤 주가는 거의 동전 던지기에 가까워요.<br/>8개 이상 맞혔다면 차트 감각이 꽤 좋은 편이에요!</p>
@@ -6268,6 +6341,7 @@
         this.main.save();
         this.showToast(`오늘 종목이 ${this.main.limit(cur, key)}개로 늘었어요!`);
         this.renderLobby();
+        return true;
       }
 
       async mainDeposit() {
@@ -6311,6 +6385,7 @@
         const save = this.loadSave();
         const cur = this.mainCur();
         const key = kstKey();
+        this.checkAttendance();
         const expired = cur.week !== kstWeekKey();
         const day = this.main.dayOf(cur, key);
         const done = expired ? 0 : (day ? day.done : 0);
@@ -6322,6 +6397,7 @@
         const parts = [`기본 ${this.main.baseFor(key)}`];
         if (ads) parts.push(`광고 +${ads * MAIN.AD_STEP}`);
         if (day && this.main.quizBonus(day)) parts.push(`퀴즈 +${this.main.quizBonus(day)}`);
+        if (this.main.attendBonus(key)) parts.push(`출석 +${this.main.attendBonus(key)}`);
         let action = '';
         if (save) {
           action = `<p class="text-xs text-[#6b7684] text-center">진행 중인 ${save.mode === 'main' ? '종목' : '단타'}이 있어요 · 위 <b>이어하기</b>에서 계속하세요</p>`;
@@ -6364,7 +6440,24 @@
             </div>
             <div class="h-2 rounded-full bg-[#f2f4f6] overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-[#3182f6] to-[#7c5cff]" style="width:${Math.min(100, done / Math.max(1, limit) * 100)}%"></div></div>
             ${action}
+            <p class="text-[0.6875rem] text-[#6b7684] text-center">${this.attendHint()}</p>
           </div>`;
+      }
+
+      // 출석 (예전 사용자는 어제까지의 연속 플레이 일수를 이어받음)
+      checkAttendance() {
+        const played = this.profile.streak();
+        const gift = this.main.checkAttend(this.profile.data.daily[kstKey()] ? Math.max(0, played - 1) : played);
+        if (gift) this.showToast(`🔥 ${this.main.attendDays()}일 연속 출석! 오늘 종목 +${gift}`, 3500);
+      }
+
+      // 연속 출석 안내 한 줄: 다음 보너스가 언제인지
+      attendHint() {
+        const n = this.main.attendDays();
+        let k = 1;
+        while (!this.main.attendReward(n + k)) k += 1;
+        const gift = this.main.attendReward(n + k);
+        return `🔥 ${n}일 연속 · ${k === 1 ? '내일 오면' : `${k}일 더 오면`} <b class="text-[#333d4b]">+${gift}종목</b>`;
       }
 
       // 추가 입금 카드 (오늘의 퀘스트 위): 자산 1,000만 원 이하일 때만 보임, 광고 1번에 1,000만 원
@@ -7362,7 +7455,20 @@
           if (this.mode && this.mode.key === 'tutorial') { this.coachClose(); this.tut = null; }
           this.showLobby();
         });
-        document.getElementById('endNextBtn').addEventListener('click', () => {
+        // 뜸 들이는 동안 누르면 바로 공개 (직전 연타로 넘어가지 않게 0.4초 뒤부터)
+        document.getElementById('endModal').addEventListener('click', () => {
+          if (this.endReveal && Date.now() - this.endShownAt > 400) this.endReveal();
+        });
+        document.getElementById('endNextBtn').addEventListener('click', async () => {
+          if (this.endAdMore) {
+            // 오늘 종목을 다 끝낸 뒤: 광고를 보면 바로 다음 종목으로, 그만두면 결과 창에 그대로
+            if (this.endAdBusy) return;
+            this.endAdBusy = true;
+            const ok = await this.mainMoreStocks();
+            this.endAdBusy = false;
+            if (!ok) return;
+            this.endAdMore = false;
+          }
           document.getElementById('endModal').classList.add('hidden');
           if (this.mode.key === 'tutorial') {
             this.coachClose();
