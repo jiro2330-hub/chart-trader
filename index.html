@@ -42,8 +42,18 @@
       font-variant-numeric: tabular-nums;
       font-feature-settings: "tnum";
     }
-    .kr-up { color: #e15258; }
-    .kr-down { color: #4285e8; }
+    .kr-up { color: #ff3b5c; }
+    .kr-down { color: #3d5afe; }
+    /* app.css에 없는 새 색 (오름·내림·평균선) */
+    .text-\[\#ff3b5c\], .hover\:text-\[\#ff3b5c\]:hover { color: #ff3b5c; }
+    .text-\[\#3d5afe\] { color: #3d5afe; }
+    .bg-\[\#ff3b5c\] { background-color: #ff3b5c; }
+    .bg-\[\#ff3b5c\]\/15 { background-color: rgba(255,59,92,0.15); }
+    .bg-\[\#3d5afe\]\/15 { background-color: rgba(61,90,254,0.15); }
+    .border-\[\#ff3b5c\] { border-color: #ff3b5c; }
+    .text-\[\#f5a524\] { color: #f5a524; }
+    .text-\[\#a46bf5\] { color: #a46bf5; }
+    .text-\[\#12b5a5\] { color: #12b5a5; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -60,10 +70,7 @@
     .btn-trendy:active:not(:disabled) {
       transform: scale(0.96);
     }
-    .btn-trendy-red {
-      background: linear-gradient(180deg, #ef666c 0%, #e15258 100%);
-      box-shadow: 0 4px 12px rgba(225, 82, 88, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    }
+    .btn-trendy-red { background: #ff3b5c; }
     .btn-trendy-blue {
       background: linear-gradient(180deg, #5294f5 0%, #3182f6 100%);
       box-shadow: 0 4px 12px rgba(49, 130, 246, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.22);
@@ -134,10 +141,7 @@
     .lobby-hero::before { width: 260px; height: 260px; right: -90px; top: -110px; background: rgba(255, 255, 255, 0.09); }
     .lobby-hero::after { width: 180px; height: 180px; left: -70px; bottom: -110px; background: rgba(255, 255, 255, 0.06); }
     .nick-input::placeholder { color: rgba(255, 255, 255, 0.55); }
-    .btn-trendy-down {
-      background: linear-gradient(180deg, #5c9bf0 0%, #4285e8 100%);
-      box-shadow: 0 4px 12px rgba(66, 133, 232, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    }
+    .btn-trendy-down { background: #3d5afe; }
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: none; }
@@ -164,7 +168,7 @@
     /* ── 본게임 기능 단계별로 열기: 아직 안 열린 기능은 숨김 ── */
     #gameScreen.lock-chart #openIndicatorBtn, #gameScreen.lock-chart #tfGroup { visibility: hidden; }
     #gameScreen.no-minute #minuteTfBtn, #gameScreen.no-minute #minuteMenu { display: none; }
-    #gameScreen.lock-order #toggleBookBtn, #gameScreen.lock-order #miniBook, #gameScreen.lock-order #openOrderSheetBtn, #gameScreen.lock-order #autoExitChip { display: none; }
+    #gameScreen.lock-order #openOrderSheetBtn, #gameScreen.lock-order #autoExitChip { display: none; }
     #gameScreen.lock-order #orderBookPanel { display: none !important; }
     #gameScreen.lock-order #quickBar { display: block !important; }
     #gameScreen.lock-order footer > div { grid-template-columns: 1fr 1fr; }
@@ -205,17 +209,18 @@
     #firstRound .lv-guide { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 2px 0 14px; min-height: 44px; background: #ebf4ff; color: #1b4fb8; font-size: 15px; line-height: 1.35; font-weight: 700; }
     #firstRound .lv-guide .fr-skip { flex: none; }
     #firstRound .lv-chart { margin: 0; }
-    #firstRound .lv-trade { flex: none; height: 96px; padding: 0 14px 4px; border-top: 1px solid #eef0f3; background: #fff; display: flex; flex-direction: column; justify-content: center; }
+    #firstRound .lv-trade { flex: none; box-sizing: content-box; height: 88px; padding: 0 14px max(8px, env(safe-area-inset-bottom)); background: #fff; display: flex; flex-direction: column; justify-content: center; }
     #firstRound .lv-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     #firstRound .lv-two .fr-btn { height: 54px; color: #fff; }
     #firstRound .lv-pick { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; font-size: 14px; font-weight: 700; }
     #firstRound .lv-pick button { height: 32px; padding: 0 12px; border-radius: 8px; background: #f2f4f6; color: #4e5968; font-size: 13px; font-weight: 700; cursor: pointer; }
     #firstRound .lv-four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    #firstRound .lv-four .fr-btn { height: 44px; border-radius: 12px; font-size: 16px; color: #fff; }
-    #firstRound .lv-next { flex: none; padding: 0 14px max(14px, calc(env(safe-area-inset-bottom) + 10px)); }
-    #firstRound .lv-next .fr-btn { height: 54px; font-size: 17px; color: #fff; background: #17171c; }
+    #firstRound .lv-four .fr-btn { height: 44px; font-size: 16px; color: #fff; }
+    #firstRound .lv-next { flex: none; padding: 8px 14px 0; border-top: 1px solid #eef0f3; }
+    #firstRound .lv-next .fr-btn { height: 40px; font-size: 14px; color: #333d4b; background: #fff; border: 1.5px solid #e5e8eb; }
+    #firstRound .lv-next .fr-btn, #firstRound .lv-two .fr-btn, #firstRound .lv-four .fr-btn, #firstRound .tr-acts .fr-btn, #firstRound .tr-next .fr-btn { border-radius: 99px; }
     #firstRound .lv-dim { position: absolute; inset: 0; z-index: 1; background: rgba(10, 14, 22, 0.62); }
-    #firstRound .lv-intro { position: absolute; z-index: 3; left: 24px; right: 24px; bottom: 182px; max-width: 400px; margin: 0 auto; padding: 20px; border-radius: 20px; background: #fff; }
+    #firstRound .lv-intro { position: absolute; z-index: 3; left: 24px; right: 24px; bottom: calc(164px + env(safe-area-inset-bottom)); max-width: 400px; margin: 0 auto; padding: 20px; border-radius: 20px; background: #fff; }
     #firstRound .lv-intro h1 { margin: 0; font-size: 20px; line-height: 1.4; font-weight: 800; outline: none; }
     #firstRound .lv-intro p { margin: 8px 0 16px; font-size: 16px; line-height: 1.5; text-wrap: pretty; }
     #firstRound.lv-wait .lv-trade { position: relative; z-index: 2; pointer-events: none; }
@@ -254,32 +259,15 @@
       #appShell.shell-wide { max-width: 1180px; }
     }
 
-    /* ── 하단 컨트롤 버튼 (그라데이션 + 윗면 광택 + 눌림) ── */
-    .ctl-btn {
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.15s ease;
-    }
-    .ctl-btn::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 55%);
-      pointer-events: none;
-    }
-    .ctl-btn:active:not(:disabled) { transform: scale(0.95); filter: brightness(0.97); }
-    .ctl-red { background: linear-gradient(135deg, #ff7a80 0%, #f0445a 55%, #dd2f4c 100%); box-shadow: 0 6px 16px rgba(240, 68, 90, 0.28); }
-    .ctl-blue { background: linear-gradient(135deg, #6aa8ff 0%, #3182f6 55%, #2166e0 100%); box-shadow: 0 6px 16px rgba(49, 130, 246, 0.28); }
-    .ctl-dark { background: linear-gradient(135deg, #3b4553 0%, #1f2630 60%, #12161c 100%); box-shadow: 0 6px 16px rgba(18, 22, 28, 0.24); }
-    .ctl-glass { background: #ffffff; border: 1px solid #e8ebef; box-shadow: 0 2px 10px rgba(16, 24, 40, 0.06); }
-    .ctl-tint { background: linear-gradient(180deg, #f4f9ff 0%, #e6f0ff 100%); border: 1px solid #d6e6ff; box-shadow: 0 2px 10px rgba(49, 130, 246, 0.1); }
-    .ctl-glass::after, .ctl-tint::after { display: none; }
-    @keyframes livePulse {
-      0% { box-shadow: 0 0 0 0 rgba(49, 130, 246, 0.45), 0 6px 16px rgba(49, 130, 246, 0.28); }
-      100% { box-shadow: 0 0 0 12px rgba(49, 130, 246, 0), 0 6px 16px rgba(49, 130, 246, 0.28); }
-    }
-    .ctl-live { animation: livePulse 1.4s ease-out infinite; }
+    /* ── 게임 버튼: 그림자 없는 단색. 매수·매도만 색을 쓰고 나머지는 흰 바탕 테두리 ── */
+    .ctl-btn { border-radius: 99px; font-weight: 700; transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1); }
+    .ctl-btn:active:not(:disabled) { transform: scale(0.96); }
+    .ctl-red { background: #ff3b5c; color: #fff; }
+    .ctl-blue { background: #3d5afe; color: #fff; }
+    .ctl-line { height: 40px; background: #fff; color: #333d4b; border: 1.5px solid #e5e8eb; font-size: 14px; white-space: nowrap; }
+    .ctl-big { height: 54px; font-size: 17px; }
+    #quickBar { order: 9; }
+    #gameScreen.has-quick #gameBar { padding-bottom: 0; }
     .ob-row { transition: background-color 0.15s ease; }
     #orderTicket > * { flex-shrink: 0; }
     #orderTicket > #miniMinWrap { flex-shrink: 1; }
@@ -478,7 +466,7 @@
           <div>
             <div class="text-[#8b95a1] text-[10px]">주문가능 현금</div>
             <div id="cashLabel" class="font-mono-num font-bold text-[#333d4b] text-xs">20,000,000원</div>
-            <div id="creditDebtBadge" class="hidden font-mono-num text-[10px] font-bold text-[#e15258]">신용 0원</div>
+            <div id="creditDebtBadge" class="hidden font-mono-num text-[10px] font-bold text-[#ff3b5c]">신용 0원</div>
           </div>
           <div class="text-right">
             <div class="text-[#8b95a1] text-[10px]">보유수량 / 수익률</div>
@@ -493,7 +481,7 @@
         <!-- 신용 사용 중일 때만 노출되는 실시간 담보유지비율 바 -->
         <div id="collateralBar" class="hidden mt-2 pt-2 border-t border-[#e5e8eb] flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="px-1.5 py-0.5 rounded bg-[#fff0f1] text-[#e15258] text-[10px] font-extrabold shrink-0">담보비율</span>
+            <span class="px-1.5 py-0.5 rounded bg-[#fff0f1] text-[#ff3b5c] text-[10px] font-extrabold shrink-0">담보비율</span>
             <span id="collateralRatioLabel" class="font-mono-num text-xs font-extrabold text-[#191f28]">200.0%</span>
             <span id="collateralWarnText" class="text-[10px] text-[#6b7684] truncate">(140% 미만 익일 반대매매)</span>
           </div>
@@ -503,7 +491,7 @@
         </div>
       </section>
 
-      <!-- 3~4. 차트 영역 + 호가창 (태블릿: 나란히 / 폰: 툴바 '호가' 버튼으로 전환) -->
+      <!-- 3~4. 차트 영역 + 호가창 (태블릿: 나란히 / 폰: 「호가·주문」 버튼으로 전환) -->
       <div id="gameBody" class="flex-1 flex min-h-0">
         <div id="chartColumn" class="flex-1 flex flex-col min-w-0">
           <!-- 차트 툴바 (일·주·월·년·분▾ + 지표 + 매매일지 + 종목마감) -->
@@ -526,16 +514,14 @@
             </div>
 
             <div class="flex items-center gap-1">
-              <button id="toggleBookBtn" class="md:hidden px-2 py-1 rounded-[8px] bg-[#ebf4ff] text-[11px] font-extrabold text-[#3182f6] cursor-pointer">호가창</button>
               <button id="openIndicatorBtn" class="px-2 py-1 rounded-[8px] bg-[#f2f4f6] hover:bg-[#e5e8eb] text-[11px] font-bold text-[#333d4b] cursor-pointer">지표</button>
               <button id="openLogBtn" class="px-2 py-1 rounded-[8px] bg-[#f2f4f6] hover:bg-[#e5e8eb] text-[11px] font-bold text-[#333d4b] cursor-pointer">일지</button>
-              <button id="finishStockBtn" class="px-2 py-1 rounded-[8px] bg-[#fff0f1] hover:bg-[#ffe0e3] text-[11px] font-bold text-[#e15258] cursor-pointer">마감</button>
+              <button id="finishStockBtn" class="px-2 py-1 rounded-[8px] bg-[#fff0f1] hover:bg-[#ffe0e3] text-[11px] font-bold text-[#ff3b5c] cursor-pointer">마감</button>
             </div>
           </section>
 
           <!-- 메인 차트 캔버스 (핀치 줌 & 드래그) -->
           <main id="chartContainer" class="flex-1 relative bg-white overflow-hidden touch-none">
-            <div id="miniBook" class="hidden absolute left-1.5 top-1.5 z-10 w-[150px] rounded-[10px] bg-white/90 border border-[#e5e8eb] shadow-lg overflow-hidden"></div>
             <canvas id="chartCanvas" class="w-full h-full block"></canvas>
           </main>
         </div>
@@ -601,7 +587,7 @@
               <span class="text-[#8b95a1] font-bold"><span class="max-md:hidden">주문금액 </span><b id="tkAmount" class="font-mono-num font-extrabold text-[#191f28]">0원</b></span>
             </div>
             <div id="tkEditNote" class="hidden items-center justify-between px-2 py-1.5 rounded-[9px] bg-[#fff8e1] border border-[#f5d97a] text-[0.6875rem] font-bold text-[#8a6400]"></div>
-            <button id="tkSubmit" class="ctl-btn ctl-red w-full h-11 rounded-[12px] text-white text-sm font-extrabold cursor-pointer disabled:opacity-40">매수</button>
+            <button id="tkSubmit" class="ctl-btn ctl-red w-full h-11 text-sm cursor-pointer disabled:opacity-40">매수</button>
             <div id="obPending" class="space-y-1"></div>
         <!-- 자동 손절·익절 -->
         <div class="rounded-[12px] border border-[#e5e8eb] bg-white p-2">
@@ -611,9 +597,9 @@
           </label>
           <div id="autoExitFields" class="mt-2 grid grid-cols-2 gap-2 transition-opacity">
             <label class="flex items-center gap-1.5 text-[0.6875rem] font-bold text-[#6b7684] whitespace-nowrap">손절
-              <input id="autoStopInput" type="number" step="0.5" class="w-full h-8 px-2 rounded-[8px] bg-[#f9fafb] border border-[#e5e8eb] text-right font-mono-num font-extrabold text-xs text-[#4285e8] outline-none focus:border-[#3182f6]" />%</label>
+              <input id="autoStopInput" type="number" step="0.5" class="w-full h-8 px-2 rounded-[8px] bg-[#f9fafb] border border-[#e5e8eb] text-right font-mono-num font-extrabold text-xs text-[#3d5afe] outline-none focus:border-[#3182f6]" />%</label>
             <label class="flex items-center gap-1.5 text-[0.6875rem] font-bold text-[#6b7684] whitespace-nowrap">익절
-              <input id="autoTakeInput" type="number" step="0.5" class="w-full h-8 px-2 rounded-[8px] bg-[#f9fafb] border border-[#e5e8eb] text-right font-mono-num font-extrabold text-xs text-[#e15258] outline-none focus:border-[#3182f6]" />%</label>
+              <input id="autoTakeInput" type="number" step="0.5" class="w-full h-8 px-2 rounded-[8px] bg-[#f9fafb] border border-[#e5e8eb] text-right font-mono-num font-extrabold text-xs text-[#ff3b5c] outline-none focus:border-[#3182f6]" />%</label>
           </div>
           <p id="autoExitHint" class="text-[0.625rem] text-[#8b95a1] mt-1.5">평단가 기준이에요. 장중 가격이 닿으면 보유 수량 전부를 자동으로 매도해요.</p>
         </div>
@@ -627,7 +613,7 @@
                   <button data-mm="in" class="w-5 h-5 rounded-[6px] bg-[#f2f4f6] text-[#4e5968] text-xs font-extrabold leading-none cursor-pointer">+</button>
                 </div>
               </div>
-              <div class="flex items-center gap-1.5 px-1.5 text-[0.5625rem] font-bold"><span class="text-[#e68a2e]">5</span><span class="text-[#3a73cf]">20</span><span class="text-[#4d7341]">60</span><span class="text-[#b0b8c1]">이평 · 아래 MACD</span></div>
+              <div class="flex items-center gap-1.5 px-1.5 text-[0.5625rem] font-bold"><span class="text-[#f5a524]">5</span><span class="text-[#a46bf5]">20</span><span class="text-[#12b5a5]">60</span><span class="text-[#b0b8c1]">이평 · 아래 MACD</span></div>
               <canvas id="miniMinCanvas" class="flex-1 w-full block min-h-0 touch-none"></canvas>
             </div>
 
@@ -638,23 +624,14 @@
       </div>
 
       <!-- 폰 전용: 차트를 보면서 시장가 빠른 매수·매도 -->
-      <div id="quickBar" class="md:hidden shrink-0 bg-white border-t border-[#eef0f3] px-3.5 pt-2"></div>
+      <div id="quickBar" class="md:hidden shrink-0 bg-white px-3.5 pt-2 safe-bottom-pad"></div>
 
       <!-- 5. 하단 컨트롤 바 -->
-      <footer class="shrink-0 bg-white/95 backdrop-blur-md border-t border-[#eef0f3] px-3.5 pt-2.5 safe-bottom-pad">
+      <footer id="gameBar" class="shrink-0 bg-white border-t border-[#eef0f3] px-3.5 pt-2 safe-bottom-pad">
         <div class="grid grid-cols-3 gap-2 md:max-w-[560px] md:mx-auto">
-          <button id="openOrderSheetBtn" class="ctl-btn ctl-red h-[58px] rounded-[18px] text-white cursor-pointer flex flex-col items-center justify-center gap-0.5">
-            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M7 4 3.5 7.5M7 4l3.5 3.5M17 20V4m0 16-3.5-3.5M17 20l3.5-3.5"/></svg>
-            <span id="orderBtnLabel" class="text-[0.8125rem] font-extrabold">주문</span>
-          </button>
-          <button id="speedBtn" class="ctl-btn ctl-tint h-[58px] rounded-[18px] text-[#3182f6] cursor-pointer flex flex-col items-center justify-center gap-1">
-            <span id="speedBtnVal" class="font-mono-num text-[0.9375rem] font-extrabold leading-none">1x</span>
-            <span id="speedDots" class="flex items-center gap-[3px]"></span>
-          </button>
-          <button id="nextDayBtn" class="ctl-btn ctl-dark h-[58px] rounded-[18px] text-white cursor-pointer flex flex-col items-center justify-center gap-0.5">
-            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></svg>
-            <span id="nextDayLabel" class="text-[0.8125rem] font-extrabold">다음 날</span>
-          </button>
+          <button id="openOrderSheetBtn" class="ctl-btn ctl-line cursor-pointer"><span id="orderBtnLabel">주문</span></button>
+          <button id="speedBtn" class="ctl-btn ctl-line cursor-pointer"><span class="text-[#6b7684]">속도</span> <span id="speedBtnVal" class="font-mono-num font-extrabold">1x</span></button>
+          <button id="nextDayBtn" class="ctl-btn ctl-line cursor-pointer"><span id="nextDayLabel">다음 날</span></button>
         </div>
       </footer>
     </div>
@@ -675,7 +652,7 @@
 
         <!-- 매수 / 매도 탭 -->
         <div class="grid grid-cols-2 gap-1.5 bg-[#f2f4f6] p-1 rounded-[14px]">
-          <button id="tabBuyBtn" class="py-2 rounded-[11px] text-sm font-extrabold bg-white text-[#e15258] shadow-sm cursor-pointer">매수</button>
+          <button id="tabBuyBtn" class="py-2 rounded-[11px] text-sm font-extrabold bg-white text-[#ff3b5c] shadow-sm cursor-pointer">매수</button>
           <button id="tabSellBtn" class="py-2 rounded-[11px] text-sm font-bold text-[#6b7684] cursor-pointer">매도</button>
         </div>
 
@@ -802,7 +779,7 @@
         <h3 class="text-base font-extrabold text-[#191f28]">신용융자 현금 상환</h3>
         <p class="text-xs text-[#6b7684] leading-relaxed">보유 중인 현금으로 신용융자 원금을 일부 또는 전액 상환하여 담보비율을 높일 수 있습니다.</p>
         <div class="bg-[#f9fafb] border border-[#e5e8eb] rounded-[12px] p-3 text-xs space-y-1">
-          <div class="flex justify-between"><span class="text-[#8b95a1]">현재 신용융자</span><strong id="repayDebtInfo" class="font-mono-num text-[#e15258]">0원</strong></div>
+          <div class="flex justify-between"><span class="text-[#8b95a1]">현재 신용융자</span><strong id="repayDebtInfo" class="font-mono-num text-[#ff3b5c]">0원</strong></div>
           <div class="flex justify-between"><span class="text-[#8b95a1]">상환 가능 현금</span><strong id="repayCashInfo" class="font-mono-num text-[#191f28]">0원</strong></div>
         </div>
         <div class="grid grid-cols-3 gap-1.5">
@@ -824,13 +801,13 @@
     <div id="marginCallModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
       <div class="absolute inset-0 bg-black/60 backdrop-blur-[2px]"></div>
       <div class="relative w-full max-w-[360px] bg-white rounded-[24px] p-5 space-y-3.5 shadow-2xl animate-fade-in text-center">
-        <div class="w-12 h-12 mx-auto rounded-full bg-[#fff0f1] text-[#e15258] flex items-center justify-center text-2xl">🚨</div>
-        <h3 class="text-lg font-extrabold text-[#e15258]">익일 시가 반대매매 발생!</h3>
+        <div class="w-12 h-12 mx-auto rounded-full bg-[#fff0f1] text-[#ff3b5c] flex items-center justify-center text-2xl">🚨</div>
+        <h3 class="text-lg font-extrabold text-[#ff3b5c]">익일 시가 반대매매 발생!</h3>
         <p class="text-xs text-[#4e5968] leading-relaxed">전일 마감 기준 담보유지비율이 140% 미만으로 하락하여, 금일 09:00 시가에 보유 주식이 강제 청산되었습니다.</p>
         <div class="bg-[#fff5f5] border border-[#fecaca] rounded-[14px] p-3 text-xs space-y-1.5 text-left">
           <div class="flex justify-between"><span class="text-[#991b1b]">강제 청산가 (시가)</span><strong id="mcPriceLabel" class="font-mono-num text-[#191f28]">0원</strong></div>
           <div class="flex justify-between"><span class="text-[#991b1b]">청산 수량</span><strong id="mcQtyLabel" class="font-mono-num text-[#191f28]">0주</strong></div>
-          <div class="flex justify-between"><span class="text-[#991b1b]">회수된 신용융자</span><strong id="mcDebtLabel" class="font-mono-num text-[#e15258]">0원</strong></div>
+          <div class="flex justify-between"><span class="text-[#991b1b]">회수된 신용융자</span><strong id="mcDebtLabel" class="font-mono-num text-[#ff3b5c]">0원</strong></div>
           <div class="flex justify-between pt-1.5 border-t border-[#fecaca]"><span class="font-bold text-[#991b1b]">청산 후 잔여 현금</span><strong id="mcRemainCashLabel" class="font-mono-num text-[#191f28]">0원</strong></div>
         </div>
         <button id="closeMarginCallBtn" class="btn-trendy btn-trendy-dark w-full h-12 rounded-[14px] text-white font-extrabold text-sm cursor-pointer">확인</button>
@@ -1318,7 +1295,7 @@
         const hi = Math.max(...view.map(d => d.h), now.qty ? now.avg : 0), lo = Math.min(...view.map(d => d.l), now.qty ? now.avg : Infinity);
         const y = (v) => top + (hi - v) / (hi - lo) * (bottom - top), step = (plot - 10) / (FIRST.HIST + FIRST.DAYS + 1), bw = step * 0.66;
         const x = (i) => 5 + step * (i + 0.5), maxV = Math.max(...view.map(d => d.v)), won = (v) => Math.round(v).toLocaleString('ko-KR');
-        const P = { up: '', down: '' }, K = { up: '', down: '' }, V = { up: '', down: '' }, color = { up: '#d9363e', down: '#2f6fe0' };
+        const P = { up: '', down: '' }, K = { up: '', down: '' }, V = { up: '', down: '' }, color = { up: '#ff3b5c', down: '#3d5afe' };
         const box = (i, a, b) => `M${(x(i) - bw / 2).toFixed(1)} ${a.toFixed(1)}h${bw.toFixed(1)}V${b.toFixed(1)}h-${bw.toFixed(1)}Z`;
         view.forEach((d, i) => {
           const dir = d.c >= d.o ? 'up' : 'down', t = y(Math.max(d.o, d.c));
@@ -1333,9 +1310,9 @@
         }).join('');
         const marks = trades.map(t => {
           const i = FIRST.HIST + Math.min(FIRST.DAYS - 1, Math.floor(t.tick / FIRST.TPD)), buy = t.type === 'buy', my = buy ? y(view[i].l) + 18 : y(view[i].h) - 16;
-          return `<circle cx="${x(i).toFixed(1)}" cy="${my.toFixed(1)}" r="10" fill="${buy ? '#c9303a' : '#1b64da'}"/>` + text(x(i).toFixed(1), my + 4, buy ? '삼' : '팜', 'text-anchor="middle" font-size="11" font-weight="700" fill="#fff"');
+          return `<circle cx="${x(i).toFixed(1)}" cy="${my.toFixed(1)}" r="10" fill="${buy ? '#ff3b5c' : '#3d5afe'}"/>` + text(x(i).toFixed(1), my + 4, buy ? '삼' : '팜', 'text-anchor="middle" font-size="11" font-weight="700" fill="#fff"');
         }).join('');
-        const avg = !now.qty ? '' : `<path d="M0 ${y(now.avg).toFixed(1)}H${plot}" stroke="#d9363e" stroke-width="1.4" stroke-dasharray="5 4"/>` + text(6, y(now.avg) - 6, `내가 산 가격 ${won(now.avg)}`, 'font-size="12" font-weight="700" fill="#c9303a" stroke="#fff" stroke-width="4" paint-order="stroke"');
+        const avg = !now.qty ? '' : `<path d="M0 ${y(now.avg).toFixed(1)}H${plot}" stroke="#ff3b5c" stroke-width="1.4" stroke-dasharray="5 4"/>` + text(6, y(now.avg) - 6, `내가 산 가격 ${won(now.avg)}`, 'font-size="12" font-weight="700" fill="#ff3b5c" stroke="#fff" stroke-width="4" paint-order="stroke"');
         return `<svg role="img" aria-label="시간이 흐르는 연습용 차트" viewBox="0 0 ${W} ${H}">${grid}<path d="M${plot} 0V${H}M0 ${H - volH - 4}H${W}" stroke="#e5e8eb"/>
           ${text(6, 16, '일봉', 'font-size="12" font-weight="600" fill="#4e5968"')}${text(6, H - volH + 9, '거래량', 'font-size="12" font-weight="600" fill="#4e5968"')}
           ${['up', 'down'].map(k => `<path d="${K[k]}" stroke="${color[k]}" stroke-width="1.2" fill="none"/><path d="${P[k]}" fill="${color[k]}"/><path d="${V[k]}" fill="${color[k]}" opacity="0.5"/>`).join('')}
@@ -1365,7 +1342,7 @@
           paths[dir] += box(i, top, Math.max(top + 1.5, y(Math.min(d.o, d.c))));
           wicks[dir] += `M${x(i).toFixed(1)} ${y(d.h).toFixed(1)}V${y(d.l).toFixed(1)}`;
         });
-        const color = { up: '#d9363e', down: '#2f6fe0' };
+        const color = { up: '#ff3b5c', down: '#3d5afe' };
         const candles = ['up', 'down'].map(k => `
           <path d="${wicks[k]}" stroke="${color[k]}" stroke-width="1.2" fill="none"/>
           <path d="${paths[k]}" fill="${color[k]}"/>`).join('');
@@ -1373,7 +1350,7 @@
         const marks = trades.map(t => {
           const i = cfg.HIST + t.day - 1, buy = t.type === 'buy';
           const my = Math.max(14, Math.min(H - 14, buy ? y(view[i].l) + 18 : y(view[i].h) - 18));
-          return `<circle cx="${x(i).toFixed(1)}" cy="${my.toFixed(1)}" r="11" fill="${buy ? '#c9303a' : '#1b64da'}"/>
+          return `<circle cx="${x(i).toFixed(1)}" cy="${my.toFixed(1)}" r="11" fill="${buy ? '#ff3b5c' : '#3d5afe'}"/>
             <text x="${x(i).toFixed(1)}" y="${(my + 4).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${buy ? '삼' : t.type === 'half' ? '반' : '팜'}</text>`;
         }).join('');
         const lineY = stuck ? y(stuck.avg) : +lastY;
@@ -1436,7 +1413,7 @@
       { key: 'basic', after: 0, name: '사고팔기', title: '이제 진짜 주가예요', target: ['#quickBar', '#orderTicket'],
         text: '시간은 저절로 흘러요. 「매수」나 「매도」를 누르고 얼마나 사고팔지 골라요.' },
       { key: 'chart', after: 1, name: '지표와 주·월 차트', title: '새로 열렸어요: 지표', target: ['#openIndicatorBtn'],
-        text: '차트에 평균선이 생겼어요. 「지표」에서 보조선을 켜고 끌 수 있어요. 왼쪽 버튼으로 주·월 차트도 봐요.' },
+        text: '「지표」에서 MACD, RSI 같은 보조 차트를 켜고 끌 수 있어요. 왼쪽 버튼으로 주·월 차트도 봐요.' },
       { key: 'order', after: 2, name: '호가와 주문', title: '새로 열렸어요: 호가·주문', target: ['#openOrderSheetBtn'],
         text: '사고팔 가격을 직접 정할 수 있어요. 정해 둔 손실이나 수익에서 자동으로 팔게 할 수도 있어요.' },
       { key: 'credit', after: 4, name: '신용', title: '새로 열렸어요: 신용', target: ['#quickBar', '#orderTicket'],
@@ -1739,7 +1716,7 @@
       cv.width = W * dpr; cv.height = H * dpr;
       const ctx = cv.getContext('2d');
       ctx.scale(dpr, dpr);
-      const colors = ['#3182f6', '#e15258', '#ffb020', '#22c55e', '#a855f7', '#06b6d4'];
+      const colors = ['#3182f6', '#ff3b5c', '#ffb020', '#22c55e', '#a855f7', '#06b6d4'];
       const N = Math.round(90 * intensity);
       const ps = Array.from({ length: N }, () => ({
         x: W / 2 + (Math.random() - 0.5) * W * 0.3,
@@ -2551,20 +2528,20 @@
         this.orderSide = 'buy';     // 'buy' | 'sell'
         this.fundType = 'cash';     // 'cash' | 'credit'
 
-        // 보조지표 설정 (5/20/60/120, 거래량, MACD OSC, RSI+Signal 기본 ON · 일목균형표는 기본 OFF, 「지표」에서 켬)
+        // 보조지표 설정 (5/20/60/120, 거래량 기본 ON · MACD, RSI, 일목균형표 등은 기본 OFF, 「지표」에서 켬)
         this.indicators = {
           maList: [
-            { type: 'SMA', period: 5, color: '#e68a2e', active: true },
-            { type: 'SMA', period: 20, color: '#3a73cf', active: true },
-            { type: 'SMA', period: 60, color: '#4d7341', active: true },
-            { type: 'SMA', period: 120, color: '#2e9463', active: true }
+            { type: 'SMA', period: 5, color: '#f5a524', active: true },
+            { type: 'SMA', period: 20, color: '#a46bf5', active: true },
+            { type: 'SMA', period: 60, color: '#12b5a5', active: true },
+            { type: 'SMA', period: 120, color: '#98a2b3', active: true }
           ],
           bb: false,
           ichimoku: false,
           volume: true,
-          macdOsc: true,
+          macdOsc: false,
           macdLine: false,
-          rsi: true,
+          rsi: false,
           stoch: false,
           atr: false,
           adx: false,
@@ -2584,7 +2561,6 @@
 
         this.timeOn = false;
         this.cdTimer = null;
-        this.miniBookOn = false;
         this.miniN = 90;
         this.quickSide = null;
         this.quickFund = 'cash';
@@ -2607,8 +2583,6 @@
         if (nickInput) nickInput.value = IN_TOSS ? (this.tossNick || '') : this.nickname;
         this.renderLobby();
         this.syncAutoExitUI();
-        this.updateAutoBtnUI();
-        this.renderSpeedDots();
         this.applyTheme();
         this.resizeCanvas();
       }
@@ -2785,53 +2759,6 @@
         return true;
       }
 
-      // 호가 10단계 계산 (호가창·작은 호가 창 공용, 같은 분봉에서는 같은 잔량)
-      bookLevels(n = 10) {
-        const cur = this.getCurrentPrice();
-        const prev = this.getPrevDayClose();
-        const upper = roundTickDir(prev * 1.3, -1);
-        const lower = roundTickDir(prev * 0.7, 1);
-        const asks = [];
-        let p = cur;
-        while (asks.length < n) { p = p + tickSize(p); if (p > upper) break; asks.push(p); }
-        const bids = [cur];
-        p = cur;
-        while (bids.length < n) { p = p - tickSize(Math.max(1, p - 0.5)); if (p < lower || p <= 0) break; bids.push(p); }
-        let vs = 0, vn = 0;
-        for (let k = Math.max(0, this.currentIndex - 29); k <= this.currentIndex; k++) { vs += this.minuteBars[k].v; vn++; }
-        const base = Math.max(5, (vs / Math.max(1, vn)) * 0.6);
-        const rng = mulberry32(((this.currentIndex * 2654435761) ^ (this.currentStock.seed || 0)) >>> 0);
-        const qa = asks.map((_, k) => Math.round(base * (0.35 + rng() * 1.3) * (1 + k * 0.12)));
-        const qb = bids.map((_, k) => Math.round(base * (0.35 + rng() * 1.3) * (1 + k * 0.12)));
-        return { cur, prev, asks, bids, qa, qb };
-      }
-
-      // 폰 차트 왼쪽 위 작은 호가 창 (매도 5 · 매수 5)
-      renderMiniBook() {
-        const el = document.getElementById('miniBook');
-        if (!el) return;
-        const wide = window.matchMedia('(min-width: 768px)').matches;
-        const btn = document.getElementById('toggleBookBtn');
-        if (btn) btn.className = `md:hidden px-2 py-1 rounded-[8px] text-[11px] font-extrabold cursor-pointer ${this.miniBookOn ? 'bg-[#3182f6] text-white' : 'bg-[#ebf4ff] text-[#3182f6]'}`;
-        if (wide || !this.miniBookOn || !this.minuteBars.length || !this.currentStock) { el.classList.add('hidden'); return; }
-        const L = this.bookLevels(5);
-        const maxQ = Math.max(1, ...L.qa, ...L.qb);
-        const col = (x) => (x > L.prev ? 'kr-up' : x < L.prev ? 'kr-down' : 'text-[#191f28]');
-        const row = (price, q, ask) => `
-          <div class="relative grid grid-cols-[1fr_auto] items-center h-[17px] px-1.5 ${price === L.cur ? 'outline outline-1 -outline-offset-1 outline-[#191f28] bg-white' : ask ? 'bg-[#f3f8ff]/70' : 'bg-[#fff5f6]/70'}">
-            <span class="absolute ${ask ? 'left-0' : 'right-0'} top-[3px] bottom-[3px] ${ask ? 'bg-[#4285e8]/15' : 'bg-[#e15258]/15'}" style="width:${(q / maxQ) * 45}%"></span>
-            <span class="relative font-mono-num text-[0.6875rem] font-extrabold ${col(price)}">${price.toLocaleString()}</span>
-            <span class="relative font-mono-num text-[0.625rem] font-bold ${ask ? 'text-[#4285e8]' : 'text-[#e15258]'}">${q.toLocaleString()}</span>
-          </div>`;
-        el.innerHTML = `
-          <div class="flex items-center justify-between px-1.5 py-0.5 bg-[#191f28] text-white text-[0.625rem] font-bold">
-            <span>호가</span><button data-mini-close class="px-1 cursor-pointer">✕</button>
-          </div>`
-          + L.asks.map((pr, k) => ({ pr, q: L.qa[k] })).reverse().map(x => row(x.pr, x.q, true)).join('')
-          + L.bids.map((pr, k) => row(pr, L.qb[k], false)).join('');
-        el.classList.remove('hidden');
-      }
-
       // 폰 차트 화면 빠른 주문: 시장가만, 비율 버튼을 누르면 바로 체결
       renderQuickBar() {
         const el = document.getElementById('quickBar');
@@ -2840,8 +2767,8 @@
           if (el.dataset.mode === 'idle') return;
           el.dataset.mode = 'idle';
           el.innerHTML = `<div class="grid grid-cols-2 gap-2">
-            <button data-q-side="sell" class="ctl-btn ctl-blue h-11 rounded-[14px] text-white text-[0.9375rem] font-extrabold cursor-pointer">매도</button>
-            <button data-q-side="buy" class="ctl-btn ctl-red h-11 rounded-[14px] text-white text-[0.9375rem] font-extrabold cursor-pointer">매수</button>
+            <button data-q-side="sell" class="ctl-btn ctl-blue ctl-big cursor-pointer">매도</button>
+            <button data-q-side="buy" class="ctl-btn ctl-red ctl-big cursor-pointer">매수</button>
           </div>`;
           return;
         }
@@ -2866,7 +2793,7 @@
                 <span class="text-sm font-extrabold ${buy ? 'kr-up' : 'kr-down'}">시장가 ${buy ? '매수' : '매도'}</span>
                 ${buy ? `<div class="q-fund grid grid-cols-2 gap-0.5 bg-white rounded-[8px] p-0.5 border border-[#e5e8eb]">
                   <button data-q-fund="cash" class="px-2 py-0.5 rounded-[6px] text-[0.6875rem] font-bold cursor-pointer ${!credit ? 'bg-[#191f28] text-white' : 'text-[#6b7684]'}">현금</button>
-                  <button data-q-fund="credit" class="px-2 py-0.5 rounded-[6px] text-[0.6875rem] font-bold cursor-pointer ${credit ? 'bg-[#e15258] text-white' : 'text-[#6b7684]'}">신용</button>
+                  <button data-q-fund="credit" class="px-2 py-0.5 rounded-[6px] text-[0.6875rem] font-bold cursor-pointer ${credit ? 'bg-[#ff3b5c] text-white' : 'text-[#6b7684]'}">신용</button>
                 </div>` : ''}
                 <span id="qAvail" class="font-mono-num text-[0.6875rem] font-bold text-[#6b7684] truncate">${buy ? '가능' : '보유'} ${max.toLocaleString()}주</span>
               </div>
@@ -2876,7 +2803,7 @@
               </div>
             </div>
             <div class="mt-1.5 grid grid-cols-4 gap-1.5">
-              ${pcts.map(([k, l]) => `<button data-q-pct="${k}" ${max <= 0 ? 'disabled' : ''} class="ctl-btn ${buy ? 'ctl-red' : 'ctl-blue'} h-10 rounded-[11px] text-white text-sm font-extrabold cursor-pointer disabled:opacity-40">${l}</button>`).join('')}
+              ${pcts.map(([k, l]) => `<button data-q-pct="${k}" ${max <= 0 ? 'disabled' : ''} class="ctl-btn ${buy ? 'ctl-red' : 'ctl-blue'} h-11 text-[0.9375rem] cursor-pointer disabled:opacity-40">${l}</button>`).join('')}
             </div>
           </div>`;
       }
@@ -3392,7 +3319,6 @@
         this.isAutoPlaying = true;
         this.lastFrameTs = performance.now();
         this.minuteAcc = 0;
-        this.updateAutoBtnUI();
 
         const loop = (ts) => {
           if (!this.isAutoPlaying) return;
@@ -3419,36 +3345,12 @@
           cancelAnimationFrame(this.rafId);
           this.rafId = null;
         }
-        this.updateAutoBtnUI();
-      }
-
-      updateAutoBtnUI() {
-        const sb = document.getElementById('speedBtn');
-        if (sb) sb.classList.toggle('ctl-live', this.isAutoPlaying);
-        const btn = document.getElementById('toggleAutoBtn');
-        const icon = document.getElementById('autoBtnIcon');
-        const label = document.getElementById('autoBtnLabel');
-        if (!btn) return;
-        const play = '<svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.8l11-7.2c.6-.4.6-1.3 0-1.7l-11-7.2C7.9 3.5 7 4 7 4.8z"/></svg>';
-        const pause = '<svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1.4"/><rect x="14" y="4.5" width="4" height="15" rx="1.4"/></svg>';
-        if (this.isAutoPlaying) {
-          btn.classList.remove('ctl-glass', 'text-[#191f28]');
-          btn.classList.add('ctl-blue', 'ctl-live', 'text-white');
-          icon.innerHTML = pause;
-          label.textContent = '정지';
-        } else {
-          btn.classList.remove('ctl-blue', 'ctl-live', 'text-white');
-          btn.classList.add('ctl-glass', 'text-[#191f28]');
-          icon.innerHTML = play;
-          label.textContent = '자동';
-        }
       }
 
       cycleSpeed() {
         this.speedIdx = (this.speedIdx + 1) % this.speedLevels.length;
         const speed = this.speedLevels[this.speedIdx];
         document.getElementById('speedBtnVal').textContent = `${speed}x`;
-        this.renderSpeedDots();
         this.showToast(`${this.speedIdx ? '빠르게' : '천천히'} · 하루가 약 ${Math.round(MINUTES_PER_DAY / speed)}초예요`);
       }
 
@@ -3543,7 +3445,6 @@
         this.renderOrderBook();
         const ndl = document.getElementById('nextDayLabel');
         if (ndl) ndl.textContent = this.currentPlayDay >= this.playDays - 1 ? '마감하기' : '다음 날';
-        this.renderMiniBook();
         this.renderQuickBar();
       }
 
@@ -3600,13 +3501,13 @@
         const isBuy = this.orderSide === 'buy';
         const tabBuy = document.getElementById('tabBuyBtn');
         const tabSell = document.getElementById('tabSellBtn');
-        tabBuy.className = `py-2 rounded-[11px] text-sm cursor-pointer ${isBuy ? 'font-extrabold bg-white text-[#e15258] shadow-sm' : 'font-bold text-[#6b7684]'}`;
-        tabSell.className = `py-2 rounded-[11px] text-sm cursor-pointer ${!isBuy ? 'font-extrabold bg-white text-[#4285e8] shadow-sm' : 'font-bold text-[#6b7684]'}`;
+        tabBuy.className = `py-2 rounded-[11px] text-sm cursor-pointer ${isBuy ? 'font-extrabold bg-white text-[#ff3b5c] shadow-sm' : 'font-bold text-[#6b7684]'}`;
+        tabSell.className = `py-2 rounded-[11px] text-sm cursor-pointer ${!isBuy ? 'font-extrabold bg-white text-[#3d5afe] shadow-sm' : 'font-bold text-[#6b7684]'}`;
 
         document.getElementById('fundTypeWrap').classList.toggle('hidden', !isBuy);
         const isCredit = isBuy && this.fundType === 'credit';
         document.getElementById('fundCashBtn').className = `py-2 rounded-[12px] text-xs cursor-pointer ${!isCredit ? 'font-extrabold border-2 border-[#191f28] bg-[#191f28] text-white' : 'font-bold border border-[#e5e8eb] bg-white text-[#4e5968]'}`;
-        document.getElementById('fundCreditBtn').className = `py-2 rounded-[12px] text-xs cursor-pointer ${isCredit ? 'font-extrabold border-2 border-[#e15258] bg-[#fff0f1] text-[#e15258]' : 'font-bold border border-[#e5e8eb] bg-white text-[#4e5968]'}`;
+        document.getElementById('fundCreditBtn').className = `py-2 rounded-[12px] text-xs cursor-pointer ${isCredit ? 'font-extrabold border-2 border-[#ff3b5c] bg-[#fff0f1] text-[#ff3b5c]' : 'font-bold border border-[#e5e8eb] bg-white text-[#4e5968]'}`;
 
         const maxQty = this.getMaxOrderQty();
         document.getElementById('maxOrderQtyLabel').textContent = `최대 ${maxQty.toLocaleString()}주`;
@@ -3652,8 +3553,8 @@
 
         const execBtn = document.getElementById('executeOrderBtn');
         execBtn.disabled = qty <= 0;
-        execBtn.classList.remove('btn-trendy-red', 'btn-trendy-blue');
-        execBtn.classList.add(isBuy ? 'btn-trendy-red' : 'btn-trendy-blue');
+        execBtn.classList.remove('btn-trendy-red', 'btn-trendy-down');
+        execBtn.classList.add(isBuy ? 'btn-trendy-red' : 'btn-trendy-down');
         execBtn.textContent = isBuy
           ? (isCredit ? `신용 매수 ${qty.toLocaleString()}주 주문` : `현금 매수 ${qty.toLocaleString()}주 주문`)
           : `매도 ${qty.toLocaleString()}주 주문`;
@@ -3733,7 +3634,7 @@
               <span class="w-2 h-2 rounded-full" style="background:${m.color}"></span>
               <span>${m.type} ${m.period}</span>
             </button>
-            <button data-ma-del="${idx}" class="text-[#8b95a1] hover:text-[#e15258] ml-0.5 cursor-pointer">×</button>
+            <button data-ma-del="${idx}" class="text-[#8b95a1] hover:text-[#ff3b5c] ml-0.5 cursor-pointer">×</button>
           </div>
         `).join('');
 
@@ -3765,7 +3666,7 @@
         }
         listEl.innerHTML = [...this.roundTrades].reverse().map(t => {
           const isBuy = t.type.includes('매수');
-          const badgeColor = isBuy ? 'bg-[#fff0f1] text-[#e15258]' : 'bg-[#ebf4ff] text-[#4285e8]';
+          const badgeColor = isBuy ? 'bg-[#fff0f1] text-[#ff3b5c]' : 'bg-[#ebf4ff] text-[#3d5afe]';
           const pnlHtml = t.pnl !== null
             ? `<div class="font-mono-num text-[11px] font-bold ${t.pnl >= 0 ? 'kr-up' : 'kr-down'}">손익 ${t.pnl >= 0 ? '+' : ''}${Math.round(t.pnl).toLocaleString()}원</div>`
             : '';
@@ -3889,8 +3790,8 @@
           const subKeys = ['volume', 'macdOsc', 'macdLine', 'rsi', 'stoch', 'atr', 'adx', 'obv'];
           const activeSubs = subKeys.filter(k => this.indicators[k]);
 
-          const UP_COLOR = '#e15258';
-          const DOWN_COLOR = '#4285e8';
+          const UP_COLOR = '#ff3b5c';
+          const DOWN_COLOR = '#3d5afe';
 
           // 전체 구간 기준 지표 연산 (충분한 워밍업 포함)
           const calcStart = Math.max(0, startIdx - 160);
@@ -3939,11 +3840,13 @@
           });
 
           const subCount = activeSubs.length;
-          const subRatio = subCount === 0 ? 0 : Math.min(0.45, subCount * 0.14);
+          // 켜진 칸이 적을수록 한 칸을 크게 (첫 칸은 거래량이라 조금 더 큼)
+          const subRatios = [[], [0.25], [0.2, 0.16], [0.17, 0.145, 0.145]][subCount] || activeSubs.map(() => 0.46 / subCount);
+          const subRatio = subRatios.reduce((a, b) => a + b, 0);
           const mainTop = 14 + legendRows * 16 + 14;
           const mainH = Math.max(120, Math.floor((H - mainTop) * (1 - subRatio)));
           const subTotalH = H - mainTop - mainH;
-          const subH = subCount > 0 ? Math.floor(subTotalH / subCount) : 0;
+          const subHs = subRatios.map(v => Math.floor(subTotalH * v / subRatio));
 
           // 1. 메인 차트 Y축 Min/Max 계산 (확대·축소 시 모든 캔들의 시가·고가·저가·종가가 항상 온전히 노출)
           let candleMin = Infinity, candleMax = -Infinity;
@@ -4073,9 +3976,9 @@
               ctx.stroke();
               ctx.setLineDash([]);
             };
-            drawLine(bbData.upper, 'rgba(230, 138, 46, 0.75)');
-            drawLine(bbData.mid, 'rgba(230, 138, 46, 0.5)', [3, 3]);
-            drawLine(bbData.lower, 'rgba(230, 138, 46, 0.75)');
+            drawLine(bbData.upper, 'rgba(245,165,36, 0.75)');
+            drawLine(bbData.mid, 'rgba(245,165,36, 0.5)', [3, 3]);
+            drawLine(bbData.lower, 'rgba(245,165,36, 0.75)');
             ctx.restore();
           }
 
@@ -4145,7 +4048,7 @@
               const marginCallPrice = (this.creditDebt * 1.4) / this.qty;
               const mcY = yOf(marginCallPrice);
               if (mcY >= mainTop && mcY <= mainTop + mainH) {
-                ctx.strokeStyle = '#e68a2e';
+                ctx.strokeStyle = '#f5a524';
                 ctx.lineWidth = 1.3;
                 ctx.setLineDash([3, 3]);
                 ctx.beginPath();
@@ -4245,7 +4148,7 @@
 
           // 12. 하단 보조 패널 렌더링 (날짜 바 없이 바로 연결)
           activeSubs.forEach((subKey, sIdx) => {
-            const pTop = mainTop + mainH + sIdx * subH;
+            const subH = subHs[sIdx], pTop = mainTop + mainH + subHs.slice(0, sIdx).reduce((a, b) => a + b, 0);
             ctx.strokeStyle = TH.line;
             ctx.lineWidth = 1;
             ctx.beginPath();
@@ -4257,13 +4160,15 @@
             const innerH = Math.max(20, subH - 22);
 
             if (subKey === 'volume') {
-              let maxV = 1;
-              for (let i = 0; i < viewBars.length; i++) if (viewBars[i].v > maxV) maxV = viewBars[i].v;
+              // 유난히 큰 하루에 맞추면 나머지가 납작해져서, 넘치는 막대는 위를 자르고 흰 틈으로 표시
+              const sortedV = viewBars.map(b => b.v).sort((a, b) => a - b);
+              const maxV = Math.max(1, Math.min(sortedV[sortedV.length - 1], sortedV[Math.floor(sortedV.length * 0.97)] * 1.15));
               for (let i = 0; i < viewBars.length; i++) {
                 const b = viewBars[i];
-                const barH = (b.v / maxV) * innerH;
+                const barH = Math.min(1, b.v / maxV) * innerH;
                 ctx.fillStyle = b.c >= b.o ? UP_COLOR : DOWN_COLOR;
                 ctx.fillRect(xOf(i) - candleW / 2, innerTop + innerH - barH, candleW, barH);
+                if (b.v > maxV) { ctx.fillStyle = '#fff'; ctx.fillRect(xOf(i) - candleW / 2 - 1, innerTop + 5, candleW + 2, 2); }
               }
               this.drawSubLegend(ctx, 6, pTop + 9, [[UP_COLOR, '거래량']]);
               const lastV = viewBars[viewBars.length - 1].v;
@@ -4351,9 +4256,15 @@
               drawRsiLine(rsiData.rsi, '#c048c9');
               drawRsiLine(rsiData.signal, '#4f83d1');
 
-              // 골든/데드크로스 화살표 마커
-              ctx.font = '800 10px "Pretendard Variable", Pretendard, sans-serif';
-              ctx.textAlign = 'center';
+              // 골든/데드크로스 화살표: 글자 대신 얇은 선으로 작게 그려 RSI 선을 가리지 않게 함
+              const drawCross = (x, tipY, dir, color) => {
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(x, tipY + dir * 6); ctx.lineTo(x, tipY);
+                ctx.moveTo(x - 2, tipY + dir * 2.2); ctx.lineTo(x, tipY); ctx.lineTo(x + 2, tipY + dir * 2.2);
+                ctx.stroke();
+              };
               for (let i = 1; i < viewBars.length; i++) {
                 const rPrev = rsiData.rsi[offsetInCalc + i - 1];
                 const sPrev = rsiData.signal[offsetInCalc + i - 1];
@@ -4362,12 +4273,12 @@
                 if (rPrev === null || sPrev === null || rCur === null || sCur === null) continue;
                 const cx = xOf(i);
                 const cy = ry(rCur);
+                // 봉이 촘촘하면 화살표가 겹치므로 50 아래의 상승, 50 위의 하락 신호만 표시. 확대하면 모두 보임
+                const roomy = Math.abs(xOf(1) - xOf(0)) >= 3;
                 if (rPrev <= sPrev && rCur > sCur) {
-                  ctx.fillStyle = UP_COLOR;
-                  ctx.fillText('↑', cx, Math.min(innerTop + innerH - 2, cy + 10));
+                  if (roomy || rCur < 50) drawCross(cx, Math.min(innerTop + innerH - 7, cy + 4), 1, UP_COLOR);
                 } else if (rPrev >= sPrev && rCur < sCur) {
-                  ctx.fillStyle = DOWN_COLOR;
-                  ctx.fillText('↓', cx, Math.max(innerTop + 8, cy - 6));
+                  if (roomy || rCur > 50) drawCross(cx, Math.max(innerTop + 7, cy - 4), -1, DOWN_COLOR);
                 }
               }
 
@@ -4395,7 +4306,7 @@
             }
             else if ((subKey === 'atr' && atrData) || (subKey === 'adx' && adxData) || (subKey === 'obv' && obvData)) {
               const arr = subKey === 'atr' ? atrData : subKey === 'adx' ? adxData : obvData;
-              const col = subKey === 'atr' ? '#e68a2e' : subKey === 'adx' ? '#2e9463' : '#3a73cf';
+              const col = subKey === 'atr' ? '#f5a524' : subKey === 'adx' ? '#98a2b3' : '#a46bf5';
               const title = subKey === 'atr' ? 'ATR(14)' : subKey === 'adx' ? 'ADX(14)' : 'OBV';
               let mn = Infinity, mx = -Infinity;
               for (let i = 0; i < viewBars.length; i++) {
@@ -4478,7 +4389,6 @@
         const def = this.speedLevels[1];
         const el = document.getElementById('speedBtnVal');
         if (el) el.textContent = `${def}x`;
-        this.renderSpeedDots();
       }
 
       showGameScreen() {
@@ -5150,7 +5060,7 @@
 
         for (let i = from; i <= to; i++) {
           const up = sd.c[i] >= sd.o[i];
-          let col = up ? '#e15258' : '#4285e8';
+          let col = up ? '#ff3b5c' : '#3d5afe';
           if (i > endIdx) col = '#b0b8c1';
           ctx.globalAlpha = i < s ? 0.45 : 1;
           ctx.strokeStyle = col;
@@ -5196,7 +5106,7 @@
           const k = `${i}-${isBuy ? 'b' : 's'}`;
           const off = (stack[k] = (stack[k] || 0) + 1) - 1;
           const cx = x(i);
-          ctx.fillStyle = isBuy ? '#e15258' : '#4285e8';
+          ctx.fillStyle = isBuy ? '#ff3b5c' : '#3d5afe';
           ctx.beginPath();
           if (isBuy) {
             const ty = Math.min(H - padB - 2, y(sd.l[i]) + 5 + off * 8);
@@ -5260,7 +5170,7 @@
         ctx.font = `500 32px ${F}`;
         ctx.fillText(`${r.playedDays}거래일 · 실제 주가`, 80, 380);
 
-        ctx.fillStyle = r.roundPct >= 0 ? '#e15258' : '#4285e8';
+        ctx.fillStyle = r.roundPct >= 0 ? '#ff3b5c' : '#3d5afe';
         ctx.font = `800 150px ${F}`;
         ctx.fillText(`${r.roundPct >= 0 ? '+' : ''}${r.roundPct.toFixed(2)}%`, 72, 560);
         ctx.fillStyle = '#4e5968';
@@ -5285,7 +5195,7 @@
         this.roundTrades.forEach(t => {
           if (t.day === undefined) return;
           const i = s + t.day;
-          ctx.fillStyle = t.type.includes('매수') ? '#e15258' : '#4285e8';
+          ctx.fillStyle = t.type.includes('매수') ? '#ff3b5c' : '#3d5afe';
           ctx.beginPath();
           ctx.arc(px(i), py(sd.c[i]), 14, 0, Math.PI * 2);
           ctx.fill();
@@ -5298,7 +5208,7 @@
         ctx.fillText(`🏅 ${tier.name}`, 80, 1120);
         const streak = this.main.attendDays();
         if (streak > 0) {
-          ctx.fillStyle = '#e15258';
+          ctx.fillStyle = '#ff3b5c';
           ctx.textAlign = 'right';
           ctx.fillText(`🔥 ${streak}일 연속`, W - 80, 1120);
         }
@@ -5730,7 +5640,7 @@
         document.getElementById('quizCombo').textContent = '';
         document.getElementById('quizDots').innerHTML = Array.from({ length: qz.n }, (_, k) => {
           const m = qz.marks[k];
-          const cls = m === true ? 'bg-[#22c55e]' : m === false ? 'bg-[#e15258]' : k === qz.idx ? 'bg-[#3182f6]' : 'bg-[#e5e8eb]';
+          const cls = m === true ? 'bg-[#22c55e]' : m === false ? 'bg-[#ff3b5c]' : k === qz.idx ? 'bg-[#3182f6]' : 'bg-[#e5e8eb]';
           return `<div class="flex-1 h-1.5 rounded-full ${cls} transition-colors"></div>`;
         }).join('');
       }
@@ -5784,7 +5694,7 @@
         res.className = `mx-4 mb-2 rounded-[16px] p-3.5 animate-pop ${ok ? 'bg-[#e8f7ee]' : 'bg-[#fff0f1]'}`;
         res.innerHTML = `
           <div class="flex items-center justify-between">
-            <span class="text-base font-extrabold ${ok ? 'text-[#15803d]' : 'text-[#e15258]'}">${ok ? '정답! +1점' : '아쉬워요'}</span>
+            <span class="text-base font-extrabold ${ok ? 'text-[#15803d]' : 'text-[#ff3b5c]'}">${ok ? '정답! +1점' : '아쉬워요'}</span>
             <span class="font-mono-num text-sm font-extrabold text-[#4e5968]">${qz.correct} / ${qz.idx + 1}</span>
           </div>
           <div class="text-xs text-[#4e5968] mt-1"><b class="text-[#191f28]">${st.name}</b> · ${h}거래일 뒤 ${dt.getFullYear()}.${String(dt.getMonth() + 1).padStart(2, '0')}.${String(dt.getDate()).padStart(2, '0')} 종가
@@ -5886,7 +5796,7 @@
           for (let k = from; k < lastK; k++) {
             const a1 = ichi.spanA[k - cFrom], b1 = ichi.spanB[k - cFrom], a2 = ichi.spanA[k + 1 - cFrom], b2 = ichi.spanB[k + 1 - cFrom];
             if ([a1, b1, a2, b2].some(v => v === null || v === undefined)) continue;
-            ctx.fillStyle = a1 >= b1 ? 'rgba(225,82,88,0.10)' : 'rgba(66,133,232,0.10)';
+            ctx.fillStyle = a1 >= b1 ? 'rgba(255,59,92,0.10)' : 'rgba(61,90,254,0.10)';
             ctx.beginPath();
             ctx.moveTo(x(k), y(a1)); ctx.lineTo(x(k + 1), y(a2)); ctx.lineTo(x(k + 1), y(b2)); ctx.lineTo(x(k), y(b1));
             ctx.closePath(); ctx.fill();
@@ -5909,7 +5819,7 @@
         // 캔들
         for (let k = from; k <= to; k++) {
           const upC = sd.c[k] >= sd.o[k];
-          const col = upC ? '#e15258' : '#4285e8';
+          const col = upC ? '#ff3b5c' : '#3d5afe';
           ctx.strokeStyle = col; ctx.fillStyle = col;
           ctx.globalAlpha = k > i ? 1 : 0.92;
           const cx = x(k);
@@ -5943,7 +5853,7 @@
             for (let k = from; k <= to; k++) vmax = Math.max(vmax, sd.v[k]);
             for (let k = from; k <= to; k++) {
               const upC = sd.c[k] >= sd.o[k];
-              ctx.fillStyle = upC ? 'rgba(225,82,88,0.45)' : 'rgba(66,133,232,0.45)';
+              ctx.fillStyle = upC ? 'rgba(255,59,92,0.45)' : 'rgba(61,90,254,0.45)';
               const vh = vmax > 0 ? (sd.v[k] / vmax) * (subH - 14) : 0;
               ctx.fillRect(x(k) - bw / 2, t1 - vh, bw, vh);
             }
@@ -5973,7 +5883,7 @@
             for (let k = from; k <= to; k++) {
               const v = at(macd.hist, k);
               if (v === null) continue;
-              ctx.fillStyle = v >= 0 ? 'rgba(225,82,88,0.55)' : 'rgba(66,133,232,0.55)';
+              ctx.fillStyle = v >= 0 ? 'rgba(255,59,92,0.55)' : 'rgba(61,90,254,0.55)';
               ctx.fillRect(x(k) - bw / 2, Math.min(mid, my(v)), bw, Math.abs(my(v) - mid));
             }
             const ln = (arr, col) => {
@@ -5982,8 +5892,8 @@
               for (let k = from; k <= to; k++) { const v = at(arr, k); if (v === null) continue; st1 ? ctx.lineTo(x(k), my(v)) : ctx.moveTo(x(k), my(v)); st1 = true; }
               ctx.stroke(); ctx.lineWidth = 1;
             };
-            ln(macd.macd, '#3a73cf');
-            ln(macd.signal, '#e68a2e');
+            ln(macd.macd, '#a46bf5');
+            ln(macd.signal, '#f5a524');
             ctx.fillStyle = '#8b95a1';
             ctx.fillText('MACD(12,26,9)', 6, t0 + 10);
           }
@@ -6185,7 +6095,7 @@
         const market = t.type === 'market';
         document.querySelectorAll('.tk-side').forEach(b => {
           const on = b.dataset.tkSide === t.side;
-          b.className = `tk-side py-1.5 rounded-[8px] text-[0.8125rem] font-extrabold cursor-pointer ${on ? (b.dataset.tkSide === 'buy' ? 'bg-white text-[#e15258] shadow-sm' : 'bg-white text-[#4285e8] shadow-sm') : 'text-[#8b95a1]'}`;
+          b.className = `tk-side py-1.5 rounded-[8px] text-[0.8125rem] font-extrabold cursor-pointer ${on ? (b.dataset.tkSide === 'buy' ? 'bg-white text-[#ff3b5c] shadow-sm' : 'bg-white text-[#3d5afe] shadow-sm') : 'text-[#8b95a1]'}`;
         });
         document.querySelectorAll('.tk-type').forEach(b => {
           const on = b.dataset.tkType === t.type;
@@ -6194,7 +6104,7 @@
         document.getElementById('tkFundWrap').classList.toggle('invisible', !isBuy);
         document.querySelectorAll('.tk-fund').forEach(b => {
           const on = b.dataset.tkFund === t.fund;
-          b.className = `tk-fund h-8 rounded-[9px] text-[0.75rem] font-bold cursor-pointer ${on ? (b.dataset.tkFund === 'credit' ? 'bg-[#fff0f1] text-[#e15258] border border-[#f5b8bb]' : 'bg-[#191f28] text-white') : 'bg-white border border-[#e5e8eb] text-[#4e5968]'}`;
+          b.className = `tk-fund h-8 rounded-[9px] text-[0.75rem] font-bold cursor-pointer ${on ? (b.dataset.tkFund === 'credit' ? 'bg-[#fff0f1] text-[#ff3b5c] border border-[#f5b8bb]' : 'bg-[#191f28] text-white') : 'bg-white border border-[#e5e8eb] text-[#4e5968]'}`;
         });
         const pIn = document.getElementById('tkPrice');
         pIn.disabled = market;
@@ -6219,7 +6129,7 @@
         }
         const btn = document.getElementById('tkSubmit');
         btn.disabled = t.qty <= 0;
-        btn.className = `ctl-btn ${isBuy ? 'ctl-red' : 'ctl-blue'} w-full h-11 rounded-[12px] text-white text-sm font-extrabold cursor-pointer disabled:opacity-40`;
+        btn.className = `ctl-btn ${isBuy ? 'ctl-red' : 'ctl-blue'} w-full h-11 text-sm cursor-pointer disabled:opacity-40`;
         const kind = `${market ? '시장가' : '지정가'} ${isBuy ? `${t.fund === 'credit' ? '신용 ' : ''}매수` : '매도'}`;
         btn.textContent = t.editId ? `정정 주문 · ${t.qty.toLocaleString()}주` : `${kind} ${t.qty.toLocaleString()}주`;
         document.getElementById('obPending').innerHTML = this.pendingOrders.map(o => `
@@ -6271,7 +6181,7 @@
         for (let k = from; k <= end; k++) {
           const b = bars[k];
           const up = b.c >= b.o;
-          const col = up ? '#e15258' : '#4285e8';
+          const col = up ? '#ff3b5c' : '#3d5afe';
           ctx.strokeStyle = col; ctx.fillStyle = col;
           const cx = x(k);
           ctx.beginPath(); ctx.moveTo(cx, y(b.h)); ctx.lineTo(cx, y(b.l)); ctx.stroke();
@@ -6297,10 +6207,10 @@
           for (let k = from; k <= end; k++) {
             const v = at(md.hist, k);
             if (v === null || v === undefined) continue;
-            ctx.fillStyle = v >= 0 ? 'rgba(225,82,88,0.6)' : 'rgba(66,133,232,0.6)';
+            ctx.fillStyle = v >= 0 ? 'rgba(255,59,92,0.6)' : 'rgba(61,90,254,0.6)';
             ctx.fillRect(x(k) - bw / 2, Math.min(mid, my(v)), bw, Math.abs(my(v) - mid));
           }
-          [[md.macd, '#3a73cf'], [md.signal, '#e68a2e']].forEach(([arr, colr]) => {
+          [[md.macd, '#a46bf5'], [md.signal, '#f5a524']].forEach(([arr, colr]) => {
             ctx.strokeStyle = colr; ctx.lineWidth = 1; ctx.beginPath();
             let on = false;
             for (let k = from; k <= end; k++) { const v = at(arr, k); if (v === null || v === undefined) continue; on ? ctx.lineTo(x(k), my(v)) : ctx.moveTo(x(k), my(v)); on = true; }
@@ -6310,7 +6220,7 @@
           ctx.fillText('MACD', 4, top + 9);
         }
         // 이동평균선 5 · 20 · 60 (분봉 종가)
-        [[5, '#e68a2e'], [20, '#3a73cf'], [60, '#4d7341']].forEach(([per, colr]) => {
+        [[5, '#f5a524'], [20, '#a46bf5'], [60, '#12b5a5']].forEach(([per, colr]) => {
           if (end + 1 < per) return;
           let sum = 0;
           for (let k = from - per + 1; k <= from; k++) sum += bars[Math.max(0, k)].c;
@@ -6498,15 +6408,15 @@
           const tag = pd ? `<span class="ml-1 px-1 rounded bg-[#191f28] text-white text-[0.5625rem] font-bold">${pd.buy ? `매수${pd.buy}` : ''}${pd.buy && pd.sell ? '·' : ''}${pd.sell ? `매도${pd.sell}` : ''}</span>` : '';
           return `
             <div data-ob-price="${price}" class="ob-row grid grid-cols-[1fr_1.15fr_1fr] items-stretch h-[30px] cursor-pointer ${kind === 'ask' ? 'bg-[#f3f8ff]' : 'bg-[#fff5f6]'} ${sel ? 'ring-2 ring-inset ring-[#191f28]' : ''} ${isCur ? 'outline outline-2 -outline-offset-2 outline-[#191f28]' : ''}">
-              <div class="relative flex items-center justify-end pr-1.5 font-mono-num text-[0.6875rem] text-[#4285e8] font-bold">
-                ${askQ !== null ? `<span class="absolute right-0 top-[5px] bottom-[5px] bg-[#4285e8]/15 rounded-l" style="width:${(askQ / maxQ) * 100}%"></span><span class="relative">${askQ.toLocaleString()}</span>` : ''}
+              <div class="relative flex items-center justify-end pr-1.5 font-mono-num text-[0.6875rem] text-[#3d5afe] font-bold">
+                ${askQ !== null ? `<span class="absolute right-0 top-[5px] bottom-[5px] bg-[#3d5afe]/15 rounded-l" style="width:${(askQ / maxQ) * 100}%"></span><span class="relative">${askQ.toLocaleString()}</span>` : ''}
               </div>
               <div class="flex items-center justify-center gap-1 ${isCur ? 'bg-white' : ''}">
                 <span class="font-mono-num text-[0.75rem] font-extrabold ${col}">${price.toLocaleString()}</span>
                 <span class="max-md:hidden font-mono-num text-[0.5625rem] font-bold ${col} opacity-80">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</span>${tag}
               </div>
-              <div class="relative flex items-center justify-start pl-1.5 font-mono-num text-[0.6875rem] text-[#e15258] font-bold">
-                ${bidQ !== null ? `<span class="absolute left-0 top-[5px] bottom-[5px] bg-[#e15258]/15 rounded-r" style="width:${(bidQ / maxQ) * 100}%"></span><span class="relative">${bidQ.toLocaleString()}</span>` : ''}
+              <div class="relative flex items-center justify-start pl-1.5 font-mono-num text-[0.6875rem] text-[#ff3b5c] font-bold">
+                ${bidQ !== null ? `<span class="absolute left-0 top-[5px] bottom-[5px] bg-[#ff3b5c]/15 rounded-r" style="width:${(bidQ / maxQ) * 100}%"></span><span class="relative">${bidQ.toLocaleString()}</span>` : ''}
               </div>
             </div>`;
         };
@@ -6528,6 +6438,7 @@
         const bookMode = !wide && this.showBookMobile;
         document.getElementById('hudSection').classList.toggle('hidden', bookMode);
         document.getElementById('quickBar').classList.toggle('hidden', bookMode);
+        document.getElementById('gameScreen').classList.toggle('has-quick', !bookMode && (!wide || !this.isOpen('order'))); // 매도·매수 줄이 맨 아래에 있음
         const ol = document.getElementById('orderBtnLabel');
         if (ol) ol.textContent = bookMode ? '차트' : (wide ? '주문' : '호가·주문');
         const chartCol = document.getElementById('chartColumn');
@@ -6547,11 +6458,6 @@
           this.renderChart();
           this.renderOrderBook();
         }
-      }
-
-      renderSpeedDots() {
-        document.getElementById('speedDots').innerHTML = this.speedLevels.map((_, k) =>
-          `<span class="w-[5px] h-[5px] rounded-full ${k <= this.speedIdx ? 'bg-[#3182f6]' : 'bg-[#bcd6fb]'}"></span>`).join('');
       }
 
       bindBookEvents() {
@@ -6616,13 +6522,6 @@
         }, { passive: false });
         mc.addEventListener('touchend', () => { pinch0 = null; });
         mc.addEventListener('wheel', (e) => { e.preventDefault(); zoomMini(e.deltaY > 0 ? 1.15 : 0.87); }, { passive: false });
-        document.getElementById('toggleBookBtn').addEventListener('click', () => {
-          this.miniBookOn = !this.miniBookOn;
-          this.renderMiniBook();
-        });
-        document.getElementById('miniBook').addEventListener('click', (e) => {
-          if (e.target.closest('[data-mini-close]')) { this.miniBookOn = false; this.renderMiniBook(); }
-        });
         document.getElementById('quickBar').addEventListener('click', (e) => {
           const sd = e.target.closest('[data-q-side]');
           if (sd) { this.quickSide = sd.dataset.qSide; this.slowForPick(); this.renderQuickBar(); return; }
@@ -7268,8 +7167,8 @@
           <div class="lv-acct"><div>총 순자산<b class="lv-asset"></b><i class="lv-ret"></i></div><div>주문 가능 현금<b class="lv-cash"></b></div><div style="text-align:right">보유 수량<b class="lv-qty"></b><i class="lv-own"></i></div></div>
           <div class="lv-guide"><span class="lv-say" aria-live="polite"></span><button class="fr-skip" data-first="skip">건너뛰기</button></div>
           <div class="fr-chart lv-chart"></div>
-          <div class="lv-trade"></div>
           <div class="lv-next"><button class="fr-btn" data-first="next"></button></div>
+          <div class="lv-trade"></div>
           <div class="lv-dim"></div>
           <div class="lv-intro"><h1 tabindex="-1">시간은 저절로 흘러요</h1><p>오를 것 같으면 매수로 사고, 팔고 싶을 때 매도로 팔아요. ${FIRST.DAYS}일 동안 해 봐요.</p><button class="fr-btn" data-first="begin" style="background:#1b64da;color:#fff">시작하기</button></div>`;
         root.scrollTop = 0;
@@ -7301,16 +7200,16 @@
         f.tick = Math.min(end, f.tick + n);
         if (f.tick >= end) this.finishFirstRound(); else this.updateFirstPlay();
       }
-      firstTone(v) { return v >= 0.05 ? '#c9303a' : v <= -0.05 ? '#1b64da' : '#4e5968'; }
+      firstTone(v) { return v >= 0.05 ? '#ff3b5c' : v <= -0.05 ? '#3d5afe' : '#4e5968'; }
       firstPct(v) { return Math.abs(v) < 0.05 ? '0.0%' : `${v > 0 ? '+' : '-'}${Math.abs(v).toFixed(1)}%`; }
       firstNow() { return FirstRound.account(this.first.series, this.first.trades, this.first.tick); }
       // 사고파는 칸: 눌렀을 때만 다시 그림 (시간이 흐를 때 다시 그리면 누르는 중에 놓칠 수 있음)
       renderFirstTrade() {
         const f = this.first, buy = f.pick === 'buy', now = this.firstNow();
         document.querySelector('#firstRound .lv-trade').innerHTML = !f.pick
-          ? `<div class="lv-two"><button class="fr-btn" data-first="sell" style="background:#2f73e0"${now.qty ? '' : ' disabled'}>매도</button><button class="fr-btn" data-first="buy" style="background:#d63447">매수</button></div>`
-          : `<div class="lv-pick"><span style="color:${buy ? '#c9303a' : '#1b64da'}">${buy ? '얼마나 살까요?' : `얼마나 팔까요? ${now.qty.toLocaleString('ko-KR')}주 있어요`}</span><button data-first="close">닫기</button></div>
-            <div class="lv-four">${[10, 25, 50, 100].map(p => `<button class="fr-btn" data-first="pct" data-pct="${p}" style="background:${buy ? '#d63447' : '#2f73e0'}">${p < 100 ? `${p}%` : buy ? '최대' : '전량'}</button>`).join('')}</div>`;
+          ? `<div class="lv-two"><button class="fr-btn" data-first="sell" style="background:#3d5afe"${now.qty ? '' : ' disabled'}>매도</button><button class="fr-btn" data-first="buy" style="background:#ff3b5c">매수</button></div>`
+          : `<div class="lv-pick"><span style="color:${buy ? '#ff3b5c' : '#3d5afe'}">${buy ? '얼마나 살까요?' : `얼마나 팔까요? ${now.qty.toLocaleString('ko-KR')}주 있어요`}</span><button data-first="close">닫기</button></div>
+            <div class="lv-four">${[10, 25, 50, 100].map(p => `<button class="fr-btn" data-first="pct" data-pct="${p}" style="background:${buy ? '#ff3b5c' : '#3d5afe'}">${p < 100 ? `${p}%` : buy ? '최대' : '전량'}</button>`).join('')}</div>`;
       }
       pickFirst(side) { this.first.pick = side; this.renderFirstTrade(); }
       updateFirstPlay() {
@@ -7421,7 +7320,7 @@
           <div class="fr-chart"></div>
           <div class="fr-axis"><span>검은 점선이 내 평균 가격</span><span class="fr-price"></span></div>
           <div class="tr-coach" aria-live="polite"></div>
-          <div class="tr-acts"><button class="fr-btn" data-taste="sell" style="background:#1b64da">다 팔기</button><button class="fr-btn" data-taste="half" style="background:#1b64da">반만 팔기</button><button class="fr-btn" data-taste="buy" style="background:#c9303a"></button></div>
+          <div class="tr-acts"><button class="fr-btn" data-taste="sell" style="background:#3d5afe">다 팔기</button><button class="fr-btn" data-taste="half" style="background:#3d5afe">반만 팔기</button><button class="fr-btn" data-taste="buy" style="background:#ff3b5c"></button></div>
           <div class="tr-next"><button class="fr-btn" data-taste="next"></button></div>`;
         root.scrollTop = 0;
         this.updateTaste();
@@ -7556,12 +7455,12 @@
         ['chart', 'order', 'credit'].forEach(k => scr.classList.toggle(`lock-${k}`, !this.isOpen(k)));
         if (!this.isOpen('chart')) {
           this.fullIndicators = this.fullIndicators || this.indicators;
-          this.indicators = { maList: [], volume: true };
+          this.indicators = { maList: this.fullIndicators.maList, volume: true };
         } else if (this.fullIndicators) {
           this.indicators = this.fullIndicators;
           this.fullIndicators = null;
         }
-        if (!this.isOpen('order')) { this.showBookMobile = false; this.miniBookOn = false; }
+        if (!this.isOpen('order')) this.showBookMobile = false;
         if (!this.isOpen('credit')) this.quickFund = this.fundType = 'cash';
         this.quickSide = null;
         this.renderQuickBar();
@@ -7883,9 +7782,9 @@
                 <div class="h-12 rounded-[8px] relative overflow-hidden" style="background:${t.c.bg};border:1px solid ${t.c.line}">
                   <div class="absolute inset-x-0 top-1/3 h-px" style="background:${t.c.grid}"></div>
                   <div class="absolute inset-x-0 top-2/3 h-px" style="background:${t.c.grid}"></div>
-                  <span class="absolute left-[22%] top-[22%] w-1.5 h-5 rounded-sm" style="background:#e15258"></span>
-                  <span class="absolute left-[45%] top-[40%] w-1.5 h-4 rounded-sm" style="background:#4285e8"></span>
-                  <span class="absolute left-[68%] top-[15%] w-1.5 h-6 rounded-sm" style="background:#e15258"></span>
+                  <span class="absolute left-[22%] top-[22%] w-1.5 h-5 rounded-sm" style="background:#ff3b5c"></span>
+                  <span class="absolute left-[45%] top-[40%] w-1.5 h-4 rounded-sm" style="background:#3d5afe"></span>
+                  <span class="absolute left-[68%] top-[15%] w-1.5 h-6 rounded-sm" style="background:#ff3b5c"></span>
                 </div>
                 <div class="mt-1 text-[0.6875rem] font-extrabold text-[#191f28]">${ok ? '' : '🔒 '}${t.name}${on ? ' ✓' : ''}</div>
                 <div class="text-[0.5625rem] text-[#8b95a1]">${t.cond}</div>
@@ -7972,7 +7871,7 @@
             } else {
               this.abandonArmedAt = now;
               ab.textContent = isMain ? '현재가로 마감?' : '정말 포기?';
-              ab.className = 'px-3 h-8 rounded-[10px] bg-[#fff0f1] text-[#e15258] text-xs font-extrabold cursor-pointer';
+              ab.className = 'px-3 h-8 rounded-[10px] bg-[#fff0f1] text-[#ff3b5c] text-xs font-extrabold cursor-pointer';
               setTimeout(() => {
                 if (document.body.contains(ab)) {
                   ab.textContent = isMain ? '지금 마감' : '포기';
@@ -8228,7 +8127,7 @@
             this.showToast('2~300 사이의 기간을 입력해 주세요.');
             return;
           }
-          const palette = ['#e68a2e', '#3a73cf', '#4d7341', '#2e9463', '#c048c9', '#d97706', '#0ea5e9'];
+          const palette = ['#f5a524', '#a46bf5', '#12b5a5', '#98a2b3', '#c048c9', '#d97706', '#0ea5e9'];
           const color = palette[this.indicators.maList.length % palette.length];
           this.indicators.maList.push({ type, period, color, active: true });
           document.getElementById('newMaPeriod').value = '';
