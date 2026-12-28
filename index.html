@@ -163,13 +163,14 @@
     @media (prefers-reduced-motion: reduce) { .end-bump { animation: none !important; } }
     /* ── 본게임 기능 단계별로 열기: 아직 안 열린 기능은 숨김 ── */
     #gameScreen.lock-chart #openIndicatorBtn, #gameScreen.lock-chart #tfGroup { visibility: hidden; }
+    #gameScreen.no-minute #minuteTfBtn, #gameScreen.no-minute #minuteMenu { display: none; }
     #gameScreen.lock-order #toggleBookBtn, #gameScreen.lock-order #miniBook, #gameScreen.lock-order #openOrderSheetBtn, #gameScreen.lock-order #autoExitChip { display: none; }
     #gameScreen.lock-order #orderBookPanel { display: none !important; }
     #gameScreen.lock-order #quickBar { display: block !important; }
     #gameScreen.lock-order footer > div { grid-template-columns: 1fr 1fr; }
     #gameScreen.lock-credit #tkFundWrap, #gameScreen.lock-credit #fundTypeWrap, #gameScreen.lock-credit .q-fund { display: none; }
 
-    /* ── 첫 판 (하루씩 넘기기) ── */
+    /* ── 첫 판 (메인처럼 시간이 흐르는 연습) ── */
     #firstRound { position: absolute; inset: 0; z-index: 70; background: #fff; color: #191f28; display: flex; flex-direction: column; word-break: keep-all; overflow-y: auto; overscroll-behavior: contain; padding-top: env(safe-area-inset-top); }
     #firstRound.hidden { display: none; }
     #firstRound .fr-head { display: flex; align-items: center; gap: 10px; padding: 10px 8px 0 20px; font-size: 17px; font-weight: 700; }
@@ -177,12 +178,9 @@
     #firstRound .fr-skip { height: 44px; padding: 0 12px; font-size: 15px; font-weight: 600; color: #4e5968; cursor: pointer; }
     #firstRound .fr-track { flex: none; margin: 4px 20px 0; height: 6px; border-radius: 3px; background: #eef0f3; overflow: hidden; }
     #firstRound .fr-track > div { height: 100%; width: 0; background: #3182f6; transition: width 0.2s ease-out; }
-    #firstRound .fr-money { padding: 18px 20px 0; }
-    #firstRound .fr-asset { font-size: 34px; line-height: 1.2; font-weight: 800; font-variant-numeric: tabular-nums; }
     #firstRound .fr-chart { flex: 1 1 0; min-height: 170px; margin: 12px 16px 0; overflow: hidden; }
     #firstRound .fr-chart svg { display: block; width: 100%; height: 100%; }
     #firstRound .fr-axis { display: flex; justify-content: space-between; padding: 6px 20px 0; font-size: 14px; color: #4e5968; font-variant-numeric: tabular-nums; }
-    #firstRound .fr-coach { flex: none; margin: 14px 20px 0; padding: 14px 16px; min-height: 75px; display: flex; align-items: center; border-radius: 14px; background: #f2f4f6; font-size: 16px; line-height: 1.45; font-weight: 600; text-wrap: balance; }
     #firstRound .fr-btns { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 20px max(20px, calc(env(safe-area-inset-bottom) + 12px)); }
     #firstRound .fr-btn { width: 100%; height: 58px; border-radius: 16px; font-size: 18px; font-weight: 700; cursor: pointer; transition: transform 0.12s ease-out; }
     #firstRound .fr-btn:active:not(:disabled) { transform: scale(0.97); }
@@ -196,6 +194,31 @@
     #firstRound .fr-bars .fr-bar > div { height: 100%; border-radius: 7px; }
     #firstRound .fr-note { margin: 14px 20px 0; font-size: 15px; line-height: 1.5; color: #4e5968; text-align: center; }
     #firstRound .fr-result .fr-btns { grid-template-columns: 1fr; }
+    #firstRound .lv-head { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 10px; font-variant-numeric: tabular-nums; }
+    #firstRound .lv-tag { display: inline-block; margin-right: 6px; padding: 3px 8px; border-radius: 6px; background: #17171c; color: #fff; font-size: 12px; font-weight: 700; vertical-align: 2px; }
+    #firstRound .lv-price { font-size: 21px; line-height: 1.2; font-weight: 800; text-align: right; }
+    #firstRound .lv-bar { flex: none; height: 3px; background: #eef0f3; }
+    #firstRound .lv-bar > div { height: 100%; width: 0; background: #3182f6; }
+    #firstRound .lv-acct { flex: none; display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; padding: 9px 14px; background: #f7f9fb; border-bottom: 1px solid #eef0f3; font-size: 12px; color: #4e5968; font-variant-numeric: tabular-nums; }
+    #firstRound .lv-acct b { display: block; margin: 1px 0; font-size: 15px; font-weight: 700; color: #191f28; }
+    #firstRound .lv-acct i { font-style: normal; font-weight: 700; }
+    #firstRound .lv-guide { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 2px 0 14px; min-height: 44px; background: #ebf4ff; color: #1b4fb8; font-size: 15px; line-height: 1.35; font-weight: 700; }
+    #firstRound .lv-guide .fr-skip { flex: none; }
+    #firstRound .lv-chart { margin: 0; }
+    #firstRound .lv-trade { flex: none; height: 96px; padding: 0 14px 4px; border-top: 1px solid #eef0f3; background: #fff; display: flex; flex-direction: column; justify-content: center; }
+    #firstRound .lv-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    #firstRound .lv-two .fr-btn { height: 54px; color: #fff; }
+    #firstRound .lv-pick { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; font-size: 14px; font-weight: 700; }
+    #firstRound .lv-pick button { height: 32px; padding: 0 12px; border-radius: 8px; background: #f2f4f6; color: #4e5968; font-size: 13px; font-weight: 700; cursor: pointer; }
+    #firstRound .lv-four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    #firstRound .lv-four .fr-btn { height: 44px; border-radius: 12px; font-size: 16px; color: #fff; }
+    #firstRound .lv-next { flex: none; padding: 0 14px max(14px, calc(env(safe-area-inset-bottom) + 10px)); }
+    #firstRound .lv-next .fr-btn { height: 54px; font-size: 17px; color: #fff; background: #17171c; }
+    #firstRound .lv-dim { position: absolute; inset: 0; z-index: 1; background: rgba(10, 14, 22, 0.62); }
+    #firstRound .lv-intro { position: absolute; z-index: 3; left: 24px; right: 24px; bottom: 182px; max-width: 400px; margin: 0 auto; padding: 20px; border-radius: 20px; background: #fff; }
+    #firstRound .lv-intro h1 { margin: 0; font-size: 20px; line-height: 1.4; font-weight: 800; outline: none; }
+    #firstRound .lv-intro p { margin: 8px 0 16px; font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+    #firstRound.lv-wait .lv-trade { position: relative; z-index: 2; pointer-events: none; }
     #firstRound .tr-title { margin: 14px 20px 0; font-size: 26px; line-height: 1.3; font-weight: 800; outline: none; }
     #firstRound .tr-box { flex: none; margin: 12px 20px 0; padding: 12px 16px; border-radius: 14px; background: #f2f4f6; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
     #firstRound .tr-row { display: flex; justify-content: space-between; gap: 12px; }
@@ -381,7 +404,7 @@
           <button id="quizBackBtn" class="w-9 h-9 rounded-full bg-[#f2f4f6] flex items-center justify-center text-[#4e5968] text-sm font-bold cursor-pointer">←</button>
           <div class="text-center">
             <div class="text-[0.6875rem] text-[#8b95a1] font-bold">🎯 업다운 퀴즈</div>
-            <div id="quizProgress" class="font-mono-num text-sm font-extrabold text-[#191f28]">1 / 10</div>
+            <div id="quizProgress" class="font-mono-num text-sm font-extrabold text-[#191f28]">1 / 5</div>
           </div>
           <div class="text-right w-16">
             <div id="quizScore" class="font-mono-num text-lg font-extrabold text-[#3182f6] leading-none">0</div>
@@ -850,7 +873,7 @@
       </div>
     </div>
 
-    <!-- 첫 판: 하루씩 넘기기 (처음 온 사람에게 가장 먼저 보이는 화면) -->
+    <!-- 첫 판: 메인처럼 시간이 흐르는 연습 (처음 온 사람에게 가장 먼저 보이는 화면) -->
     <div id="firstRound" class="hidden" role="dialog" aria-modal="true" aria-label="첫 판"></div>
 
     <!-- 이번 주 위기 판 경고 -->
@@ -1015,6 +1038,7 @@
     const MAX_PLAY_DAYS = 180;          // 종목당 최대 180거래일 플레이
     const HISTORY_DAYS = 960;           // 시작 시점 이전 일봉 최대 960거래일(약 4년)까지 표시
     const MINUTES_PER_DAY = 390;        // 09:00 ~ 15:29 (390개 1분봉)
+    const SLOW_PICK = 10;               // 메인에서 사고팔 양을 고르는 동안의 배속
     const HISTORY_MINUTE_DAYS = 15;     // 분봉 과거 데이터 (15거래일 = 5,850개 1분봉, 30분봉도 195봉 확보)
     const HISTORY_MINUTE_COUNT = HISTORY_MINUTE_DAYS * MINUTES_PER_DAY;
     const FEE_RATE = 0;                 // 연습용: 거래수수료 없음
@@ -1156,6 +1180,8 @@
     };
     // 앱인토스 광고 그룹 ID — 콘솔에서 발급받은 보상형 광고 ID로 바꿔 주세요 (지금은 테스트 ID)
     const AD_REWARDED_ID = 'ait-ad-test-rewarded-id';
+    // 광고를 켰는지: 위 ID를 실제 ID로 바꾸면 자동으로 켜짐. 하루 판수(MAIN.BASE, MAX_ADS)가 이 값에 따라 바뀜
+    const ADS_ON = !AD_REWARDED_ID.includes('test');
     // 홈 하단 배너 광고 그룹 ID (콘솔 발급 후 교체. 테스트 ID로 실제 노출 금지)
     const AD_BANNER_ID = 'ait-ad-test-banner-id';
     const APP_DEEPLINK = 'intoss://chart-trader';
@@ -1210,15 +1236,16 @@
       }
     };
 
-    // ── 첫 판 (하루씩 넘기기) ──
-    // 주가 데이터를 쓰지 않고 직접 만든 연습용 차트로, 사기·팔기·하루 넘기기만 해 보는 짧은 판.
+    // ── 첫 판 (메인처럼 시간이 흐르는 연습) ──
+    // 주가 데이터를 쓰지 않고 직접 만든 연습용 차트. 메인과 같은 자리에 같은 버튼을 두고 5일만 해 본다.
     const FIRST = {
-      HIST: 40,           // 처음부터 보이는 날 수
-      DAYS: 15,           // 넘길 수 있는 날 수
+      HIST: 45,           // 처음부터 보이는 날 수
+      DAYS: 5,            // 해 보는 날 수
+      TPD: 60,            // 하루를 나눈 칸 수
+      TICKS: 10,          // 1초에 흐르는 칸 수 (하루 6초)
       CASH: 10000000,
-      VOLUME_AFTER: 3,    // 이만큼 판을 마치면 거래량이 보임
       // 첫 차트는 모두에게 같은 것 (seed, [날, 가격] 꺾이는 점)
-      OPENING: { seed: 7, anchors: [[0, 21800], [14, 24600], [30, 19400], [39, 18900], [44, 20600], [49, 19900], [55, 23800]] }
+      OPENING: { seed: 19, anchors: [[0, 9100], [12, 8300], [24, 9900], [33, 9200], [41, 10300], [44, 9900], [45, 10350], [46, 10100], [47, 10800], [48, 10500], [49, 11200]] }
     };
     const FirstRound = {
       rng(seed) {
@@ -1230,16 +1257,13 @@
           return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
         };
       },
-      // 두 번째 판부터: 5~11일마다 방향이 바뀌는 차트
+      // 두 번째 판부터: 지난 차트는 5~11일마다, 해 보는 5일은 날마다 방향이 바뀜
       randomPlan(seed) {
-        const rnd = this.rng(seed), last = FIRST.HIST + FIRST.DAYS;
+        const rnd = this.rng(seed), start = FIRST.HIST - 1;
         const anchors = [[0, 8000 + rnd() * 50000]];
-        let day = 0;
-        while (day < last) {
-          day = Math.min(last, day + 5 + Math.floor(rnd() * 7));
-          const prev = anchors[anchors.length - 1][1];
-          anchors.push([day, prev * (0.84 + rnd() * 0.34)]);
-        }
+        const add = (day, k) => anchors.push([day, anchors[anchors.length - 1][1] * k]);
+        for (let day = 0; day < start;) { day = Math.min(start, day + 5 + Math.floor(rnd() * 7)); add(day, 0.86 + rnd() * 0.3); }
+        for (let d = 1; d <= FIRST.DAYS; d++) add(start + d, 0.94 + rnd() * 0.125);
         return { seed, anchors };
       },
       makeSeries({ seed, anchors, pins = [] }, cfg = FIRST) {
@@ -1260,19 +1284,62 @@
         }
         return out;
       },
-      // day일을 넘긴 시점의 내 자산
-      value(series, trades, day) {
-        const price = (d) => series[FIRST.HIST + d - 1].c;
-        let cash = FIRST.CASH, qty = 0;
-        for (const t of trades) {
-          if (t.type === 'buy') { qty = cash / price(t.day); cash = 0; }
-          else { cash = qty * price(t.day); qty = 0; }
-        }
-        const asset = cash + qty * price(day);
-        return { asset, holding: qty > 0, price: price(day), ret: (asset / FIRST.CASH - 1) * 100 };
+      // tick번째 칸의 가격: 그날 시작값에서 마감값까지 흔들리며 감
+      priceAt(series, tick) {
+        const d = Math.min(FIRST.DAYS - 1, Math.floor(tick / FIRST.TPD)), b = series[FIRST.HIST + d];
+        const f = Math.min(1, (tick - d * FIRST.TPD) / (FIRST.TPD - 1)), unit = b.o >= 20000 ? 50 : 10;
+        const wave = b.o * 0.012 * Math.sin(Math.PI * f) * (Math.sin(f * 17 + d * 2) * 0.7 + Math.sin(f * 41 + d) * 0.4);
+        return Math.round((b.o + (b.c - b.o) * f + wave) / unit) * unit;
       },
-      holdReturn(series) {
-        return (series[series.length - 1].c / series[FIRST.HIST - 1].c - 1) * 100;
+      // tick까지 보이는 봉 (오늘 봉은 자라는 중)
+      viewAt(series, tick) {
+        const out = series.slice(0, FIRST.HIST), last = Math.min(FIRST.DAYS - 1, Math.floor(tick / FIRST.TPD));
+        for (let d = 0; d <= last; d++) {
+          const from = d * FIRST.TPD, to = Math.min(tick, from + FIRST.TPD - 1), o = series[FIRST.HIST + d].o;
+          let h = o, l = o, c = o;
+          for (let k = from; k <= to; k++) { c = this.priceAt(series, k); h = Math.max(h, c); l = Math.min(l, c); }
+          out.push({ o, c, h, l, v: series[FIRST.HIST + d].v * (to - from + 1) / FIRST.TPD });
+        }
+        return out;
+      },
+      account(series, trades, tick) {
+        let cash = FIRST.CASH, qty = 0, avg = 0;
+        for (const t of trades) {
+          const p = this.priceAt(series, t.tick);
+          if (t.type === 'buy') { avg = (avg * qty + p * t.qty) / (qty + t.qty); qty += t.qty; cash -= p * t.qty; }
+          else { qty -= t.qty; cash += p * t.qty; }
+        }
+        const price = this.priceAt(series, tick), asset = cash + qty * price;
+        return { cash, qty, avg, price, asset, ret: (asset / FIRST.CASH - 1) * 100 };
+      },
+      // 흐르는 차트: 오른쪽 가격 눈금, 지금 가격, 내가 산 가격, 거래량
+      liveSvg(view, W, H, trades, now) {
+        const axis = 66, plot = W - axis, volH = Math.round(H * 0.16), top = 28, bottom = H - volH - 26;
+        const hi = Math.max(...view.map(d => d.h), now.qty ? now.avg : 0), lo = Math.min(...view.map(d => d.l), now.qty ? now.avg : Infinity);
+        const y = (v) => top + (hi - v) / (hi - lo) * (bottom - top), step = (plot - 10) / (FIRST.HIST + FIRST.DAYS + 1), bw = step * 0.66;
+        const x = (i) => 5 + step * (i + 0.5), maxV = Math.max(...view.map(d => d.v)), won = (v) => Math.round(v).toLocaleString('ko-KR');
+        const P = { up: '', down: '' }, K = { up: '', down: '' }, V = { up: '', down: '' }, color = { up: '#d9363e', down: '#2f6fe0' };
+        const box = (i, a, b) => `M${(x(i) - bw / 2).toFixed(1)} ${a.toFixed(1)}h${bw.toFixed(1)}V${b.toFixed(1)}h-${bw.toFixed(1)}Z`;
+        view.forEach((d, i) => {
+          const dir = d.c >= d.o ? 'up' : 'down', t = y(Math.max(d.o, d.c));
+          P[dir] += box(i, t, Math.max(t + 1.5, y(Math.min(d.o, d.c))));
+          K[dir] += `M${x(i).toFixed(1)} ${y(d.h).toFixed(1)}V${y(d.l).toFixed(1)}`;
+          V[dir] += box(i, H - 2 - d.v / maxV * (volH - 16), H - 2);
+        });
+        const cy = y(now.price), text = (tx, ty, str, extra) => `<text x="${tx}" y="${ty.toFixed(1)}" ${extra}>${str}</text>`;
+        const grid = [0, 1, 2, 3, 4].map(k => {
+          const v = hi - (hi - lo) * k / 4, gy = y(v);
+          return `<path d="M0 ${gy.toFixed(1)}H${plot}" stroke="#eef0f3"/>` + (Math.abs(gy - cy) < 20 ? '' : text(W - 6, gy + 4, won(v), 'text-anchor="end" font-size="12" fill="#4e5968"'));
+        }).join('');
+        const marks = trades.map(t => {
+          const i = FIRST.HIST + Math.min(FIRST.DAYS - 1, Math.floor(t.tick / FIRST.TPD)), buy = t.type === 'buy', my = buy ? y(view[i].l) + 18 : y(view[i].h) - 16;
+          return `<circle cx="${x(i).toFixed(1)}" cy="${my.toFixed(1)}" r="10" fill="${buy ? '#c9303a' : '#1b64da'}"/>` + text(x(i).toFixed(1), my + 4, buy ? '삼' : '팜', 'text-anchor="middle" font-size="11" font-weight="700" fill="#fff"');
+        }).join('');
+        const avg = !now.qty ? '' : `<path d="M0 ${y(now.avg).toFixed(1)}H${plot}" stroke="#d9363e" stroke-width="1.4" stroke-dasharray="5 4"/>` + text(6, y(now.avg) - 6, `내가 산 가격 ${won(now.avg)}`, 'font-size="12" font-weight="700" fill="#c9303a" stroke="#fff" stroke-width="4" paint-order="stroke"');
+        return `<svg role="img" aria-label="시간이 흐르는 연습용 차트" viewBox="0 0 ${W} ${H}">${grid}<path d="M${plot} 0V${H}M0 ${H - volH - 4}H${W}" stroke="#e5e8eb"/>
+          ${text(6, 16, '일봉', 'font-size="12" font-weight="600" fill="#4e5968"')}${text(6, H - volH + 9, '거래량', 'font-size="12" font-weight="600" fill="#4e5968"')}
+          ${['up', 'down'].map(k => `<path d="${K[k]}" stroke="${color[k]}" stroke-width="1.2" fill="none"/><path d="${P[k]}" fill="${color[k]}"/><path d="${V[k]}" fill="${color[k]}" opacity="0.5"/>`).join('')}
+          ${avg}${marks}<path d="M${plot} ${cy.toFixed(1)}l7 -12H${W}v24H${plot + 7}Z" fill="#17171c"/>${text(W - 6, cy + 5, won(now.price), 'text-anchor="end" font-size="13" font-weight="700" fill="#fff"')}</svg>`;
       },
       headline(ret, hold, traded) {
         if (!traded) return '한 번도 사지 않았어요. 다음 판엔 사 볼까요?';
@@ -1284,32 +1351,28 @@
         return `들고만 있을 때보다 ${Math.abs(gap).toFixed(1)}%p ${verb}`;
       },
       // stuck: { at, avg } 물린 판이면 산 날과 내 평균 가격
-      chartSvg(view, W, H, trades, showVolume, cfg = FIRST, stuck = null) {
+      chartSvg(view, W, H, trades, cfg = FIRST, stuck = null) {
         const total = cfg.HIST + cfg.DAYS;
-        const volH = showVolume ? Math.round(H * 0.18) : 0, priceH = H - volH;
         const hi = Math.max(...view.map(d => d.h), stuck ? stuck.avg : 0), lo = Math.min(...view.map(d => d.l));
         const pad = stuck ? 0 : (hi - lo) * 0.08, edge = stuck ? 27 : 8; // 물린 판은 '물' 표시가 잘리지 않을 만큼 비움
-        const y = (v) => edge + (hi + pad - v) / (hi - lo + pad * 2) * (priceH - edge * 2);
+        const y = (v) => edge + (hi + pad - v) / (hi - lo + pad * 2) * (H - edge * 2);
         const step = (W - 12) / total, bw = step * 0.62;
         const x = (i) => 6 + step * (i + 0.5);
-        const maxV = Math.max(...view.map(d => d.v));
-        const paths = { up: '', down: '' }, wicks = { up: '', down: '' }, vols = { up: '', down: '' };
+        const paths = { up: '', down: '' }, wicks = { up: '', down: '' };
         const box = (i, top, bottom) => `M${(x(i) - bw / 2).toFixed(1)} ${top.toFixed(1)}h${bw.toFixed(1)}V${bottom.toFixed(1)}h-${bw.toFixed(1)}Z`;
         view.forEach((d, i) => {
           const dir = d.c >= d.o ? 'up' : 'down', top = y(Math.max(d.o, d.c));
           paths[dir] += box(i, top, Math.max(top + 1.5, y(Math.min(d.o, d.c))));
           wicks[dir] += `M${x(i).toFixed(1)} ${y(d.h).toFixed(1)}V${y(d.l).toFixed(1)}`;
-          if (showVolume) vols[dir] += box(i, H - d.v / maxV * (volH - 6), H);
         });
         const color = { up: '#d9363e', down: '#2f6fe0' };
         const candles = ['up', 'down'].map(k => `
           <path d="${wicks[k]}" stroke="${color[k]}" stroke-width="1.2" fill="none"/>
-          <path d="${paths[k]}" fill="${color[k]}"/>
-          <path d="${vols[k]}" fill="${color[k]}" opacity="0.45"/>`).join('');
+          <path d="${paths[k]}" fill="${color[k]}"/>`).join('');
         const lastY = y(view[view.length - 1].c).toFixed(1);
         const marks = trades.map(t => {
           const i = cfg.HIST + t.day - 1, buy = t.type === 'buy';
-          const my = Math.max(14, Math.min(priceH - 14, buy ? y(view[i].l) + 18 : y(view[i].h) - 18));
+          const my = Math.max(14, Math.min(H - 14, buy ? y(view[i].l) + 18 : y(view[i].h) - 18));
           return `<circle cx="${x(i).toFixed(1)}" cy="${my.toFixed(1)}" r="11" fill="${buy ? '#c9303a' : '#1b64da'}"/>
             <text x="${x(i).toFixed(1)}" y="${(my + 4).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${buy ? '삼' : t.type === 'half' ? '반' : '팜'}</text>`;
         }).join('');
@@ -1372,8 +1435,8 @@
     const UNLOCKS = [
       { key: 'basic', after: 0, name: '사고팔기', title: '이제 진짜 주가예요', target: ['#quickBar', '#orderTicket'],
         text: '시간은 저절로 흘러요. 「매수」나 「매도」를 누르고 얼마나 사고팔지 골라요.' },
-      { key: 'chart', after: 1, name: '지표와 주·월·분 차트', title: '새로 열렸어요: 지표', target: ['#openIndicatorBtn'],
-        text: '차트에 평균선이 생겼어요. 「지표」에서 보조선을 켜고 끌 수 있어요. 왼쪽 버튼으로 주·월·분 차트도 봐요.' },
+      { key: 'chart', after: 1, name: '지표와 주·월 차트', title: '새로 열렸어요: 지표', target: ['#openIndicatorBtn'],
+        text: '차트에 평균선이 생겼어요. 「지표」에서 보조선을 켜고 끌 수 있어요. 왼쪽 버튼으로 주·월 차트도 봐요.' },
       { key: 'order', after: 2, name: '호가와 주문', title: '새로 열렸어요: 호가·주문', target: ['#openOrderSheetBtn'],
         text: '사고팔 가격을 직접 정할 수 있어요. 정해 둔 손실이나 수익에서 자동으로 팔게 할 수도 있어요.' },
       { key: 'credit', after: 4, name: '신용', title: '새로 열렸어요: 신용', target: ['#quickBar', '#orderTicket'],
@@ -1440,8 +1503,8 @@
       { key: 'scalp_5',        icon: '🌩️', title: '단타의 신',          desc: '단타 한 판 +5% 이상' },
       { key: 'scalp_50',       icon: '⏱️', title: '단타 마니아',        desc: '단타 50판' },
       { key: 'crisis_escape',  icon: '🧗', title: '위기 탈출',          desc: '위기 판에서 주가가 내 평균 가격을 넘었어요' },
-      { key: 'quiz_perfect',   icon: '🔮', title: '족집게',             desc: '업다운 퀴즈 10문제 모두 정답' },
-      { key: 'quiz_master',    icon: '🧩', title: '퀴즈 고수',          desc: '업다운 퀴즈 8개 이상을 10번' }
+      { key: 'quiz_perfect',   icon: '🔮', title: '족집게',             desc: '업다운 퀴즈 5문제 모두 정답' },
+      { key: 'quiz_master',    icon: '🧩', title: '퀴즈 고수',          desc: '업다운 퀴즈 4개 이상을 10번' }
     ];
 
     const MISSIONS = [
@@ -1592,27 +1655,35 @@
       return { level, into: rest, need };
     }
 
+    // 업다운 퀴즈: 하루 1번 5문제. GOAL개 이상 맞히면 그날 메인 종목 +1 (운이 주간 수익을 흔들지 않게 1개만)
+    const QUIZ = { N: 5, GOAL: 4, QUEST: 3 };
+
     const QUEST_POOL = [
       { key: 'main_1',       icon: '💰', title: '메인 종목 1개 마감',             goal: 1, xp: 40 },
       { key: 'main_2',       icon: '🏁', title: '메인 종목 2개 마감',             goal: 2, xp: 60 },
       { key: 'profit_sells', icon: '💸', title: '수익 내고 매도 3번',             goal: 3, xp: 40 },
       { key: 'beat_hold',    icon: '🧠', title: '그냥 보유보다 잘하기 1번',       goal: 1, xp: 60 },
       { key: 'quiz_play',    icon: '🎯', title: '업다운 퀴즈 1판',                goal: 1, xp: 30 },
-      { key: 'quiz_6',       icon: '🔮', title: '업다운 퀴즈 6개 이상 맞히기',    goal: 1, xp: 60 },
+      { key: 'quiz_6',       icon: '🔮', title: '업다운 퀴즈 3개 이상 맞히기',    goal: 1, xp: 60 },
       { key: 'scalp_1',      icon: '⏱️', title: '단타 타임어택 1판',              goal: 1, xp: 30 },
       { key: 'signal_buy',   icon: '📐', title: '기술적 신호(RSI·골든크로스 등)에서 매수', goal: 1, xp: 40 }
     ];
 
     ProfileStore.prototype.ensureExtras = function () {
       if (typeof this.data.xp !== 'number') this.data.xp = 0;
-      if (!this.data.quiz) this.data.quiz = { best: 0, plays: 0 };
+      if (!this.data.quiz) this.data.quiz = { best: 0, plays: 0, n: QUIZ.N };
       if (!this.data.quests) this.data.quests = { date: '', list: [], progress: {}, done: {} };
       if (!this.data.bests) this.data.bests = {};
       // 예전 퀘스트·퀴즈 점수 체계 정리
       if (this.data.quests && (this.data.quests.list || []).some(k => !QUEST_POOL.find(x => x.key === k))) {
         this.data.quests = { date: '', list: [], progress: {}, done: {} };
       }
-      if (this.data.quiz && this.data.quiz.best > 10) this.data.quiz.best = 0;
+      // 10문제이던 때의 최고 기록은 5문제 기준으로 줄임 (8/10 → 4/5)
+      if (this.data.quiz.n !== QUIZ.N) {
+        const best = this.data.quiz.best || 0;
+        this.data.quiz.best = best > 10 ? 0 : Math.floor(best / 2);
+        this.data.quiz.n = QUIZ.N;
+      }
       if (!this.data.cosmetic) this.data.cosmetic = { title: 'rookie', theme: 'default', seen: ['t:rookie', 'th:default'] };
     };
 
@@ -1830,7 +1901,7 @@
     }
 
     const MAIN = {
-      DAYS: 60, FIRST: 30, BASE: 4, BASE_FIRST: 5, AD_STEP: 2, MAX_ADS: 4, DEPOSIT_AT: 10000000, DEPOSIT: 10000000,
+      DAYS: 60, FIRST: 30, BASE: ADS_ON ? 4 : 5, BASE_FIRST: 5, AD_STEP: 2, MAX_ADS: ADS_ON ? 2 : 0, DEPOSIT_AT: 10000000, DEPOSIT: 10000000,
       GAP: 60, HIST: MIN_HISTORY_DAYS
     };
     // 메인 판: 먼저 30거래일(FIRST) 플레이 → 끝나면 광고 보고 30일 더(총 DAYS=60) 이어 갈 수 있음. 데이터는 처음부터 60일치 준비.
@@ -1943,7 +2014,7 @@
         if (!cur.days[key]) cur.days[key] = { done: 0, ads: 0, q8: false, q10: false, qz: false, qb: 0 };
         return cur.days[key];
       }
-      // 하루 기본 종목: 처음 시작한 날 5개, 다음 날부터 4개 (+광고 1번에 2개, 하루 4번 → 최대 12~13개)
+      // 하루 기본 종목: 광고를 켜기 전에는 매일 5개. 켠 뒤에는 4개(처음 시작한 날은 5개) + 광고 1번에 2개씩 하루 2번
       baseFor(key) {
         if (!this.data.firstDay) this.data.firstDay = key;
         return key === this.data.firstDay ? MAIN.BASE_FIRST : MAIN.BASE;
@@ -1975,7 +2046,7 @@
         this.save();
         return this.attendReward(n);
       }
-      // 퀴즈 보너스: 하루 1번 · 6개 +1, 8개 +2, 10개 +3 (옛 기록은 8개·만점 각 +1)
+      // 퀴즈 보너스: 하루 1번 · 4개 이상 +1 (옛 기록은 그날 받은 만큼 그대로)
       quizBonus(d) {
         if (!d) return 0;
         return d.qb != null && (d.qz || d.qb) ? d.qb : (d.q8 ? 1 : 0) + (d.q10 ? 1 : 0);
@@ -2467,10 +2538,11 @@
         this.baseVisibleBars = 240; // 가로·세로 동일 비율 줌 기준 봉 수
         this.scrollOffset = 0;      // 우측 끝 기준 과거 스크롤 봉 수
 
-        // 자동 재생 상태 (1분봉 기준 1x=1초, 10x, 30x, 100x)
+        // 자동 재생 상태 (30x면 1초에 30분이 흐름)
         this.isAutoPlaying = false;
-        this.speedLevels = [1, 10, 30, 100];
-        this.speedIdx = 0;
+        this.speedLevels = [30, 100];
+        this.speedIdx = 1;
+        this.slowUntil = 0;         // 메인에서 사고팔 양을 고르는 동안 느려지는 끝 시각
         this.rafId = null;
         this.lastFrameTs = 0;
         this.minuteAcc = 0;
@@ -3037,10 +3109,10 @@
       /**
        * 현재 선택된 타임프레임(일/주/월/년/1분/5분/15분/30분)에 맞는 캔들 배열 반환
        */
-      getActiveBars() {
+      getActiveBars(timeframe = this.timeframe) {
         // 분봉 계열 (1m, 5m, 15m, 30m) - 과거 15거래일 데이터 포함
-        if (this.timeframe.endsWith('m')) {
-          const step = parseInt(this.timeframe, 10) || 1;
+        if (timeframe.endsWith('m')) {
+          const step = parseInt(timeframe, 10) || 1;
           const neededRaw = Math.min(this.currentIndex + 1, (this.visibleBars + this.scrollOffset + 220) * step);
           const startRaw = Math.max(0, this.currentIndex + 1 - neededRaw);
 
@@ -3095,12 +3167,12 @@
         };
 
         const dailyAll = this.historyDailyBars.concat(this.playDailyCache, [todayBar]);
-        if (this.timeframe === '1d') return dailyAll;
+        if (timeframe === '1d') return dailyAll;
 
         // 주봉(1w), 월봉(1M), 연봉(1y) 집계
-        const keyFn = this.timeframe === '1w'
+        const keyFn = timeframe === '1w'
           ? (b) => b.weekKey
-          : this.timeframe === '1M'
+          : timeframe === '1M'
             ? (b) => `${b.year}-${b.month}`
             : (b) => `${b.year}`;
 
@@ -3308,7 +3380,7 @@
       }
 
       /**
-       * 자동 재생 (1x=1분봉/초, 10x, 30x, 100x)
+       * 자동 재생 (메인 100x·30x, 단타 10x·5x. 100x면 1초에 100분)
        */
       toggleAutoPlay() {
         if (this.isAutoPlaying) this.stopAutoPlay();
@@ -3326,7 +3398,8 @@
           if (!this.isAutoPlaying) return;
           const dt = Math.min(0.1, (ts - this.lastFrameTs) / 1000);
           this.lastFrameTs = ts;
-          const speed = this.speedLevels[this.speedIdx];
+          const slow = this.slowUntil > ts;
+          const speed = slow ? Math.min(SLOW_PICK, this.speedLevels[this.speedIdx]) : this.speedLevels[this.speedIdx];
           this.minuteAcc += dt * speed;
           const steps = Math.floor(this.minuteAcc);
           if (steps >= 1) {
@@ -3376,7 +3449,12 @@
         const speed = this.speedLevels[this.speedIdx];
         document.getElementById('speedBtnVal').textContent = `${speed}x`;
         this.renderSpeedDots();
-        this.showToast(`재생 속도 ${speed}배속 (1초 = ${speed}분봉)${this.mode.key === 'scalp' ? ' · 단타는 최대 10배' : ''}`);
+        this.showToast(`${this.speedIdx ? '빠르게' : '천천히'} · 하루가 약 ${Math.round(MINUTES_PER_DAY / speed)}초예요`);
+      }
+
+      // 메인에서 매수·매도를 고르려고 누르면 잠깐 느려짐 (계속 열어 두어도 5초 뒤에는 원래 속도)
+      slowForPick() {
+        if (this.mode && this.mode.key === 'main') this.slowUntil = performance.now() + 5000;
       }
 
       /**
@@ -4390,13 +4468,14 @@
         this.loadRound(0);
       }
 
-      // 단타는 1·2·5·10배(10배로 시작), 메인은 1·10·30·100배(30배로 시작)
+      // 메인은 100배로 시작해 30배로, 단타는 10배로 시작해 5배로 늦출 수 있음
       applyModeSpeeds() {
         this.stopAutoPlay();
         const scalp = this.mode.key === 'scalp';
-        this.speedLevels = scalp ? [1, 2, 5, 10] : [1, 10, 30, 100];
-        const def = scalp ? 10 : 30;
-        this.speedIdx = this.speedLevels.indexOf(def);
+        this.speedLevels = scalp ? [5, 10] : [30, 100];
+        this.speedIdx = 1;
+        this.slowUntil = 0;
+        const def = this.speedLevels[1];
         const el = document.getElementById('speedBtnVal');
         if (el) el.textContent = `${def}x`;
         this.renderSpeedDots();
@@ -4843,7 +4922,7 @@
         const gift = todayDone ? this.main.attendReward(nextDay) : 0;
         const dayRec = todayDone ? this.main.dayOf(this.main.current(true), M.key) : null;
         const tomorrow = todayDone ? `
-          <div class="mt-2.5 rounded-[12px] bg-[#ebf4ff] px-3 py-2 text-[0.75rem] font-bold leading-relaxed text-[#1b64da] text-center">오늘 종목을 모두 끝냈어요<br/>내일 ${MAIN.BASE + gift}종목이 새로 열려요 · 🔥 ${nextDay}일 연속${gift ? ` 보너스 +${gift}` : ''}${dayRec && !dayRec.qz ? '<br/>업다운 퀴즈를 풀면 오늘 최대 3종목 더' : ''}</div>` : '';
+          <div class="mt-2.5 rounded-[12px] bg-[#ebf4ff] px-3 py-2 text-[0.75rem] font-bold leading-relaxed text-[#1b64da] text-center">오늘 종목을 모두 끝냈어요<br/>내일 ${MAIN.BASE + gift}종목이 새로 열려요 · 🔥 ${nextDay}일 연속${gift ? ` 보너스 +${gift}` : ''}${dayRec && !dayRec.qz ? '<br/>업다운 퀴즈에서 4개 이상 맞히면 오늘 1종목 더' : ''}</div>` : '';
         const K = r.crisis, N = r.crisisKind;
         const crisisTop = !K ? '' : `
           <div id="crisisHead" class="rounded-[16px] px-4 py-3 text-white" style="background:${N.color};word-break:keep-all">
@@ -5341,7 +5420,7 @@
           ? `최고 <span class="${top.pnl > 0 ? 'kr-up' : top.pnl < 0 ? 'kr-down' : ''}">${fmtKRW(top.pnl, true)} (${fmtPct(top.pct)})</span>` : '기록 없음';
         const qd = this.main.dayOf(cur, kstKey());
         document.getElementById('upDownBest').textContent =
-          qd && qd.qz ? `오늘 완료 · 종목 +${this.main.quizBonus(qd)} · 최고 ${this.profile.data.quiz.best || 0}/10` : `오늘 1번 · 최고 ${this.profile.data.quiz.best || 0}/10`;
+          qd && qd.qz ? `오늘 완료 · 종목 +${this.main.quizBonus(qd)} · 최고 ${this.profile.data.quiz.best || 0}/${QUIZ.N}` : `오늘 1번 · 최고 ${this.profile.data.quiz.best || 0}/${QUIZ.N}`;
 
         const t = TITLES.find(x => x.key === this.cosmetic().title) || TITLES[0];
         document.getElementById('titleChipText').textContent = t.name;
@@ -5462,7 +5541,7 @@
             <li>· 종목 마감 30 XP · 수익으로 마감 +20</li>
             <li>· 초과수익 1%p당 +2 XP (최대 +60)</li>
             <li>· 퀘스트 완료 30~40 XP · 업적 40 XP</li>
-            <li>· 업다운 퀴즈 10 + 정답 1개당 8 XP</li>
+            <li>· 업다운 퀴즈 10 + 정답 1개당 16 XP</li>
           </ul>`;
         document.getElementById('levelModal').classList.remove('hidden');
       }
@@ -5615,7 +5694,7 @@
 
       /**
        * ============================================================================
-       * 14. 업다운 퀴즈 (최근 60일 일봉 → 다음 거래일 상승/하락 예측 10문제)
+       * 14. 업다운 퀴즈 (최근 60일 일봉 → 며칠 뒤 상승/하락 예측 5문제)
        * ============================================================================
        */
       async startQuiz() {
@@ -5626,7 +5705,7 @@
         if (qDay.qz) { this.showToast('오늘 퀴즈는 이미 풀었어요. 내일 0시에 다시 열려요.'); return; }
         qDay.qz = true; qDay.qb = 0; this.main.save();
         this.readNickname();
-        this.quiz = { n: 10, idx: 0, correct: 0, answered: false, q: null, marks: [] };
+        this.quiz = { n: QUIZ.N, idx: 0, correct: 0, answered: false, q: null, marks: [] };
         this.roundUnlocks = [];
         this.roundXp = 0;
         document.getElementById('lobbyScreen').classList.add('hidden');
@@ -5920,37 +5999,37 @@
         p.data.quiz.plays += 1;
         p.save();
         this.bumpQuest('quiz_play');
-        if (qz.correct >= 6) this.bumpQuest('quiz_6');
-        if (qz.correct >= 8) {
+        if (qz.correct >= QUIZ.QUEST) this.bumpQuest('quiz_6');
+        if (qz.correct >= QUIZ.GOAL) {
           p.data.quiz.eight = (p.data.quiz.eight || 0) + 1;
           p.save();
           if (p.data.quiz.eight >= 10) this.notifyUnlock('ach', 'quiz_master');
         }
         if (qz.correct === qz.n) this.notifyUnlock('ach', 'quiz_perfect');
-        this.gainXp(10 + qz.correct * 8);
+        this.gainXp(10 + qz.correct * 16);
 
-        // 메인 종목 보상 (하루 1번): 6개 +1, 8개 +2, 10개 +3
+        // 메인 종목 보상 (하루 1번): 4개 이상 +1
         const cur = this.mainCur();
         const day = this.main.day(cur, kstKey());
         const rewards = [];
-        const bonus = qz.correct >= 10 ? 3 : qz.correct >= 8 ? 2 : qz.correct >= 6 ? 1 : 0;
+        const bonus = qz.correct >= QUIZ.GOAL ? 1 : 0;
         day.qz = true; day.qb = bonus;
         if (bonus > 0) rewards.push(`🎁 ${qz.correct}개 정답 · 오늘 메인 종목 +${bonus}`);
-        else rewards.push('6개부터 보상이 있어요 · 내일 다시 도전해요');
+        else rewards.push(`${QUIZ.GOAL}개부터 메인 종목 +1 · 내일 다시 도전해요`);
         this.main.save();
 
         const end = document.getElementById('quizEnd');
         end.classList.remove('hidden');
         end.innerHTML = `
           <div class="w-full max-w-[360px] animate-pop">
-            <div class="text-5xl">${qz.correct >= 8 ? '🏆' : qz.correct >= 6 ? '🎯' : '📊'}</div>
+            <div class="text-5xl">${qz.correct === qz.n ? '🏆' : qz.correct >= QUIZ.GOAL ? '🎯' : '📊'}</div>
             <div class="mt-3 text-[0.8125rem] font-bold text-[#8b95a1]">업다운 퀴즈 결과</div>
             <div class="mt-1 font-mono-num text-5xl font-extrabold text-[#191f28]">${qz.correct}<span class="text-2xl text-[#8b95a1]"> / ${qz.n}</span></div>
             ${isBest && qz.correct > 0 ? '<div class="mt-2 inline-block px-3 py-1 rounded-full bg-[#fff8e1] text-[#8a6400] text-xs font-extrabold">🎉 최고 기록 경신!</div>' : `<div class="mt-2 text-xs text-[#8b95a1]">최고 기록 ${p.data.quiz.best || 0} / ${qz.n}</div>`}
-            ${rewards.length ? `<div class="mt-3 space-y-1">${rewards.map(t => `<div class="px-3 py-2 rounded-[12px] ${t.startsWith('🎁') ? 'bg-[#e8f7ee] text-[#15803d]' : 'bg-[#f2f4f6] text-[#6b7684]'} text-xs font-extrabold">${t}</div>`).join('')}</div>` : '<div class="mt-3 text-xs text-[#6b7684]">6개 +1 · 8개 +2 · 10개 +3 종목</div>'}
+            <div class="mt-3 space-y-1">${rewards.map(t => `<div class="px-3 py-2 rounded-[12px] ${t.startsWith('🎁') ? 'bg-[#e8f7ee] text-[#15803d]' : 'bg-[#f2f4f6] text-[#6b7684]'} text-xs font-extrabold">${t}</div>`).join('')}</div>
             <div class="mt-4 card p-3"><div class="text-[0.6875rem] text-[#8b95a1]">획득 XP</div><div class="font-mono-num text-lg font-extrabold text-[#3182f6]">+${this.roundXp}</div></div>
             ${this.roundUnlocks.length ? `<div class="mt-3 flex flex-wrap justify-center gap-1.5">${this.roundUnlocks.map(u => `<span class="px-2.5 py-1 rounded-full bg-[#f2f4f6] text-[#333d4b] text-xs font-bold">${u}</span>`).join('')}</div>` : ''}
-            <p class="mt-4 text-[0.6875rem] text-[#8b95a1] leading-relaxed">며칠 뒤 주가는 거의 동전 던지기에 가까워요.<br/>8개 이상 맞혔다면 차트 감각이 꽤 좋은 편이에요!</p>
+            <p class="mt-4 text-[0.6875rem] text-[#8b95a1] leading-relaxed">며칠 뒤 주가는 거의 동전 던지기에 가까워요.<br/>하루 한 번 가볍게 몸 풀기로 즐겨요.</p>
             <div class="mt-5">
               <button id="quizLobbyBtn" class="btn-trendy btn-trendy-blue w-full h-12 rounded-[14px] text-sm font-extrabold text-white cursor-pointer">로비로 · 퀴즈는 내일 다시 열려요</button>
             </div>
@@ -6152,7 +6231,7 @@
           </div>`).join('');
       }
 
-      // 폰 주문 칸 아래 1분봉 미니 차트 (최근 90분, 평단선 표시)
+      // 폰 주문 칸 아래 작은 차트 (단타는 1분봉 90개, 메인은 일봉 40개, 평단선 표시)
       drawMiniMinute() {
         const cv = document.getElementById('miniMinCanvas');
         if (!cv || cv.offsetParent === null || !this.minuteBars.length) return;
@@ -6163,10 +6242,11 @@
         const ctx = cv.getContext('2d');
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, W, H);
-        const N = this.miniN || 90, end = this.currentIndex, from = Math.max(0, end - N + 1);
+        const daily = this.mode.key === 'main';
+        const bars = daily ? this.getActiveBars('1d') : this.minuteBars;
+        const N = this.miniN || (daily ? 40 : 90), end = daily ? bars.length - 1 : this.currentIndex, from = Math.max(0, end - N + 1);
         const tl = document.getElementById('miniMinTitle');
-        if (tl) tl.textContent = `${N}분`;
-        const bars = this.minuteBars;
+        if (tl) tl.textContent = `${N}${daily ? '일' : '분'}`;
         let hi = -Infinity, lo = Infinity, vmax = 0;
         for (let k = from; k <= end; k++) { hi = Math.max(hi, bars[k].h); lo = Math.min(lo, bars[k].l); vmax = Math.max(vmax, bars[k].v); }
         if (this.qty > 0 && this.avgPrice > 0) { hi = Math.max(hi, this.avgPrice); lo = Math.min(lo, this.avgPrice); }
@@ -6182,7 +6262,7 @@
         [hi - pad, lo + pad].forEach(v => { const gy = y(v); ctx.beginPath(); ctx.moveTo(2, gy); ctx.lineTo(plotW + 2, gy); ctx.stroke(); ctx.fillText(Math.round(v).toLocaleString(), plotW + 4, gy + 3); });
         // 날짜가 바뀌는 지점
         const dayStart = HISTORY_MINUTE_COUNT + this.currentPlayDay * MINUTES_PER_DAY;
-        if (dayStart > from) {
+        if (!daily && dayStart > from) {
           const bx = x(dayStart) - step / 2;
           ctx.setLineDash([2, 3]); ctx.strokeStyle = '#b0b8c1';
           ctx.beginPath(); ctx.moveTo(bx, 0); ctx.lineTo(bx, H); ctx.stroke(); ctx.setLineDash([]);
@@ -6256,10 +6336,10 @@
         ctx.fillRect(plotW + 2, cy - 7, padR - 2, 14);
         ctx.fillStyle = '#ffffff'; ctx.font = `700 9px ${F}`;
         ctx.fillText(cur.toLocaleString(), plotW + 4, cy + 3);
-        const open = bars[Math.max(0, end - 29)].o;
+        const open = daily ? this.getPrevDayClose() : bars[Math.max(0, end - 29)].o;
         const chg = (cur / open - 1) * 100;
         const el = document.getElementById('miniMinChg');
-        if (el) { el.textContent = `30분 ${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%`; el.className = `font-mono-num ${chg > 0 ? 'kr-up' : chg < 0 ? 'kr-down' : ''}`; }
+        if (el) { el.textContent = `${daily ? '오늘' : '30분'} ${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%`; el.className = `font-mono-num ${chg > 0 ? 'kr-up' : chg < 0 ? 'kr-down' : ''}`; }
       }
 
       // 주문 넣기: 시장가 또는 현재가보다 불리하지 않은 지정가는 즉시 체결, 아니면 미체결 대기
@@ -6516,7 +6596,7 @@
         document.getElementById('obRepayBtn').addEventListener('click', () => this.openRepayModal());
         // 미니 분봉 차트 확대·축소 (버튼 · 두 손가락 · 마우스 휠)
         const zoomMini = (f) => {
-          this.miniN = Math.max(20, Math.min(390, Math.round((this.miniN || 90) * f)));
+          this.miniN = Math.max(20, Math.min(390, Math.round((this.miniN || (this.mode.key === 'main' ? 40 : 90)) * f)));
           this.drawMiniMinute();
         };
         document.getElementById('miniMinWrap').addEventListener('click', (e) => {
@@ -6526,7 +6606,7 @@
         const mc = document.getElementById('miniMinCanvas');
         let pinch0 = null, n0 = 90;
         const dist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
-        mc.addEventListener('touchstart', (e) => { if (e.touches.length === 2) { pinch0 = dist(e.touches); n0 = this.miniN || 90; } }, { passive: true });
+        mc.addEventListener('touchstart', (e) => { if (e.touches.length === 2) { pinch0 = dist(e.touches); n0 = this.miniN || (this.mode.key === 'main' ? 40 : 90); } }, { passive: true });
         mc.addEventListener('touchmove', (e) => {
           if (e.touches.length === 2 && pinch0) {
             e.preventDefault();
@@ -6545,12 +6625,12 @@
         });
         document.getElementById('quickBar').addEventListener('click', (e) => {
           const sd = e.target.closest('[data-q-side]');
-          if (sd) { this.quickSide = sd.dataset.qSide; this.renderQuickBar(); return; }
-          if (e.target.closest('[data-q-close]')) { this.quickSide = null; this.renderQuickBar(); return; }
+          if (sd) { this.quickSide = sd.dataset.qSide; this.slowForPick(); this.renderQuickBar(); return; }
+          if (e.target.closest('[data-q-close]')) { this.quickSide = null; this.slowUntil = 0; this.renderQuickBar(); return; }
           const fd = e.target.closest('[data-q-fund]');
           if (fd) { this.quickFund = fd.dataset.qFund; this.renderQuickBar(); return; }
           const pc = e.target.closest('[data-q-pct]');
-          if (pc) this.quickTrade(parseInt(pc.dataset.qPct, 10));
+          if (pc) { this.quickTrade(parseInt(pc.dataset.qPct, 10)); this.slowUntil = 0; }
         });
         document.getElementById('bookBackBtn').addEventListener('click', () => {
           this.showBookMobile = false;
@@ -6634,26 +6714,32 @@
         this.crisisBusy = false;
         if (!c) { this.crisisFail = week; this.renderLobby(); return; } // 쓸 차트가 없으면 이번 주는 막지 않음
         if (!this.crisisDue()) return;
-        const el = document.getElementById('crisisWarn'), cash = this.main.current(false).cash;
-        const hi = Math.max(...c.line), lo = Math.min(...c.line), n = c.line.length - 1;
+        const cash = this.main.current(false).cash;
+        this.renderCrisisWarn({ top: '이번 주 위기 판', line: c.line, buy: c.buy, now: c.now,
+          main: `내 자산 ${fmtKRW(cash)} 중 ${fmtKRW(cash * CRISIS.SHARE)}이 물렸어요.`,
+          sub: `남은 절반은 현금이에요. ${CRISIS.DAYS}일 안에 빠져나오세요.<br/>이 판을 끝내야 다음 종목을 할 수 있어요.`, later: '홈 먼저 보기' });
+        aitLog('crisis_warn', { week });
+      }
+      renderCrisisWarn({ top, line, buy, now, main, sub, later }) {
+        const el = document.getElementById('crisisWarn');
+        const hi = Math.max(...line), lo = Math.min(...line), n = line.length - 1;
         const pt = (v, i) => `${(i / n * 366).toFixed(1)} ${(14 + (hi - v) / (hi - lo || 1) * 200).toFixed(1)}`;
-        const path = 'M' + c.line.map(pt).join('L');
+        const path = 'M' + line.map(pt).join('L');
         const won = (v) => `${Math.round(v).toLocaleString()}원`;
         el.innerHTML = `
-          <div class="cw-week">이번 주 위기 판</div>
+          <div class="cw-week">${top}</div>
           <h1 id="crisisTitle" tabindex="-1">위기 판이<br/>발생했습니다</h1>
           <div class="cw-chart"><svg viewBox="0 0 390 250" preserveAspectRatio="none" aria-hidden="true">
             <path d="${path}L366 250L0 250Z" fill="#3a1d22"></path>
             <path d="${path}" stroke="#ff5a61" stroke-width="4" stroke-linejoin="round" fill="none" vector-effect="non-scaling-stroke"></path></svg>
-            <div class="cw-loss">−${Math.abs((c.now / c.buy - 1) * 100).toFixed(0)}%</div></div>
-          <p class="cw-main">내 자산 ${fmtKRW(cash)} 중 ${fmtKRW(cash * CRISIS.SHARE)}이 물렸어요. ${won(c.buy)}에 산 주식이 지금은 ${won(c.now)}이에요.</p>
-          <p class="cw-sub">남은 절반은 현금이에요. ${CRISIS.DAYS}일 안에 빠져나오세요.<br/>이 판을 끝내야 다음 종목을 할 수 있어요.</p>
+            <div class="cw-loss">−${Math.abs((now / buy - 1) * 100).toFixed(0)}%</div></div>
+          <p class="cw-main">${main} ${won(buy)}에 산 주식이 지금은 ${won(now)}이에요.</p>
+          <p class="cw-sub">${sub}</p>
           <div class="cw-btns"><button class="cw-go" data-crisis="go">위기 판 시작하기</button>
-            <button class="cw-later" data-crisis="later">홈 먼저 보기</button></div>`;
+            <button class="cw-later" data-crisis="later">${later}</button></div>`;
         el.classList.remove('hidden');
         el.scrollTop = 0;
         el.querySelector('h1').focus({ preventScroll: true });
-        aitLog('crisis_warn', { week });
       }
       closeCrisisWarn() { document.getElementById('crisisWarn').classList.add('hidden'); }
       startCrisis() {
@@ -6985,7 +7071,7 @@
             ${small('누적 플레이 종목', `${(p.data.mainCount || 0).toLocaleString()}종목`)}
             ${small('단타 최고', sc ? `${fmtKRW(sc.pnl, true)} (${fmtPct(sc.pct)})` : '-', sc ? cc(sc.pnl) : '')}
           </div>
-          <button data-first-replay class="mt-3 w-full h-11 rounded-[14px] bg-[#ebf4ff] text-[#1b64da] text-[0.875rem] font-extrabold cursor-pointer">하루씩 넘기는 연습 판 하기</button>
+          <button data-first-replay class="mt-3 w-full h-11 rounded-[14px] bg-[#ebf4ff] text-[#1b64da] text-[0.875rem] font-extrabold cursor-pointer">연습 판 다시 하기</button>
           ${this.learnLevel() < UNLOCKS.length - 1 ? '<button data-unlock-all class="mt-2 w-full h-11 rounded-[14px] bg-[#f2f4f6] text-[#4e5968] text-[0.875rem] font-extrabold cursor-pointer">본게임 기능 한 번에 열기</button>' : ''}`;
       }
 
@@ -7142,18 +7228,20 @@
         });
       }
 
-      // ---------------------------------------------------------- 첫 판 (하루씩 넘기기)
+      // ---------------------------------------------------------- 첫 판 (메인처럼 시간이 흐르는 연습)
       showFirstRound() {
+        this.stopFirst();
         this.taste = null;
         const played = this.profile.data.firstRounds || 0;
         const plan = played === 0 ? FIRST.OPENING : FirstRound.randomPlan(randomSeed());
-        this.first = { round: played + 1, series: FirstRound.makeSeries(plan), day: 0, trades: [], done: false, volume: played >= FIRST.VOLUME_AFTER };
+        this.first = { round: played + 1, series: FirstRound.makeSeries(plan), tick: 0, trades: [], pick: '', done: false };
         document.getElementById('firstRound').classList.remove('hidden');
         this.renderFirstPlay();
         aitLog('first_round_start', { n: played + 1 });
       }
       closeFirstRound() {
         if (this.taste) this.markTasteSeen();
+        this.stopFirst();
         this.first = this.taste = null;
         document.getElementById('firstRound').classList.add('hidden');
         this.initHomeBanner();
@@ -7165,96 +7253,127 @@
         this.profile.data.tutSeen = true;
         this.profile.save();
       }
-      firstCoach(now, left) {
-        const f = this.first;
-        if (left === 0) return '마지막 날이에요. 결과를 볼까요?';
-        if (now.holding) {
-          if (now.ret >= 3) return '벌고 있어요. 지금 팔까요, 더 기다릴까요?';
-          if (now.ret <= -3) return '잃고 있어요. 팔아도 되고, 기다려도 돼요.';
-          return '샀어요. 하루씩 넘기면서 언제 팔지 정해요.';
-        }
-        if (f.trades.length) return '팔았어요. 다시 사도 되고, 지켜봐도 돼요.';
-        if (f.day > 0) return '아직 안 샀어요. 오를 것 같을 때 사면 돼요.';
-        return f.volume ? '아래 막대는 거래량이에요. 많이 사고판 날일수록 길어요.' : '연습용으로 만든 차트예요. 오를 것 같으면 사 보세요.';
+      firstCoach(now) {
+        if (!this.first.trades.length) return '오를 것 같으면 매수를 눌러요.';
+        if (!now.qty) return '다 팔았어요. 다시 사도 되고, 지켜봐도 돼요.';
+        return now.price >= now.avg ? '산 가격보다 올랐어요. 팔까요, 더 기다릴까요?' : '산 가격보다 내렸어요. 팔까요, 기다릴까요?';
       }
       renderFirstPlay() {
-        document.getElementById('firstRound').innerHTML = `
-          <div class="fr-head"><span>${this.first.round === 1 ? '첫 판' : `${this.first.round}번째 연습 판`}</span><span class="fr-left"></span><button class="fr-skip" data-first="skip">건너뛰기</button></div>
-          <div class="fr-track"><div></div></div>
-          <div class="fr-money"><div style="font-size:15px;color:#4e5968">내 돈</div><div class="fr-asset"></div><div class="fr-ret" style="font-size:16px;font-weight:700"></div></div>
-          <div class="fr-chart"></div>
-          <div class="fr-axis"><span>지난 두 달</span><span class="fr-price"></span></div>
-          <div class="fr-coach" aria-live="polite"></div>
-          <div class="fr-btns"><button class="fr-btn" data-first="trade" style="color:#fff"></button><button class="fr-btn" data-first="next" style="background:#e5e8eb"></button></div>`;
+        const root = document.getElementById('firstRound');
+        root.classList.add('lv-wait');
+        root.innerHTML = `
+          <div class="lv-head"><div><div style="font-size:17px;font-weight:800"><span class="lv-tag">연습</span>연습 종목</div><div style="margin-top:2px;font-size:13px;color:#4e5968"><span class="lv-clock"></span> · <b class="lv-day" style="color:#1b64da"></b></div></div>
+            <div class="lv-now"><div class="lv-price"></div><div class="lv-pct" style="font-size:13px;font-weight:700;text-align:right"></div></div></div>
+          <div class="lv-bar"><div></div></div>
+          <div class="lv-acct"><div>총 순자산<b class="lv-asset"></b><i class="lv-ret"></i></div><div>주문 가능 현금<b class="lv-cash"></b></div><div style="text-align:right">보유 수량<b class="lv-qty"></b><i class="lv-own"></i></div></div>
+          <div class="lv-guide"><span class="lv-say" aria-live="polite"></span><button class="fr-skip" data-first="skip">건너뛰기</button></div>
+          <div class="fr-chart lv-chart"></div>
+          <div class="lv-trade"></div>
+          <div class="lv-next"><button class="fr-btn" data-first="next"></button></div>
+          <div class="lv-dim"></div>
+          <div class="lv-intro"><h1 tabindex="-1">시간은 저절로 흘러요</h1><p>오를 것 같으면 매수로 사고, 팔고 싶을 때 매도로 팔아요. ${FIRST.DAYS}일 동안 해 봐요.</p><button class="fr-btn" data-first="begin" style="background:#1b64da;color:#fff">시작하기</button></div>`;
+        root.scrollTop = 0;
+        this.renderFirstTrade();
         this.updateFirstPlay();
+        root.querySelector('h1').focus({ preventScroll: true });
+      }
+      beginFirst() {
+        const root = document.getElementById('firstRound');
+        root.classList.remove('lv-wait');
+        root.querySelector('.lv-dim').remove();
+        root.querySelector('.lv-intro').remove();
+        let last = performance.now(), acc = 0;
+        const loop = (ts) => {
+          acc += Math.min(0.1, Math.max(0, ts - last) / 1000) * FIRST.TICKS;
+          last = ts;
+          const n = Math.floor(acc);
+          this.firstRaf = requestAnimationFrame(loop);
+          if (n) { acc -= n; this.moveFirst(n); }
+        };
+        this.firstRaf = requestAnimationFrame(loop);
+      }
+      stopFirst() {
+        cancelAnimationFrame(this.firstRaf);
+        this.firstRaf = 0;
+      }
+      moveFirst(n) {
+        const f = this.first, end = FIRST.DAYS * FIRST.TPD - 1;
+        f.tick = Math.min(end, f.tick + n);
+        if (f.tick >= end) this.finishFirstRound(); else this.updateFirstPlay();
       }
       firstTone(v) { return v >= 0.05 ? '#c9303a' : v <= -0.05 ? '#1b64da' : '#4e5968'; }
       firstPct(v) { return Math.abs(v) < 0.05 ? '0.0%' : `${v > 0 ? '+' : '-'}${Math.abs(v).toFixed(1)}%`; }
+      firstNow() { return FirstRound.account(this.first.series, this.first.trades, this.first.tick); }
+      // 사고파는 칸: 눌렀을 때만 다시 그림 (시간이 흐를 때 다시 그리면 누르는 중에 놓칠 수 있음)
+      renderFirstTrade() {
+        const f = this.first, buy = f.pick === 'buy', now = this.firstNow();
+        document.querySelector('#firstRound .lv-trade').innerHTML = !f.pick
+          ? `<div class="lv-two"><button class="fr-btn" data-first="sell" style="background:#2f73e0"${now.qty ? '' : ' disabled'}>매도</button><button class="fr-btn" data-first="buy" style="background:#d63447">매수</button></div>`
+          : `<div class="lv-pick"><span style="color:${buy ? '#c9303a' : '#1b64da'}">${buy ? '얼마나 살까요?' : `얼마나 팔까요? ${now.qty.toLocaleString('ko-KR')}주 있어요`}</span><button data-first="close">닫기</button></div>
+            <div class="lv-four">${[10, 25, 50, 100].map(p => `<button class="fr-btn" data-first="pct" data-pct="${p}" style="background:${buy ? '#d63447' : '#2f73e0'}">${p < 100 ? `${p}%` : buy ? '최대' : '전량'}</button>`).join('')}</div>`;
+      }
+      pickFirst(side) { this.first.pick = side; this.renderFirstTrade(); }
       updateFirstPlay() {
-        const f = this.first, root = document.getElementById('firstRound');
-        const q = (sel) => root.querySelector(sel);
-        const now = FirstRound.value(f.series, f.trades, f.day), left = FIRST.DAYS - f.day;
-        q('.fr-left').textContent = left ? `${left}일 남음` : '마지막 날';
-        q('.fr-track > div').style.width = `${f.day / FIRST.DAYS * 100}%`;
-        q('.fr-asset').textContent = `${Math.round(now.asset).toLocaleString('ko-KR')}원`;
-        q('.fr-ret').textContent = f.trades.length ? this.firstPct(now.ret) : '아직 사지 않았어요';
-        q('.fr-ret').style.color = this.firstTone(now.ret);
-        q('.fr-price').textContent = `오늘 ${now.price.toLocaleString('ko-KR')}원`;
-        q('.fr-coach').textContent = this.firstCoach(now, left);
-        const trade = q('[data-first="trade"]');
-        trade.textContent = now.holding ? '팔기' : '사기';
-        trade.style.background = now.holding ? '#1b64da' : '#c9303a';
-        trade.disabled = left === 0;
-        const next = q('[data-first="next"]');
-        next.textContent = left ? '하루 넘기기' : '결과 보기';
-        next.style.background = left ? '#e5e8eb' : '#1b64da';
-        next.style.color = left ? '#191f28' : '#fff';
+        const f = this.first, root = document.getElementById('firstRound'), now = this.firstNow();
+        const put = (sel, text, color) => { const e = root.querySelector(sel); if (e.textContent !== text) e.textContent = text; if (color) e.style.color = color; };
+        const won = (v) => `${Math.round(v).toLocaleString('ko-KR')}원`;
+        const day = Math.floor(f.tick / FIRST.TPD), min = 540 + Math.floor((f.tick % FIRST.TPD) / FIRST.TPD * MINUTES_PER_DAY);
+        const move = (now.price / f.series[FIRST.HIST + day].o - 1) * 100, own = now.qty ? (now.price / now.avg - 1) * 100 : 0;
+        put('.lv-clock', `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`);
+        put('.lv-day', `${day + 1}/${FIRST.DAYS}일`);
+        put('.lv-price', won(now.price), this.firstTone(move));
+        put('.lv-pct', this.firstPct(move), this.firstTone(move));
+        put('.lv-asset', won(now.asset));
+        put('.lv-ret', this.firstPct(now.ret), this.firstTone(now.ret));
+        put('.lv-cash', won(now.cash));
+        put('.lv-qty', `${now.qty.toLocaleString('ko-KR')}주`);
+        put('.lv-own', now.qty ? this.firstPct(own) : '아직 없음', this.firstTone(own));
+        put('.lv-say', this.firstCoach(now));
+        put('[data-first="next"]', day === FIRST.DAYS - 1 ? '결과 보기' : '다음 날');
+        root.querySelector('.lv-bar > div').style.width = `${f.tick / (FIRST.DAYS * FIRST.TPD) * 100}%`;
         this.drawFirstChart();
       }
       drawFirstChart() {
         const f = this.first, box = document.querySelector('#firstRound .fr-chart');
         if (!f || !box) return;
-        const view = f.series.slice(0, FIRST.HIST + f.day);
-        box.innerHTML = FirstRound.chartSvg(view, Math.max(200, box.clientWidth), Math.max(120, box.clientHeight), f.trades, f.volume);
+        const view = FirstRound.viewAt(f.series, f.tick), W = Math.max(200, box.clientWidth), H = Math.max(120, box.clientHeight);
+        box.innerHTML = f.done ? FirstRound.chartSvg(view, W, H, f.trades.map(t => ({ type: t.type, day: Math.floor(t.tick / FIRST.TPD) + 1 })))
+          : FirstRound.liveSvg(view, W, H, f.trades, this.firstNow());
       }
-      tradeFirst() {
-        const f = this.first, last = f.trades[f.trades.length - 1];
-        if (f.day >= FIRST.DAYS) return;
-        if (last && last.day === f.day) f.trades.pop(); // 같은 날 다시 누르면 방금 한 것을 취소
-        else f.trades.push({ day: f.day, type: last && last.type === 'buy' ? 'sell' : 'buy' });
-        aitHaptic('tap');
+      tradeFirst(pct) {
+        const f = this.first, now = this.firstNow();
+        const qty = f.pick === 'buy' ? Math.floor(now.cash * pct / 100 / now.price) : pct === 100 ? now.qty : Math.floor(now.qty * pct / 100);
+        if (qty > 0) {
+          f.trades.push({ tick: f.tick, type: f.pick, qty });
+          aitHaptic('tap');
+        }
+        f.pick = '';
+        this.renderFirstTrade();
         this.updateFirstPlay();
       }
-      nextFirstDay() {
-        const f = this.first;
-        if (f.day >= FIRST.DAYS) { this.finishFirstRound(); return; }
-        f.day += 1;
-        this.updateFirstPlay();
-      }
+      nextFirstDay() { this.moveFirst(FIRST.TPD - this.first.tick % FIRST.TPD); }
       finishFirstRound() {
         const f = this.first, d = this.profile.data;
         if (f.done) return;
         f.done = true;
+        this.stopFirst();
         d.firstRounds = (d.firstRounds || 0) + 1;
         d.tutSeen = true;
         this.profile.save();
         this.profile.unlock('ach', 'first_step');
-        const ret = FirstRound.value(f.series, f.trades, FIRST.DAYS).ret, hold = FirstRound.holdReturn(f.series);
+        const ret = this.firstNow().ret, hold = (this.firstNow().price / FirstRound.priceAt(f.series, 0) - 1) * 100;
         const max = Math.max(Math.abs(ret), Math.abs(hold), 1);
         const bar = (label, v, color) => `<div><div class="fr-row"><span>${label}</span><span style="color:${this.firstTone(v)}">${this.firstPct(v)}</span></div>
           <div class="fr-bar"><div style="width:${Math.max(3, Math.abs(v) / max * 100)}%;background:${color}"></div></div></div>`;
-        const more = FIRST.VOLUME_AFTER - d.firstRounds;
         const taste = !d.tasteSeen; // 처음 한 번은 위기 판 맛보기로 이어짐
-        const note = taste ? '이번엔 이미 물린 채로 시작하는 짧은 연습이에요.' : more > 0 ? `${more === 1 ? '한' : '두'} 판 더 하면 거래량 보기가 열려요.` : more === 0 ? '거래량 보기가 열렸어요. 다음 판부터 보여요.' : '';
         const root = document.getElementById('firstRound');
         root.innerHTML = `<div class="fr-result">
           <h1 tabindex="-1">${FirstRound.headline(ret, hold, f.trades.length > 0)}</h1>
-          <div class="fr-bars">${bar('나', ret, '#3182f6')}${bar('처음부터 들고 있었다면', hold, '#8b95a1')}</div>
+          <div class="fr-bars">${bar('나', ret, '#3182f6')}${bar('첫날부터 들고 있었다면', hold, '#8b95a1')}</div>
           <div class="fr-chart"></div>
-          ${note ? `<p class="fr-note">${note}</p>` : ''}
-          <div class="fr-btns">${taste ? '<button class="fr-btn" data-first="taste" style="background:#1b64da;color:#fff">위기 판 맛보기</button>'
-            : '<button class="fr-btn" data-first="again" style="background:#1b64da;color:#fff">한 판 더</button>'}
-          <button class="fr-btn" data-first="leave" style="background:#ebf4ff;color:#1b64da">본게임 하러 가기</button></div></div>`;
+          <div class="fr-btns">${taste ? '<button class="fr-btn" data-first="taste" style="background:#1b64da;color:#fff">다음</button>'
+            : `<button class="fr-btn" data-first="again" style="background:#1b64da;color:#fff">한 판 더</button>
+          <button class="fr-btn" data-first="leave" style="background:#ebf4ff;color:#1b64da">본게임 하러 가기</button>`}</div></div>`;
         root.scrollTop = 0;
         root.querySelector('h1').focus();
         this.drawFirstChart();
@@ -7266,12 +7385,34 @@
         this.profile.data.tasteSeen = true;
         this.profile.save();
       }
-      showTaste() {
-        // 처음 차트는 사람마다 다르고, 다시 하면 다음 차트로
+      // 처음 차트는 사람마다 다르고, 다시 하면 다음 차트로
+      pickTaste() {
         this.tasteK = this.tasteK === undefined ? randomSeed() % TASTE.PLANS.length : (this.tasteK + 1) % TASTE.PLANS.length;
+      }
+      // 첫 판 결과 다음에 예고 없이 뜨는 경고 화면 (매주 위기 판과 같은 모양)
+      showTasteWarn() {
+        this.pickTaste();
+        this.first = null;
+        this.tasteWarn = true;
+        document.getElementById('firstRound').classList.add('hidden');
+        const series = TasteRound.make(this.tasteK), buy = series[TASTE.BUY_AT].c, now = series[TASTE.HIST - 1].c;
+        this.renderCrisisWarn({ top: '연습 위기 판', line: series.slice(12, TASTE.HIST).map(d => d.c), buy, now,
+          main: `내 돈 ${fmtKRW(TASTE.CASH)} 중 절반이 물렸어요.`,
+          sub: `남은 절반은 현금이에요. ${TASTE.DAYS}일 안에 빠져나오세요.<br/>연습이라 이번 주 수익에는 들어가지 않아요.`, later: '건너뛰기' });
+        aitLog('taste_warn', { k: this.tasteK });
+      }
+      skipTasteWarn() {
+        this.markTasteSeen();
+        this.tasteWarn = false;
+        this.closeCrisisWarn();
+        this.closeFirstRound();
+      }
+      showTaste() {
+        if (this.tasteWarn) { this.tasteWarn = false; this.closeCrisisWarn(); } else this.pickTaste();
         this.first = null;
         this.taste = { series: TasteRound.make(this.tasteK), day: 0, trades: [], done: false };
         const root = document.getElementById('firstRound');
+        root.classList.remove('hidden');
         root.innerHTML = `
           <div class="fr-head"><span>위기 판 맛보기</span><span class="fr-left"></span><button class="fr-skip" data-taste="leave">건너뛰기</button></div>
           <div class="fr-track"><div></div></div>
@@ -7324,7 +7465,7 @@
         if (!f || !box) return;
         const now = TasteRound.play(f.series, f.trades, f.day);
         box.innerHTML = FirstRound.chartSvg(f.series.slice(0, TASTE.HIST + f.day), Math.max(200, box.clientWidth), Math.max(90, box.clientHeight),
-          f.trades, false, TASTE, { at: TASTE.BUY_AT, avg: now.avg });
+          f.trades, TASTE, { at: TASTE.BUY_AT, avg: now.avg });
       }
       tradeTaste(type) {
         const f = this.taste;
@@ -7363,17 +7504,21 @@
       }
       bindFirstRound() {
         const actions = {
-          skip: () => this.skipFirstRound(), trade: () => this.tradeFirst(), next: () => this.nextFirstDay(),
+          skip: () => this.skipFirstRound(), begin: () => this.beginFirst(), next: () => this.nextFirstDay(),
+          buy: () => this.pickFirst('buy'), sell: () => this.pickFirst('sell'), close: () => this.pickFirst(''), pct: (b) => this.tradeFirst(+b.dataset.pct),
           again: () => this.showFirstRound(), leave: () => this.closeFirstRound(),
-          taste: () => this.showTaste()
+          taste: () => this.showTasteWarn()
         };
         document.getElementById('crisisWarn').addEventListener('click', (e) => {
           const b = e.target.closest('[data-crisis]');
-          if (b) { if (b.dataset.crisis === 'go') this.startCrisis(); else this.closeCrisisWarn(); }
+          if (!b) return;
+          const go = b.dataset.crisis === 'go';
+          if (this.tasteWarn) { if (go) this.showTaste(); else this.skipTasteWarn(); }
+          else if (go) this.startCrisis(); else this.closeCrisisWarn();
         });
         document.getElementById('firstRound').addEventListener('click', (e) => {
           const b = e.target.closest('[data-first]');
-          if (b && this.first) { actions[b.dataset.first](); return; }
+          if (b && this.first) { actions[b.dataset.first](b); return; }
           const t = e.target.closest('[data-taste]');
           if (!t || !this.taste) return;
           const k = t.dataset.taste;
@@ -7406,6 +7551,8 @@
       // 판을 시작할 때만 적용 (하는 도중에는 화면이 바뀌지 않음)
       applyUnlocks() {
         const scr = document.getElementById('gameScreen');
+        scr.classList.toggle('no-minute', this.mode.key === 'main'); // 메인은 며칠을 들고 가는 판단이라 분봉은 단타에서만
+        this.miniN = null;
         ['chart', 'order', 'credit'].forEach(k => scr.classList.toggle(`lock-${k}`, !this.isOpen(k)));
         if (!this.isOpen('chart')) {
           this.fullIndicators = this.fullIndicators || this.indicators;
@@ -7596,7 +7743,7 @@
         if (open('exitConfirm')) { hide('exitConfirm'); return; }
         if (open('adModal')) { if (this.adResolve) this.adResolve(false); return; }
         if (open('firstRound')) { if (this.taste || this.first.done) this.closeFirstRound(); else this.skipFirstRound(); return; }
-        if (open('crisisWarn')) { this.closeCrisisWarn(); return; }
+        if (open('crisisWarn')) { if (this.tasteWarn) this.skipTasteWarn(); else this.closeCrisisWarn(); return; }
         if (open('coach')) { this.closeTip(); return; }
         if (open('levelModal')) { hide('levelModal'); return; }
         if (open('styleModal')) { hide('styleModal'); return; }
@@ -7904,6 +8051,7 @@
         document.getElementById('openOrderSheetBtn').addEventListener('click', () => {
           if (!window.matchMedia('(min-width: 768px)').matches) {
             this.showBookMobile = !this.showBookMobile;
+            if (this.showBookMobile) this.slowForPick(); else this.slowUntil = 0;
             this.applyBookLayout();
             if (!this.showBookMobile) return;
           }
