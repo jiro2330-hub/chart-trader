@@ -161,6 +161,69 @@
       100% { transform: scale(1); }
     }
     @media (prefers-reduced-motion: reduce) { .end-bump { animation: none !important; } }
+    /* ── 본게임 기능 단계별로 열기: 아직 안 열린 기능은 숨김 ── */
+    #gameScreen.lock-chart #openIndicatorBtn, #gameScreen.lock-chart #tfGroup { visibility: hidden; }
+    #gameScreen.lock-order #toggleBookBtn, #gameScreen.lock-order #miniBook, #gameScreen.lock-order #openOrderSheetBtn, #gameScreen.lock-order #autoExitChip { display: none; }
+    #gameScreen.lock-order #orderBookPanel { display: none !important; }
+    #gameScreen.lock-order #quickBar { display: block !important; }
+    #gameScreen.lock-order footer > div { grid-template-columns: 1fr 1fr; }
+    #gameScreen.lock-credit #tkFundWrap, #gameScreen.lock-credit #fundTypeWrap, #gameScreen.lock-credit .q-fund { display: none; }
+
+    /* ── 첫 판 (하루씩 넘기기) ── */
+    #firstRound { position: absolute; inset: 0; z-index: 70; background: #fff; color: #191f28; display: flex; flex-direction: column; word-break: keep-all; overflow-y: auto; overscroll-behavior: contain; padding-top: env(safe-area-inset-top); }
+    #firstRound.hidden { display: none; }
+    #firstRound .fr-head { display: flex; align-items: center; gap: 10px; padding: 10px 8px 0 20px; font-size: 17px; font-weight: 700; }
+    #firstRound .fr-left { margin-left: auto; font-size: 15px; font-weight: 600; color: #4e5968; }
+    #firstRound .fr-skip { height: 44px; padding: 0 12px; font-size: 15px; font-weight: 600; color: #4e5968; cursor: pointer; }
+    #firstRound .fr-track { flex: none; margin: 4px 20px 0; height: 6px; border-radius: 3px; background: #eef0f3; overflow: hidden; }
+    #firstRound .fr-track > div { height: 100%; width: 0; background: #3182f6; transition: width 0.2s ease-out; }
+    #firstRound .fr-money { padding: 18px 20px 0; }
+    #firstRound .fr-asset { font-size: 34px; line-height: 1.2; font-weight: 800; font-variant-numeric: tabular-nums; }
+    #firstRound .fr-chart { flex: 1 1 0; min-height: 170px; margin: 12px 16px 0; overflow: hidden; }
+    #firstRound .fr-chart svg { display: block; width: 100%; height: 100%; }
+    #firstRound .fr-axis { display: flex; justify-content: space-between; padding: 6px 20px 0; font-size: 14px; color: #4e5968; font-variant-numeric: tabular-nums; }
+    #firstRound .fr-coach { flex: none; margin: 14px 20px 0; padding: 14px 16px; min-height: 75px; display: flex; align-items: center; border-radius: 14px; background: #f2f4f6; font-size: 16px; line-height: 1.45; font-weight: 600; text-wrap: balance; }
+    #firstRound .fr-btns { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 20px max(20px, calc(env(safe-area-inset-bottom) + 12px)); }
+    #firstRound .fr-btn { width: 100%; height: 58px; border-radius: 16px; font-size: 18px; font-weight: 700; cursor: pointer; transition: transform 0.12s ease-out; }
+    #firstRound .fr-btn:active:not(:disabled) { transform: scale(0.97); }
+    #firstRound .fr-btn:disabled { background: #f2f4f6 !important; color: #6b7684 !important; cursor: default; }
+    #firstRound button:focus-visible { outline: 3px solid #8ab8ff; outline-offset: 2px; }
+    #firstRound .fr-result { flex: 1; display: flex; flex-direction: column; padding: 40px 0 0; }
+    #firstRound .fr-result h1 { margin: 0; padding: 0 20px; font-size: 28px; line-height: 1.3; font-weight: 800; text-wrap: balance; outline: none; }
+    #firstRound .fr-bars { padding: 26px 20px 0; display: flex; flex-direction: column; gap: 18px; font-size: 17px; font-weight: 700; }
+    #firstRound .fr-bars .fr-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+    #firstRound .fr-bars .fr-bar { height: 14px; border-radius: 7px; background: #eef0f3; overflow: hidden; }
+    #firstRound .fr-bars .fr-bar > div { height: 100%; border-radius: 7px; }
+    #firstRound .fr-note { margin: 14px 20px 0; font-size: 15px; line-height: 1.5; color: #4e5968; text-align: center; }
+    #firstRound .fr-result .fr-btns { grid-template-columns: 1fr; }
+    #firstRound .tr-title { margin: 14px 20px 0; font-size: 26px; line-height: 1.3; font-weight: 800; outline: none; }
+    #firstRound .tr-box { flex: none; margin: 12px 20px 0; padding: 12px 16px; border-radius: 14px; background: #f2f4f6; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+    #firstRound .tr-row { display: flex; justify-content: space-between; gap: 12px; }
+    #firstRound .tr-row span { color: #4e5968; }
+    #firstRound .tr-row b { font-weight: 700; font-variant-numeric: tabular-nums; }
+    #firstRound .tr-coach { flex: none; padding: 12px 20px 0; min-height: 58px; font-size: 16px; line-height: 1.45; font-weight: 600; text-wrap: balance; }
+    #firstRound .tr-acts { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 10px 20px 0; }
+    #firstRound .tr-acts .fr-btn { height: 52px; font-size: 16px; color: #fff; }
+    #firstRound .tr-next { flex: none; padding: 8px 20px max(16px, calc(env(safe-area-inset-bottom) + 12px)); }
+    #firstRound .tr-top { flex: none; margin-top: calc(-1 * env(safe-area-inset-top)); padding: calc(env(safe-area-inset-top) + 28px) 24px 22px; color: #fff; }
+    #firstRound .tr-top ~ .fr-chart { min-height: 110px; }
+    #firstRound .tr-top h1 { margin: 6px 0 0; padding: 0; font-size: 34px; line-height: 1.2; font-weight: 800; outline: none; }
+    #firstRound .tr-top p { margin: 8px 0 0; font-size: 17px; line-height: 1.45; font-weight: 500; text-wrap: balance; }
+    #crisisWarn { position: absolute; inset: 0; z-index: 68; background: #17171c; color: #fff; display: flex; flex-direction: column; word-break: keep-all; overflow-y: auto; overscroll-behavior: contain; padding-top: calc(env(safe-area-inset-top) + 32px); }
+    #crisisWarn.hidden { display: none; }
+    #crisisWarn .cw-week { padding: 0 24px; font-size: 16px; font-weight: 600; color: #ff8a8f; }
+    #crisisWarn h1 { margin: 10px 24px 0; font-size: 36px; line-height: 1.25; font-weight: 800; outline: none; }
+    #crisisWarn .cw-chart { flex: 1 1 0; min-height: 120px; max-height: 290px; margin-top: 16px; position: relative; }
+    #crisisWarn .cw-chart svg { display: block; width: 100%; height: 100%; }
+    #crisisWarn .cw-loss { position: absolute; right: 24px; top: 18%; font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    #crisisWarn .cw-main { margin: 20px 24px 0; font-size: 19px; line-height: 1.5; font-weight: 600; text-wrap: pretty; }
+    #crisisWarn .cw-sub { margin: 10px 24px 0; font-size: 15px; line-height: 1.55; color: #c4c9d0; }
+    #crisisWarn .cw-btns { margin-top: auto; padding: 20px 20px max(12px, calc(env(safe-area-inset-bottom) + 8px)); }
+    #crisisWarn .cw-go { width: 100%; height: 58px; border-radius: 16px; background: #d9363e; color: #fff; font-size: 18px; font-weight: 700; cursor: pointer; }
+    #crisisWarn .cw-later { width: 100%; height: 48px; margin-top: 4px; color: #c4c9d0; font-size: 15px; font-weight: 600; cursor: pointer; }
+    #crisisWarn button:focus-visible { outline: 3px solid #8ab8ff; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { #firstRound .fr-btn, #firstRound .fr-track > div { transition: none; } }
+
     .animate-pop { animation: pop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
     /* ── 태블릿: 게임 화면은 넓게 (차트 + 호가창 나란히) ── */
@@ -276,7 +339,7 @@
             </button>
           </div>
 
-          <p class="text-center text-[0.625rem] text-[#b0b8c1] pt-1">코스피·코스닥 1,000종목 · 공공데이터포털 금융위원회 주식시세정보 · 실제 투자 권유가 아니에요</p>
+          <p id="dataSource" class="text-center text-[0.625rem] text-[#8b95a1] pt-1 leading-snug" style="word-break:keep-all">코스피·코스닥 1,000종목 · 실제 투자 권유가 아니에요<br>출처: 금융위원회 주식시세정보(2026년) · 공공데이터포털 · 공공누리 제1유형<br>www.data.go.kr/data/15094808/openapi.do<br>수정주가로 보정했고, 장중 흐름은 일별 시세로 재구성했어요</p>
           <div id="homeBanner" class="hidden pt-2" style="width:100%"></div>
         </div>
       </main>
@@ -422,7 +485,7 @@
         <div id="chartColumn" class="flex-1 flex flex-col min-w-0">
           <!-- 차트 툴바 (일·주·월·년·분▾ + 지표 + 매매일지 + 종목마감) -->
           <section class="shrink-0 px-2.5 py-1.5 bg-white border-b border-[#e5e8eb] flex items-center justify-between gap-1 relative">
-            <div class="flex items-center gap-0.5 bg-[#f2f4f6] p-0.5 rounded-[10px]">
+            <div id="tfGroup" class="flex items-center gap-0.5 bg-[#f2f4f6] p-0.5 rounded-[10px]">
               <button data-tf="1d" class="tf-btn px-2.5 py-1 rounded-[8px] text-[11px] font-extrabold bg-white text-[#191f28] shadow-sm cursor-pointer">일</button>
               <button data-tf="1w" class="tf-btn px-2.5 py-1 rounded-[8px] text-[11px] font-semibold text-[#6b7684] cursor-pointer">주</button>
               <button data-tf="1M" class="tf-btn px-2.5 py-1 rounded-[8px] text-[11px] font-semibold text-[#6b7684] cursor-pointer">월</button>
@@ -787,35 +850,21 @@
       </div>
     </div>
 
-    <!-- 튜토리얼 소개 카드 -->
-    <div id="tutIntro" class="hidden fixed inset-0 z-[75] flex items-center justify-center p-5">
-      <div class="absolute inset-0 bg-[#0b1028]/70"></div>
-      <div class="relative w-full max-w-[360px] bg-white rounded-[26px] p-6 shadow-2xl animate-pop text-center">
-        <div id="tutSlide"></div>
-        <div id="tutDots" class="mt-4 flex justify-center gap-1.5"></div>
-        <div class="mt-5 grid grid-cols-2 gap-2">
-          <button id="tutSkipBtn" class="h-12 rounded-[14px] bg-[#f2f4f6] text-[#4e5968] text-sm font-extrabold cursor-pointer">건너뛰기</button>
-          <button id="tutNextBtn" class="btn-trendy btn-trendy-blue h-12 rounded-[14px] text-white text-sm font-extrabold cursor-pointer">다음</button>
-        </div>
-      </div>
-    </div>
+    <!-- 첫 판: 하루씩 넘기기 (처음 온 사람에게 가장 먼저 보이는 화면) -->
+    <div id="firstRound" class="hidden" role="dialog" aria-modal="true" aria-label="첫 판"></div>
 
-    <!-- 튜토리얼 말풍선 -->
-    <div id="coach" class="hidden fixed inset-0 z-[78] pointer-events-none">
-      <div id="coachBlock" class="absolute inset-0 pointer-events-auto"></div>
-      <div id="coachHole" class="absolute rounded-[16px] ring-2 ring-[#ffc94a] transition-all duration-300" style="box-shadow:0 0 0 9999px rgba(11,16,40,.62)"></div>
-      <div id="coachBubble" class="absolute pointer-events-auto w-[300px] max-w-[calc(100vw-24px)] bg-white rounded-[18px] p-4 shadow-2xl transition-all duration-300">
-        <div class="flex items-center justify-between">
-          <span id="coachStep" class="text-[0.6875rem] font-extrabold text-[#3182f6]"></span>
-          <button id="coachQuit" class="text-[0.6875rem] font-bold text-[#8b95a1] cursor-pointer">튜토리얼 그만하기</button>
-        </div>
+    <!-- 이번 주 위기 판 경고 -->
+    <div id="crisisWarn" class="hidden" role="dialog" aria-modal="true" aria-labelledby="crisisTitle"></div>
+
+    <!-- 새로 열린 기능 말풍선 -->
+    <div id="coach" class="hidden fixed inset-0 z-[78]" role="dialog" aria-modal="true" aria-labelledby="coachText">
+      <div id="coachHole" class="absolute rounded-[16px] ring-2 ring-[#ffc94a]" style="box-shadow:0 0 0 9999px rgba(11,16,40,.62)"></div>
+      <div id="coachBubble" class="absolute w-[300px] max-w-[calc(100vw-24px)] bg-white rounded-[18px] p-4 shadow-2xl" style="word-break:keep-all">
+        <div id="coachTitle" class="text-[0.8125rem] font-extrabold text-[#1b64da]"></div>
         <p id="coachText" class="mt-1.5 text-[0.9375rem] font-bold leading-relaxed text-[#191f28]"></p>
-        <div id="coachBtns" class="mt-3 flex gap-2 justify-end"></div>
+        <button id="coachOk" class="mt-3 w-full h-11 rounded-[12px] text-white text-sm font-extrabold cursor-pointer" style="background:#1b64da">알겠어요</button>
       </div>
     </div>
-
-    <!-- 연습 판 끝내기 칩 -->
-    <button id="tutEndChip" class="hidden fixed z-[60] left-1/2 -translate-x-1/2 top-[calc(env(safe-area-inset-top)+64px)] px-4 h-10 rounded-full bg-[#191f28] text-white text-xs font-extrabold shadow-lg cursor-pointer">연습 끝내고 결과 보기 ▶</button>
 
     <!-- 앱 종료 확인 (토스) -->
     <div id="exitConfirm" class="hidden fixed inset-0 z-[85] flex items-center justify-center p-6">
@@ -1103,8 +1152,7 @@
 
     const GAME_MODES = {
       main:  { key: 'main',  label: '메인 게임',     rounds: 1, days: 60 },
-      scalp: { key: 'scalp', label: '단타 타임어택', rounds: 1, days: 1 },
-      tutorial: { key: 'tutorial', label: '튜토리얼 연습', rounds: 1, days: 30 }
+      scalp: { key: 'scalp', label: '단타 타임어택', rounds: 1, days: 1 }
     };
     // 앱인토스 광고 그룹 ID — 콘솔에서 발급받은 보상형 광고 ID로 바꿔 주세요 (지금은 테스트 ID)
     const AD_REWARDED_ID = 'ait-ad-test-rewarded-id';
@@ -1162,20 +1210,176 @@
       }
     };
 
-    // 튜토리얼 단계: info = 눌러서 넘김, act = 직접 해야 넘어감
-    const TUT_INTRO = [
-      { icon: '📈', title: '진짜 차트로 하는 매매 게임', text: 'KOSPI·KOSDAQ 1,000종목의 실제 주가로 사고팔아요.<br/>종목 이름은 끝날 때 공개돼요.' },
-      { icon: '🏆', title: '매주 2,000만 원으로 도전', text: '매주 월요일 2,000만 원으로 새로 시작해요.<br/>한 주 동안 얼마나 불리는지 도전해요. 목표는 +20%예요.' },
-      { icon: '🎯', title: '하루 2종목 + 보너스', text: '하루 기본 2종목(첫날은 3종목)을 할 수 있어요.<br/>연속 출석, 업다운 퀴즈, 광고로 더 할 수 있어요.' }
+    // ── 첫 판 (하루씩 넘기기) ──
+    // 주가 데이터를 쓰지 않고 직접 만든 연습용 차트로, 사기·팔기·하루 넘기기만 해 보는 짧은 판.
+    const FIRST = {
+      HIST: 40,           // 처음부터 보이는 날 수
+      DAYS: 15,           // 넘길 수 있는 날 수
+      CASH: 10000000,
+      VOLUME_AFTER: 3,    // 이만큼 판을 마치면 거래량이 보임
+      // 첫 차트는 모두에게 같은 것 (seed, [날, 가격] 꺾이는 점)
+      OPENING: { seed: 7, anchors: [[0, 21800], [14, 24600], [30, 19400], [39, 18900], [44, 20600], [49, 19900], [55, 23800]] }
+    };
+    const FirstRound = {
+      rng(seed) {
+        let s = seed | 0;
+        return () => {
+          s = (s + 0x6D2B79F5) | 0;
+          let t = Math.imul(s ^ (s >>> 15), 1 | s);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      },
+      // 두 번째 판부터: 5~11일마다 방향이 바뀌는 차트
+      randomPlan(seed) {
+        const rnd = this.rng(seed), last = FIRST.HIST + FIRST.DAYS;
+        const anchors = [[0, 8000 + rnd() * 50000]];
+        let day = 0;
+        while (day < last) {
+          day = Math.min(last, day + 5 + Math.floor(rnd() * 7));
+          const prev = anchors[anchors.length - 1][1];
+          anchors.push([day, prev * (0.84 + rnd() * 0.34)]);
+        }
+        return { seed, anchors };
+      },
+      makeSeries({ seed, anchors, pins = [] }, cfg = FIRST) {
+        const rnd = this.rng(seed), out = [];
+        const n = cfg.HIST + cfg.DAYS;
+        const unit = anchors[0][1] >= 20000 ? 50 : 10;
+        let prev = Math.round(anchors[0][1] / unit) * unit, k = 0;
+        for (let i = 0; i < n; i++) {
+          while (k < anchors.length - 2 && anchors[k + 1][0] < i) k += 1;
+          const [d0, p0] = anchors[k], [d1, p1] = anchors[k + 1];
+          const base = p0 + (p1 - p0) * Math.min(1, (i - d0) / (d1 - d0));
+          const noise = (rnd() - 0.5) * 0.035;
+          const c = Math.round(base * (1 + (pins.includes(i) ? 0 : noise)) / unit) * unit;
+          const o = prev, wick = base * 0.014;
+          const h = Math.max(o, c) + rnd() * wick, l = Math.min(o, c) - rnd() * wick;
+          out.push({ o, c, h, l, v: 1 + Math.abs(c / o - 1) * 60 });
+          prev = c;
+        }
+        return out;
+      },
+      // day일을 넘긴 시점의 내 자산
+      value(series, trades, day) {
+        const price = (d) => series[FIRST.HIST + d - 1].c;
+        let cash = FIRST.CASH, qty = 0;
+        for (const t of trades) {
+          if (t.type === 'buy') { qty = cash / price(t.day); cash = 0; }
+          else { cash = qty * price(t.day); qty = 0; }
+        }
+        const asset = cash + qty * price(day);
+        return { asset, holding: qty > 0, price: price(day), ret: (asset / FIRST.CASH - 1) * 100 };
+      },
+      holdReturn(series) {
+        return (series[series.length - 1].c / series[FIRST.HIST - 1].c - 1) * 100;
+      },
+      headline(ret, hold, traded) {
+        if (!traded) return '한 번도 사지 않았어요. 다음 판엔 사 볼까요?';
+        const gap = +(ret - hold).toFixed(1);
+        if (gap === 0) return '들고만 있을 때와 똑같았어요';
+        const better = gap > 0;
+        // 둘 다 손해면 '벌었어요'라고 하지 않음
+        const verb = ret < 0 && (better || hold < 0) ? (better ? '덜 잃었어요' : '더 잃었어요') : (better ? '더 벌었어요' : '덜 벌었어요');
+        return `들고만 있을 때보다 ${Math.abs(gap).toFixed(1)}%p ${verb}`;
+      },
+      // stuck: { at, avg } 물린 판이면 산 날과 내 평균 가격
+      chartSvg(view, W, H, trades, showVolume, cfg = FIRST, stuck = null) {
+        const total = cfg.HIST + cfg.DAYS;
+        const volH = showVolume ? Math.round(H * 0.18) : 0, priceH = H - volH;
+        const hi = Math.max(...view.map(d => d.h), stuck ? stuck.avg : 0), lo = Math.min(...view.map(d => d.l));
+        const pad = stuck ? 0 : (hi - lo) * 0.08, edge = stuck ? 27 : 8; // 물린 판은 '물' 표시가 잘리지 않을 만큼 비움
+        const y = (v) => edge + (hi + pad - v) / (hi - lo + pad * 2) * (priceH - edge * 2);
+        const step = (W - 12) / total, bw = step * 0.62;
+        const x = (i) => 6 + step * (i + 0.5);
+        const maxV = Math.max(...view.map(d => d.v));
+        const paths = { up: '', down: '' }, wicks = { up: '', down: '' }, vols = { up: '', down: '' };
+        const box = (i, top, bottom) => `M${(x(i) - bw / 2).toFixed(1)} ${top.toFixed(1)}h${bw.toFixed(1)}V${bottom.toFixed(1)}h-${bw.toFixed(1)}Z`;
+        view.forEach((d, i) => {
+          const dir = d.c >= d.o ? 'up' : 'down', top = y(Math.max(d.o, d.c));
+          paths[dir] += box(i, top, Math.max(top + 1.5, y(Math.min(d.o, d.c))));
+          wicks[dir] += `M${x(i).toFixed(1)} ${y(d.h).toFixed(1)}V${y(d.l).toFixed(1)}`;
+          if (showVolume) vols[dir] += box(i, H - d.v / maxV * (volH - 6), H);
+        });
+        const color = { up: '#d9363e', down: '#2f6fe0' };
+        const candles = ['up', 'down'].map(k => `
+          <path d="${wicks[k]}" stroke="${color[k]}" stroke-width="1.2" fill="none"/>
+          <path d="${paths[k]}" fill="${color[k]}"/>
+          <path d="${vols[k]}" fill="${color[k]}" opacity="0.45"/>`).join('');
+        const lastY = y(view[view.length - 1].c).toFixed(1);
+        const marks = trades.map(t => {
+          const i = cfg.HIST + t.day - 1, buy = t.type === 'buy';
+          const my = Math.max(14, Math.min(priceH - 14, buy ? y(view[i].l) + 18 : y(view[i].h) - 18));
+          return `<circle cx="${x(i).toFixed(1)}" cy="${my.toFixed(1)}" r="11" fill="${buy ? '#c9303a' : '#1b64da'}"/>
+            <text x="${x(i).toFixed(1)}" y="${(my + 4).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${buy ? '삼' : t.type === 'half' ? '반' : '팜'}</text>`;
+        }).join('');
+        const lineY = stuck ? y(stuck.avg) : +lastY;
+        const stuckMark = !stuck ? '' : `<circle cx="${x(stuck.at).toFixed(1)}" cy="${(y(view[stuck.at].h) - 14).toFixed(1)}" r="11" fill="#17171c"/>
+          <text x="${x(stuck.at).toFixed(1)}" y="${(y(view[stuck.at].h) - 10).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">물</text>
+          <text x="${W - 8}" y="${(lineY - 6).toFixed(1)}" text-anchor="end" font-size="13" font-weight="700" fill="#17171c" stroke="#fff" stroke-width="4" paint-order="stroke">${Math.round(stuck.avg).toLocaleString('ko-KR')}원</text>`;
+        return `<svg role="img" aria-label="연습용 주가 차트" viewBox="0 0 ${W} ${H}">${candles}
+          <line x1="6" x2="${W - 6}" y1="${lineY.toFixed(1)}" y2="${lineY.toFixed(1)}" stroke="${stuck ? '#17171c' : '#8b95a1'}" stroke-dasharray="3 4"/>${marks}${stuckMark}</svg>`;
+      }
+    };
+
+    // ── 위기 판 맛보기 (첫 판 바로 뒤 한 번) ──
+    // 물린 채 시작하는 10일짜리 연습. 오르는·떨어지는·제자리 차트를 섞어 한 가지 선택이 늘 정답이 되지 않게 한다.
+    const TASTE = {
+      HIST: 40, DAYS: 10, CASH: 10000000,
+      BUY_AT: 24, // 비싸게 산 날
+      PLANS: [
+        { seed: 11, base: 10000, after: [[42, 0.65], [45, 0.69], [49, 0.82]] },
+        { seed: 23, base: 26000, after: [[42, 0.74], [45, 0.65], [49, 0.57]] },
+        { seed: 37, base: 52000, after: [[42, 0.64], [46, 0.75], [49, 0.7]] }
+      ]
+    };
+    const TasteRound = {
+      make(k) {
+        const p = TASTE.PLANS[k % TASTE.PLANS.length], start = TASTE.HIST - 1;
+        const anchors = [[0, 0.83], [10, 0.9], [TASTE.BUY_AT, 1], [start, 0.7], ...p.after].map(([d, v]) => [d, v * p.base]);
+        return FirstRound.makeSeries({ seed: p.seed, anchors, pins: [TASTE.BUY_AT, start] }, TASTE);
+      },
+      // 자산의 절반은 물린 주식, 절반은 현금. 더 사기는 남은 현금의 절반, 반만 팔기는 가진 주식의 절반.
+      play(series, trades, day) {
+        const price = (d) => series[TASTE.HIST + d - 1].c;
+        let qty = Math.floor(TASTE.CASH / 2 / price(0)), cash = TASTE.CASH - qty * price(0), avg = series[TASTE.BUY_AT].c;
+        for (const t of trades) {
+          const p = price(t.day);
+          const n = t.type === 'buy' ? this.buyQty(cash, p) : t.type === 'half' ? Math.floor(qty / 2) : qty;
+          if (t.type === 'buy') { avg = (avg * qty + p * n) / (qty + n); qty += n; cash -= p * n; }
+          else { qty -= n; cash += p * n; }
+        }
+        const now = price(day), asset = cash + qty * now;
+        return { qty, cash, avg, price: now, asset, ret: (asset / TASTE.CASH - 1) * 100 };
+      },
+      buyQty(cash, price) { return Math.floor(cash / 2 / price); }
+    };
+
+    // 위기 판에서 한 선택에 붙이는 이름. steps: [{ day(0부터), type: 'buy' | 'part' | 'out' }]
+    // cheaper: 더 사서 평균 가격이 내려갔는지, gain: 내 평균 가격보다 비싸게 다 팔았는지
+    function crisisKind(steps, { cheaper = true, gain = false } = {}) {
+      const out = steps.find(t => t.type === 'out'), i = steps.indexOf(out);
+      if (out && steps.slice(i + 1).some(t => t.type === 'buy')) return { name: '다시 들어가기형', color: '#0f5f56', line: '한 번 정리하고, 기회를 보고 다시 샀어요.' };
+      if (steps.some(t => t.type === 'buy')) return { name: '물타기형', color: '#b3262f', line: cheaper ? '떨어진 값에 더 사서 평균 가격을 낮췄어요.' : '물린 주식을 더 사서 승부를 걸었어요.' };
+      if (out && out.day <= 2 && !gain) return { name: '칼손절형', color: '#1b4fb8', line: out.day === 0 ? '물린 주식을 첫날 바로 끊어 냈어요.' : `물린 주식을 ${out.day + 1}일 만에 끊어 냈어요.` };
+      if (out) return { name: '기다렸다 정리형', color: '#1b4fb8', line: `${out.day + 1}일째에 물린 주식을 모두 정리했어요.` };
+      if (steps.length) return { name: '반반형', color: '#6a3f9c', line: '일부는 팔아 지키고, 나머지는 남겨 기다렸어요.' };
+      return { name: '끝까지 버티기형', color: '#17171c', line: '흔들려도 한 주도 팔지 않았어요.' };
+    }
+
+    // ── 본게임 기능 단계별로 열기 ──
+    // after: 메인·단타를 합쳐 이만큼 끝내면 다음 판부터 열림. target: 설명 말풍선이 가리킬 곳(보이는 첫 번째)
+    const UNLOCKS = [
+      { key: 'basic', after: 0, name: '사고팔기', title: '이제 진짜 주가예요', target: ['#quickBar', '#orderTicket'],
+        text: '시간은 저절로 흘러요. 「매수」나 「매도」를 누르고 얼마나 사고팔지 골라요.' },
+      { key: 'chart', after: 1, name: '지표와 주·월·분 차트', title: '새로 열렸어요: 지표', target: ['#openIndicatorBtn'],
+        text: '차트에 평균선이 생겼어요. 「지표」에서 보조선을 켜고 끌 수 있어요. 왼쪽 버튼으로 주·월·분 차트도 봐요.' },
+      { key: 'order', after: 2, name: '호가와 주문', title: '새로 열렸어요: 호가·주문', target: ['#openOrderSheetBtn'],
+        text: '사고팔 가격을 직접 정할 수 있어요. 정해 둔 손실이나 수익에서 자동으로 팔게 할 수도 있어요.' },
+      { key: 'credit', after: 4, name: '신용', title: '새로 열렸어요: 신용', target: ['#quickBar', '#orderTicket'],
+        text: '돈을 빌려 가진 현금의 두 배까지 사요. 매일 이자가 붙고, 많이 내리면 강제로 팔려요.' }
     ];
-    const TUT_STEPS = [
-      { t: ['#chartContainer'], text: '실제 주식 차트예요. <b class="kr-up">빨간 봉</b>은 오른 날, <b class="kr-down">파란 봉</b>은 내린 날이에요. 시간은 멈추지 않고 흘러요.' },
-      { t: ['#quickBar', '#orderTicket'], act: 'buy', run: true, text: '직접 사 볼까요? 「매수」를 누르고 비율(예: 50%)을 골라 보세요.',
-        textWide: '직접 사 볼까요? 오른쪽 주문 칸에서 비율(예: 50%)을 고르고 「매수」 버튼을 눌러 보세요.' },
-      { t: ['#quickBar', '#orderTicket'], act: 'sell', run: true, text: '샀어요! 수익은 위에 나와요. 차트를 보다가 원할 때 「매도」로 팔아 보세요.' },
-      { t: ['#nextDayBtn'], text: '「다음 날」로 하루를 건너뛰고, 속도 버튼으로 1·10·30·100배를 고를 수 있어요. 「마감」을 누르면 언제든 끝내요.' },
-      { t: [], text: '잘했어요! 지정가·신용·자동 손절은 「호가·주문」에 있어요. 연습 판은 30거래일이에요.', end: true }
-    ];
+    const LEARN_ALL = UNLOCKS[UNLOCKS.length - 1].after;
 
     // 도전 코드: CT-종목.시작일.시드.일수 (36진수)
     function encodeChallenge(spec, days) {
@@ -1201,7 +1405,7 @@
      * ============================================================================
      */
     const ACHIEVEMENTS = [
-      { key: 'first_step',     icon: '👣', title: '첫 걸음',           desc: '튜토리얼 연습 판을 끝까지 해 봤어요' },
+      { key: 'first_step',     icon: '👣', title: '첫 걸음',           desc: '첫 판을 끝까지 해 봤어요' },
       { key: 'first_trade',    icon: '🐣', title: '첫 체결',           desc: '처음으로 주문을 체결했어요' },
       { key: 'first_profit',   icon: '💰', title: '첫 수익',           desc: '수익으로 종목을 마감했어요' },
       { key: 'beat_hold',      icon: '🧠', title: '보유를 이기다',      desc: '그냥 들고 있었을 때보다 높은 수익률로 마감' },
@@ -1235,6 +1439,7 @@
       { key: 'scalp_win',      icon: '⚡', title: '번개 단타',          desc: '단타 타임어택에서 +2% 이상' },
       { key: 'scalp_5',        icon: '🌩️', title: '단타의 신',          desc: '단타 한 판 +5% 이상' },
       { key: 'scalp_50',       icon: '⏱️', title: '단타 마니아',        desc: '단타 50판' },
+      { key: 'crisis_escape',  icon: '🧗', title: '위기 탈출',          desc: '위기 판에서 주가가 내 평균 가격을 넘었어요' },
       { key: 'quiz_perfect',   icon: '🔮', title: '족집게',             desc: '업다운 퀴즈 10문제 모두 정답' },
       { key: 'quiz_master',    icon: '🧩', title: '퀴즈 고수',          desc: '업다운 퀴즈 8개 이상을 10번' }
     ];
@@ -1625,7 +1830,7 @@
     }
 
     const MAIN = {
-      DAYS: 60, FIRST: 30, BASE: 2, BASE_FIRST: 3, AD_STEP: 2, MAX_ADS: 5, DEPOSIT_AT: 10000000, DEPOSIT: 10000000,
+      DAYS: 60, FIRST: 30, BASE: 4, BASE_FIRST: 5, AD_STEP: 2, MAX_ADS: 4, DEPOSIT_AT: 10000000, DEPOSIT: 10000000,
       GAP: 60, HIST: MIN_HISTORY_DAYS
     };
     // 메인 판: 먼저 30거래일(FIRST) 플레이 → 끝나면 광고 보고 30일 더(총 DAYS=60) 이어 갈 수 있음. 데이터는 처음부터 60일치 준비.
@@ -1635,6 +1840,32 @@
     // 토스 게임센터 리더보드: 역대 최고 주간 수익금을 만 원 단위로 제출 (한 사람당 최고 점수 1개만 남음, 초기화 없음)
     const LB_MAX_RET = 50; // 한 주 +5,000% 넘는 수익은 비정상으로 보고 제출하지 않음
     const SCALP = { FREE: 5 };
+
+    // 주간 대회: 같은 주에는 모두에게 같은 종목이 같은 순서로 나옴.
+    // 1,000종목을 섞은 줄을 한 주에 125개씩 잘라 쓰므로 8주 동안은 같은 종목이 겹치지 않음.
+    const WEEK_STOCKS = 125;
+    function weekNo(week) {
+      return Math.round((Date.UTC(+week.slice(0, 4), +week.slice(4, 6) - 1, +week.slice(6, 8)) - Date.UTC(2025, 0, 6)) / (7 * 86400000));
+    }
+    const weekOrderCache = {};
+    function weekOrder(cycle) {
+      if (weekOrderCache[cycle]) return weekOrderCache[cycle];
+      const list = STOCK_POOL.map(st => st.id).sort();
+      const rng = mulberry32(hashString(`ct-week-${cycle}`));
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+      return (weekOrderCache[cycle] = list);
+    }
+
+    // 위기 판: 주 1번, 자산의 절반이 20~40% 물린 채 시작하는 20거래일 판. 수요일부터 이 판을 끝내야 다음 종목을 할 수 있음.
+    // LIST 한 칸 = 종목코드 산 날 시작일 (한 주에 하나씩, 모두에게 같음).
+    // 3주마다 다시 오르는·제자리·더 떨어지는 종목이 하나씩 섞여 있어 정답이 정해져 있지 않음
+    const CRISIS = {
+      DAYS: 20, SHARE: 0.5, FROM_DAY: 2, MIN_ROUNDS: 5, MIN_CASH: 100000,
+      LIST: '030610 20260506 20260622|176750 20240723 20240808|174900 20220902 20220930|014680 20220816 20221013|219130 20260203 20260304|004800 20260507 20260610|036540 20240620 20240725|061970 20260428 20260629|004960 20220826 20221026|417200 20240926 20241112|101360 20260615 20260810|007340 20260507 20260604|046890 20260514 20260611|018000 20220824 20221005|377450 20250404 20250604|281740 20230914 20231116|308080 20251212 20260211|418420 20260617 20260806|092870 20220608 20220705|389500 20260922 20261014|051910 20260508 20260629|377300 20260126 20260325|173130 20240304 20240415|035760 20260417 20260604|000150 20220603 20220713|235980 20230811 20230914|036460 20241125 20250120|330860 20240312 20240502|319400 20260514 20260624|017960 20251027 20251118|027360 20260701 20260826|125020 20260918 20261016|008730 20240613 20240802|200670 20250916 20251117|039860 20260522 20260714|042000 20230712 20230725|261780 20260515 20260702|115450 20230309 20230425|035810 20260417 20260608|271940 20220525 20220712|112040 20220530 20220701|094360 20260506 20260630|033640 20260527 20260611|411080 20260129 20260305|128820 20260518 20260715|317330 20241010 20241118|403870 20261001 20261016|356860 20261006 20261020|079160 20230602 20230622|001250 20220810 20221005|039490 20220811 20221012|027710 20220516 20220706|089970 20230714 20230823|065350 20240220 20240306|214370 20240718 20240806|047310 20230822 20231023|082800 20250908 20251013|047040 20260616 20260811|025540 20260430 20260609|353200 20260529 20260624|241710 20260203 20260304|138080 20260622 20260819|009420 20260828 20261012|065660 20220831 20221031|082740 20260507 20260703|072950 20220519 20220701|263750 20250624 20250814|058470 20261006 20261020|214420 20260429 20260626|323410 20220824 20221024|022100 20240314 20240429|101170 20230622 20230727|194480 20260316 20260331|117580 20220823 20220929|214430 20260810 20260831|294570 20260423 20260623|218410 20220609 20220804|204620 20250722 20250807|008490 20251113 20260109|432720 20240722 20240920|267270 20240722 20240809|264850 20260511 20260604|249420 20220503 20220701|194700 20260519 20260609|260970 20250828 20251016|000390 20260514 20260710|383220 20250218 20250409|006110 20240611 20240723|183300 20220511 20220704|095500 20221115 20221227|007660 20250226 20250409|009900 20220914 20220928|084990 20260605 20260803|032830 20260619 20260703|468530 20260617 20260805|475150 20250624 20250820|003720 20220811 20220928|083310 20230901 20231024|039440 20240418 20240527|052400 20260515 20260630|265740 20251110 20260107|147830 20240627 20240820|005090 20220513 20220708|010660 20260602 20260724'.split('|')
+    };
 
     // 메인 게임(주간 자산 불리기) · 월간 합계 · 차트 비반복 · 손익 · 단타 기록 저장소 (localStorage, 기기 안)
     class MainStore {
@@ -1712,7 +1943,7 @@
         if (!cur.days[key]) cur.days[key] = { done: 0, ads: 0, q8: false, q10: false, qz: false, qb: 0 };
         return cur.days[key];
       }
-      // 하루 기본 종목: 처음 시작한 날 3개, 다음 날부터 2개 (+광고 1번에 2개, 하루 5번 → 최대 12~13개)
+      // 하루 기본 종목: 처음 시작한 날 5개, 다음 날부터 4개 (+광고 1번에 2개, 하루 4번 → 최대 12~13개)
       baseFor(key) {
         if (!this.data.firstDay) this.data.firstDay = key;
         return key === this.data.firstDay ? MAIN.BASE_FIRST : MAIN.BASE;
@@ -1749,48 +1980,39 @@
         if (!d) return 0;
         return d.qb != null && (d.qz || d.qb) ? d.qb : (d.q8 ? 1 : 0) + (d.q10 ? 1 : 0);
       }
-      recordStock(week, key, equity, rivalRes, info) {
+      // 위기 판은 하루 종목 수에 넣지 않음 (crisis: { escaped, pct })
+      recordStock(week, key, equity, rivalRes, info, crisis = null) {
         const cur = this.data.cur;
         if (!cur || cur.week !== week) return null;
         cur.cash = Math.max(0, Math.round(equity));
         const d = this.day(cur, key);
         this.baseFor(key);
-        d.done += 1;
+        if (crisis) cur.crisis = Object.assign({ done: true }, crisis);
+        else d.done += 1;
         cur.stocks += 1;
         (this.data.pnl[key] = this.data.pnl[key] || []).push(info);
         this.save();
         return { profit: this.profit(cur), cash: cur.cash, invested: cur.invested,
           deposits: cur.deposits, label: cur.label, key, done: d.done, limit: this.limit(cur, key) };
       }
-      // 한 유저에게 같은 차트가 다시 나오지 않게: 1,000종목 한 바퀴 → 같은 종목은 이전 시작일과 60거래일 이상 떨어진 곳
-      validStarts(st) {
-        const lo = MAIN.HIST, hi = st.days - MAIN.DAYS;
-        if (hi < lo) return [];
-        const prev = this.data.seen.win[st.id] || [];
-        const out = [];
-        for (let x = lo; x <= hi; x++) if (prev.every(q => Math.abs(q - x) >= MAIN.GAP)) out.push(x);
-        return out;
-      }
-      pickMainSpec() {
-        const seen = this.data.seen;
-        for (let attempt = 0; attempt < 3; attempt++) {
-          const lap = new Set(seen.lap);
-          const pool = STOCK_POOL.filter(st => !lap.has(st.id));
-          for (let k = pool.length - 1; k >= 0; k--) {
-            const j = Math.floor(Math.random() * (k + 1));
-            [pool[k], pool[j]] = [pool[j], pool[k]];
-            const st = pool[k];
-            const starts = this.validStarts(st);
-            if (!starts.length) continue;
-            const start = starts[Math.floor(Math.random() * starts.length)];
-            seen.lap.push(st.id);
-            (seen.win[st.id] = seen.win[st.id] || []).push(start);
-            if (seen.lap.length >= STOCK_POOL.length) { seen.laps = (seen.laps || 0) + 1; seen.lap = []; }
-            this.save();
-            return { id: st.id, start, seed: randomSeed() };
-          }
-          if (seen.lap.length) seen.lap = [];      // 한 바퀴 끝 → 다음 바퀴
-          else { seen.win = {}; seen.cycle += 1; } // 차트를 다 씀 → 처음부터 다시
+      // 이번 주 다음 종목: 몇 번째 종목인지(cur.drawn)로만 정해서 모두에게 같은 차트가 나옴
+      pickMainSpec(cur) {
+        const no = weekNo(cur.week);
+        const order = weekOrder(Math.floor(no / Math.floor(STOCK_POOL.length / WEEK_STOCKS || 1)));
+        const offset = (no % Math.floor(STOCK_POOL.length / WEEK_STOCKS || 1)) * WEEK_STOCKS;
+        for (let t = 0; t < order.length; t++) {
+          const n = cur.drawn === undefined ? cur.stocks : cur.drawn;
+          cur.drawn = n + 1;
+          const st = STOCK_POOL.find(x => x.id === order[(offset + n) % order.length]);
+          const lo = MAIN.HIST, hi = st.days - MAIN.DAYS;
+          if (hi < lo) continue;
+          const rng = mulberry32(hashString(`${cur.week}-${n}`));
+          const start = lo + Math.floor(rng() * (hi - lo + 1));
+          const seen = this.data.seen;
+          if (!seen.lap.includes(st.id)) seen.lap.push(st.id);
+          if (seen.lap.length >= STOCK_POOL.length) { seen.laps = (seen.laps || 0) + 1; seen.lap = []; }
+          this.save();
+          return { id: st.id, start, seed: hashString(`${cur.week}-${n}-m`) };
         }
         return null;
       }
@@ -2183,6 +2405,7 @@
         this.rivalPlansData = null;
         this.mainKey = null;
         this.mainWeek = null;
+        this.crisis = null; // 위기 판 진행 상태 (보통 판이면 null)
         this.baseInvested = INITIAL_SEED;
         this.rankTab = 'hof'; // 랭킹 탭 첫 화면: 명예의 전당(토스 랭킹)
         this.pnlMonth = null;
@@ -2295,10 +2518,13 @@
         this.quickFund = 'cash';
         this.initUI();
         this.bindEvents();
-        this.bindTutorial();
+        this.initLearn();
+        this.bindTip();
+        this.bindFirstRound();
         this.initToss();
         setInterval(() => this.keepTimeRunning(), 250);
-        if (!this.profile.data.tutSeen && !this.hasSave()) setTimeout(() => this.showTutIntro(), 500);
+        // 처음 온 사람은 첫 판부터
+        if (!this.profile.data.tutSeen && !this.hasSave()) this.showFirstRound();
       }
 
       /**
@@ -2444,12 +2670,22 @@
           this.roundUsedCredit = false;
           this.roundMarginCalled = false;
           this.roundLimitUpHeld = false;
+          if (this.crisis) {
+            // 자산의 절반을 지금 값의 주식으로 바꿔 놓고, 평단만 예전에 산 가격으로 (자산 합계는 그대로)
+            const price = this.getCurrentPrice();
+            this.qty = Math.floor(this.cash * CRISIS.SHARE / price);
+            this.cash -= this.qty * price;
+            this.avgPrice = this.crisis.buy;
+            Object.assign(this.crisis, { qty0: this.qty, cash0: this.cash, avg: this.avgPrice });
+          }
         }
 
-        // 시작 시 항상 일봉 + 최초 1년치(240봉) 뷰
+        this.applyUnlocks();
+
+        // 시작 시 항상 일봉 + 최초 1년치(240봉) 뷰. 지표가 열리기 전 첫 판은 봉이 잘 보이게 90봉
         this.timeframe = '1d';
-        this.visibleBars = 240;
-        this.baseVisibleBars = 240;
+        this.visibleBars = this.isOpen('chart') && !this.crisis ? 240 : 90;
+        this.baseVisibleBars = this.visibleBars;
         this.scrollOffset = 0;
         if (this.mode.key === 'scalp') {
           // 단타: 1분봉 화면으로 바로 시작
@@ -2462,7 +2698,7 @@
 
         const mk = this.mode.key;
         document.getElementById('roundBadge').textContent = mk === 'scalp' ? '단타' : weekLabel(this.mainWeek || kstWeekKey());
-        document.getElementById('blindStockLabel').textContent = mk === 'scalp' ? '단타 타임어택' : '블라인드 종목';
+        document.getElementById('blindStockLabel').textContent = mk === 'scalp' ? '단타 타임어택' : this.crisis ? '위기 판' : '블라인드 종목';
         document.getElementById('marketBadge').textContent = this.currentStock.market;
 
         this.updateHUD();
@@ -2471,14 +2707,9 @@
         this.saveGame();
         this.showToast(resume ? '저장된 위치에서 이어서 시작해요.'
           : this.mode.key === 'scalp' ? '장 마감(15:30)까지 단타! 3초 뒤 장이 시작돼요.'
-          : this.mode.key === 'tutorial' ? '연습 판이에요. 기록에는 남지 않아요!'
+          : this.crisis ? '물린 채 시작해요. 팔지, 버틸지, 더 살지 정해 보세요.'
           : `${this.playDays}거래일 시작! 3초 뒤 장이 시작돼요.`);
         this.beginCountdown();
-        // 첫 메인 판에서만 한 번: 「다음 날」·「마감」 안내 (판이 길게 느껴지지 않도록)
-        if (!resume && mk === 'main' && !this.profile.data.hintSkip) {
-          this.profile.data.hintSkip = true; this.profile.save();
-          setTimeout(() => { if (this.mode && this.mode.key === 'main') this.showToast('💡 「다음 날」로 하루를 건너뛰고, 「마감」으로 언제든 이 종목을 끝낼 수 있어요.', 5000); }, 3800);
-        }
         return true;
       }
 
@@ -2561,7 +2792,7 @@
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-1.5 min-w-0">
                 <span class="text-sm font-extrabold ${buy ? 'kr-up' : 'kr-down'}">시장가 ${buy ? '매수' : '매도'}</span>
-                ${buy ? `<div class="grid grid-cols-2 gap-0.5 bg-white rounded-[8px] p-0.5 border border-[#e5e8eb]">
+                ${buy ? `<div class="q-fund grid grid-cols-2 gap-0.5 bg-white rounded-[8px] p-0.5 border border-[#e5e8eb]">
                   <button data-q-fund="cash" class="px-2 py-0.5 rounded-[6px] text-[0.6875rem] font-bold cursor-pointer ${!credit ? 'bg-[#191f28] text-white' : 'text-[#6b7684]'}">현금</button>
                   <button data-q-fund="credit" class="px-2 py-0.5 rounded-[6px] text-[0.6875rem] font-bold cursor-pointer ${credit ? 'bg-[#e15258] text-white' : 'text-[#6b7684]'}">신용</button>
                 </div>` : ''}
@@ -2616,10 +2847,7 @@
           clearInterval(this.cdTimer);
           box.classList.add('hidden');
           if (!this.roundFinished && !document.getElementById('gameScreen').classList.contains('hidden')) this.timeOn = true;
-          if (this.mode && this.mode.key === 'tutorial' && this.tut && !this.tut.started) {
-            this.tut.started = true;
-            this.coachRun(0);
-          }
+          if (this.timeOn) this.showUnlockTip();
         }, 1000);
       }
 
@@ -3185,6 +3413,7 @@
 
         // 자산 계산 + 종목 내 고점 대비 최대 손실폭·최저 담보비율 추적
         const equity = this.getTotalEquity();
+        this.checkCrisis();
         if (!this.roundFinished) {
           if (equity > (this.roundPeakEquity || 0)) this.roundPeakEquity = equity;
           if (this.roundPeakEquity > 0) {
@@ -4144,6 +4373,8 @@
         this.mode = GAME_MODES[modeKey];
         this.dataDays = this.mode.days;
         this.playDays = modeKey === 'main' ? MAIN.FIRST : this.mode.days;
+        this.crisis = opts.crisis ? Object.assign({ escaped: false, out: false }, opts.crisis) : null;
+        if (this.crisis) this.playDays = this.dataDays = CRISIS.DAYS;
         this.extendPending = false;
         this.mainKey = modeKey === 'main' ? opts.key : null;
         this.mainWeek = modeKey === 'main' ? opts.week : null;
@@ -4159,7 +4390,7 @@
         this.loadRound(0);
       }
 
-      // 단타는 1·2·5·10배(10배로 시작), 메인·튜토리얼은 1·10·30·100배(30배로 시작)
+      // 단타는 1·2·5·10배(10배로 시작), 메인은 1·10·30·100배(30배로 시작)
       applyModeSpeeds() {
         this.stopAutoPlay();
         const scalp = this.mode.key === 'scalp';
@@ -4218,7 +4449,6 @@
        */
       saveGame(between = false) {
         if (!this.stockQueue || !this.stockQueue.length || !this.mode) return;
-        if (this.mode.key === 'tutorial') return; // 연습 판은 저장하지 않음
         if (!between && (!this.minuteBars.length || this.roundFinished)) return;
         const s = {
           v: 2,
@@ -4236,6 +4466,7 @@
           mainKey: this.mainKey,
           mainWeek: this.mainWeek,
           baseInvested: this.baseInvested,
+          crisis: this.crisis,
           savedAt: Date.now()
         };
         if (!between) {
@@ -4287,6 +4518,7 @@
         this.mainKey = s.mainKey || null;
         this.mainWeek = s.mainWeek || null;
         this.baseInvested = s.baseInvested || INITIAL_SEED;
+        this.crisis = s.crisis || null;
         const expired = s.mode === 'main' && s.mainWeek !== kstWeekKey();
         this.applyModeSpeeds();
         this.showGameScreen();
@@ -4402,6 +4634,7 @@
         clearInterval(this.cdTimer);
         document.getElementById('countdown').classList.add('hidden');
         this.expirePending(null);
+        this.checkCrisis();
         this.roundFinished = true;
         this.stopAutoPlay();
         this.updateHUD();
@@ -4444,8 +4677,33 @@
         const roundPct = this.roundStartEquity > 0 ? (roundPnl / this.roundStartEquity) * 100 : 0;
         const totalPct = ((endEquity - INITIAL_SEED) / INITIAL_SEED) * 100;
         const firstOpen = this.minuteBars[HISTORY_MINUTE_COUNT].o;
-        const holdPct = (endPrice / firstOpen - 1) * 100;
+        // 위기 판의 '그냥 들고 있었다면'은 물린 주식과 현금을 그대로 둔 경우
+        const cr = this.crisis;
+        const holdPct = cr ? ((cr.cash0 + cr.qty0 * endPrice) / this.roundStartEquity - 1) * 100 : (endPrice / firstOpen - 1) * 100;
         const excess = roundPct - holdPct;
+        // 위기 판: 내 선택에 이름을 붙이고, 첫날 남은 현금의 절반으로 더 샀다면 얼마였는지 계산
+        let crKind = null;
+        if (cr) {
+          let q = cr.qty0, avg = cr.buy, gain = false, cheaper = false;
+          const steps = [];
+          this.roundTrades.filter(t => t.type !== '마감청산').forEach(t => {
+            if (t.pnl === null) {
+              if (q > 0) { avg = (avg * q + t.price * t.qty) / (q + t.qty); if (avg < cr.buy) cheaper = true; } else avg = t.price;
+              q += t.qty;
+              steps.push({ day: t.day, type: 'buy' });
+            } else {
+              q -= t.qty;
+              if (q <= 0) { q = 0; if (!steps.some(x => x.type === 'out')) gain = t.price >= avg; }
+              steps.push({ day: t.day, type: q ? 'part' : 'out' });
+            }
+          });
+          const startPrice = (this.roundStartEquity - cr.cash0) / cr.qty0, add = Math.floor(cr.cash0 / 2 / startPrice);
+          const morePct = ((cr.cash0 - add * startPrice + (cr.qty0 + add) * endPrice) / this.roundStartEquity - 1) * 100;
+          const kinds = this.profile.data.crisisKinds = this.profile.data.crisisKinds || {};
+          crKind = crisisKind(steps, { cheaper, gain });
+          kinds[crKind.name] = (kinds[crKind.name] || 0) + 1;
+          Object.assign(crKind, { morePct, count: kinds[crKind.name] });
+        }
         const userTrades = this.roundTrades.filter(t => t.type !== '마감청산');
         const sells = this.roundTrades.filter(t => t.pnl !== null);
 
@@ -4455,8 +4713,7 @@
           maxDD: +(this.roundMaxDD * 100).toFixed(2), trades: userTrades.length
         };
         const tierBefore = this.profile.tierInfo().tier.key;
-        const isTut = this.mode.key === 'tutorial';
-        if (!isTut) this.profile.recordRound(rec);
+        this.profile.recordRound(rec);
 
         const unlock = (k) => this.notifyUnlock('ach', k);
         if (roundPct > 0) unlock('first_profit');
@@ -4486,7 +4743,9 @@
           mainInfo = this.main.recordStock(this.mainWeek, this.mainKey, endEquity, rivalRes,
             { name: this.currentStock.name, pnl: Math.round(roundPnl), pct: +roundPct.toFixed(2), ts: Date.now(),
               hold: +holdPct.toFixed(2), n: userTrades.length, range: `${this.playRange.from}~${this.playRange.to}`,
-              tr: this.roundTrades.slice(0, 40).map(t => [t.day + 1, t.type, t.qty, Math.round(t.price), t.pnl === null || t.pnl === undefined ? null : Math.round(t.pnl)]) });
+              tr: this.roundTrades.slice(0, 40).map(t => [t.day + 1, t.type, t.qty, Math.round(t.price), t.pnl === null || t.pnl === undefined ? null : Math.round(t.pnl)]) },
+            cr ? { escaped: cr.escaped, pct: +roundPct.toFixed(2), kind: crKind.name } : null);
+          if (cr && cr.escaped) unlock('crisis_escape');
           if (!this.profile.data.daily[this.mainKey]) this.profile.data.daily[this.mainKey] = { my: rec.my };
           this.profile.save();
           const stk = this.profile.streak();
@@ -4529,15 +4788,9 @@
         }
 
         // XP: 기본 30 + 수익 20 + 초과수익 %p×2 (최대 60) + 오늘의 차트 첫 기록 50
-        if (isTut) {
-          this.profile.data.tutDone = true;
-          this.profile.save();
-          unlock('first_step');
-          this.gainXp(50);
-        } else {
-          this.gainXp(30 + (roundPct > 0 ? 20 : 0) + Math.max(0, Math.min(60, Math.round(excess) * 2)) + (dailyRecorded ? 50 : 0));
-          this.bumpQuest('rounds_3');
-        }
+        this.gainXp(30 + (roundPct > 0 ? 20 : 0) + Math.max(0, Math.min(60, Math.round(excess) * 2)) + (dailyRecorded ? 50 : 0));
+        this.bumpQuest('rounds_3');
+        const learnNote = this.advanceLearn();
         if (this.mode.key === 'quick') this.bumpQuest('quick_2');
         if (this.mode.key === 'daily') this.bumpQuest('daily_chart');
         if (excess > 0 && userTrades.length > 0) this.bumpQuest('beat_hold');
@@ -4547,8 +4800,8 @@
           rec, roundPnl, roundPct, totalPct, endEquity, endPrice, holdPct, excess, playedDays,
           sells, userTrades, isLast, dailyRecorded,
           tierUp: tierAfter.key !== tierBefore ? tierAfter : null,
-          code: '',
-          rivalRes, mainInfo, scalpInfo,
+          code: '', learnNote,
+          rivalRes, mainInfo, scalpInfo, crisis: cr, crisisKind: crKind,
           mainNext: !!(mainInfo && mainInfo.key === kstKey() && mainInfo.done < mainInfo.limit)
         };
         this.checkCosmeticUnlocks().forEach(m => this.roundUnlocks.push(m));
@@ -4579,10 +4832,11 @@
         const better = traded && r.excess >= 0.05, worse = traded && r.excess <= -0.05;
         const face = pnl > 0 ? '🎉' : better ? '👍' : pnl < 0 ? '😮‍💨' : '🙂';
         const verdict = better ? `그냥 들고 있었을 때보다 ${gap}%p 더 잘했어요!`
+          : !traded && r.crisis ? '물린 주식을 끝까지 그대로 들고 있었어요'
           : !traded ? (r.holdPct < 0 ? `쉬길 잘했어요. 들고 있었다면 ${fmtPct(r.holdPct)}였어요` : '이번 종목은 매매하지 않았어요')
           : worse ? (pnl > 0 ? `수익을 냈어요! 들고 있었다면 ${gap}%p 더 벌었어요` : `들고 있었을 때보다 ${gap}%p 아쉬웠어요`)
           : '그냥 들고 있었을 때와 비슷해요';
-        const good = better || (!traded && r.holdPct < 0);
+        const good = better || (!traded && !r.crisis && r.holdPct < 0);
         // 오늘 마지막 종목이면 다음에 할 일 안내
         const todayDone = !!M && !r.mainNext && M.key === kstKey();
         const nextDay = todayDone ? this.main.attendDays() + 1 : 0;
@@ -4590,30 +4844,40 @@
         const dayRec = todayDone ? this.main.dayOf(this.main.current(true), M.key) : null;
         const tomorrow = todayDone ? `
           <div class="mt-2.5 rounded-[12px] bg-[#ebf4ff] px-3 py-2 text-[0.75rem] font-bold leading-relaxed text-[#1b64da] text-center">오늘 종목을 모두 끝냈어요<br/>내일 ${MAIN.BASE + gift}종목이 새로 열려요 · 🔥 ${nextDay}일 연속${gift ? ` 보너스 +${gift}` : ''}${dayRec && !dayRec.qz ? '<br/>업다운 퀴즈를 풀면 오늘 최대 3종목 더' : ''}</div>` : '';
-        document.getElementById('endBody').innerHTML = `
+        const K = r.crisis, N = r.crisisKind;
+        const crisisTop = !K ? '' : `
+          <div id="crisisHead" class="rounded-[16px] px-4 py-3 text-white" style="background:${N.color};word-break:keep-all">
+            <div class="text-xs font-bold">이번 주 위기 판, 내 선택은</div>
+            <div class="mt-1 text-xl font-extrabold" style="font-size:1.625rem">${N.name}</div>
+            <div class="mt-1 text-xs leading-relaxed">${N.line}</div>
+          </div>
+          <div class="mt-2 flex justify-between text-xs"><b>${K.escaped ? '🧗 탈출 성공 배지 받음' : '탈출 배지는 다음 기회에'}</b><span class="text-[#4e5968]">${N.count === 1 ? '이 이름은 처음이에요' : `${N.name} ${N.count}번째`}</span></div>`;
+        document.getElementById('endBody').innerHTML = `${crisisTop}
           <div class="text-center">
-            <div id="endFace" class="text-3xl">${face}</div>
-            <div class="mt-1 text-[0.6875rem] font-bold text-[#8b95a1]">${this.mode.key === 'scalp' ? '단타 타임어택 마감' : this.mode.key === 'tutorial' ? '연습 판 마감 · 기록에 남지 않아요' : '종목 마감'}</div>
-            <div id="endName" class="mt-1 text-xl font-extrabold text-[#191f28]">${this.currentStock.name}</div>
+            <div id="endFace" class="text-3xl${K ? ' hidden' : ''}">${face}</div>
+            <div class="mt-1 text-[0.6875rem] font-bold text-[#8b95a1]${K ? ' hidden' : ''}">${this.mode.key === 'scalp' ? '단타 타임어택 마감' : '종목 마감'}</div>
+            <div id="endName" class="${K ? 'mt-3' : 'mt-1'} text-xl font-extrabold text-[#191f28]">${this.currentStock.name}</div>
             <div class="text-xs text-[#8b95a1] mt-0.5">${this.currentStock.market} · ${ymd(this.playRange.from)} ~ ${ymd(this.playRange.to)}</div>
             <div class="mt-3 font-mono-num text-[1.75rem] font-extrabold leading-tight ${cc(pnl)}">${fmtKRW(pnl, true)}</div>
             <div class="font-mono-num text-base font-extrabold ${cc(r.roundPct)}">${fmtPct(r.roundPct)}</div>
-            <div id="endVerdict" class="mt-2 rounded-[12px] px-3 py-2 text-[0.8125rem] font-extrabold ${good ? 'bg-[#e8f7ee] text-[#15803d]' : 'bg-[#f2f4f6] text-[#4e5968]'}">${verdict}</div>
+            <div id="endVerdict" class="${K && !traded ? 'hidden ' : ''}mt-2 rounded-[12px] px-3 py-2 text-[0.8125rem] font-extrabold ${good ? 'bg-[#e8f7ee] text-[#15803d]' : 'bg-[#f2f4f6] text-[#4e5968]'}">${verdict}</div>
           </div>
           <div class="mt-3 rounded-[14px] bg-[#f9fafb] border border-[#e5e8eb] p-3 text-xs space-y-1.5">
+            ${K ? `<div class="flex justify-between"><span class="text-[#8b95a1]">첫날 다 팔았다면</span><b class="font-mono-num">0.00%</b></div>
+            <div class="flex justify-between"><span class="text-[#8b95a1]">첫날 더 샀다면</span><b class="font-mono-num ${cc(N.morePct)}">${fmtPct(N.morePct)}</b></div>` : ''}
             <div class="flex justify-between"><span class="text-[#8b95a1]">그냥 들고 있었다면</span><b class="font-mono-num ${cc(r.holdPct)}">${fmtPct(r.holdPct)}</b></div>
             <div class="flex justify-between"><span class="text-[#8b95a1]">들고 있었을 때와 차이</span><b class="font-mono-num ${cc(r.excess)}">${r.excess >= 0 ? '+' : ''}${r.excess.toFixed(1)}%p</b></div>
             <div class="flex justify-between"><span class="text-[#8b95a1]">매매 횟수</span><b class="font-mono-num">${r.userTrades.length}회</b></div>
             ${extra}
           </div>
-          ${this.mode.key === 'tutorial' ? '<div class="mt-2.5 rounded-[12px] bg-[#ebf4ff] px-3 py-2 text-[0.75rem] font-bold leading-relaxed text-[#1b64da]">끝나면 이렇게 종목 이름이 공개되고, 그냥 들고 있었을 때보다 잘했는지 보여 줘요. 이제 진짜 게임을 시작해 볼까요?</div>' : ''}
+          ${r.learnNote ? `<div class="mt-2.5 rounded-[12px] bg-[#ebf4ff] px-3 py-2 text-[0.8125rem] font-bold leading-relaxed text-[#1b64da] text-center">${r.learnNote}</div>` : ''}
           ${unlocks.length ? `<div class="mt-2.5 flex flex-wrap gap-1 justify-center">${unlocks.slice(0, 4).map(u => `<span class="px-2 py-0.5 rounded-full bg-[#fff8e1] text-[#8a6400] text-[0.6875rem] font-bold">${u}</span>`).join('')}</div>` : ''}${tomorrow}`;
         const next = document.getElementById('endNextBtn');
-        const isTut = this.mode.key === 'tutorial';
         const newDay = !!M && M.key !== kstKey();              // 하는 동안 자정이 지남 → 새 날 종목으로
-        this.endAdMore = todayDone && (!dayRec || dayRec.ads < MAIN.MAX_ADS);
-        const canNext = isTut || this.mode.key === 'scalp' || r.mainNext || newDay || this.endAdMore;
-        next.textContent = isTut ? '진짜 게임 시작 ▶' : this.mode.key === 'scalp' ? '한 판 더 ▶' : r.mainNext ? `다음 종목 ▶ (${M.done + 1}/${M.limit})` : newDay ? '새로 열린 종목 하기 ▶' : this.endAdMore ? '📺 광고 보고 2종목 더' : '오늘 종목 완료';
+        const crisisNext = this.mode.key === 'main' && this.crisisDue();
+        this.endAdMore = !crisisNext && todayDone && (!dayRec || dayRec.ads < MAIN.MAX_ADS);
+        const canNext = this.mode.key === 'scalp' || crisisNext || r.mainNext || newDay || this.endAdMore;
+        next.textContent = this.mode.key === 'scalp' ? '한 판 더 ▶' : crisisNext ? '위기 판 하러 가기' : r.mainNext ? `다음 종목 ▶ (${M.done + 1}/${M.limit})` : newDay ? '새로 열린 종목 하기 ▶' : this.endAdMore ? '📺 광고 보고 2종목 더' : '오늘 종목 완료';
         const btns = ['endNextBtn', 'endExitBtn', 'endDetailBtn'].map(id => document.getElementById(id));
         btns.forEach(b => { b.disabled = true; });
         document.getElementById('endModal').classList.remove('hidden');
@@ -4645,10 +4909,9 @@
         clearTimeout(this.endRevealTimer);
         this.endRevealTimer = setTimeout(() => this.endReveal && this.endReveal(), 1200);
         // 공유 버튼 · 리뷰 요청 · 이벤트 로그
-        const canShare = IN_TOSS && !isTut && window.AIT && window.AIT.shareSupported && window.AIT.shareSupported();
+        const canShare = IN_TOSS && window.AIT && window.AIT.shareSupported && window.AIT.shareSupported();
         document.getElementById('endShareBtn').classList.toggle('hidden', !canShare);
         aitLog('round_end', { mode: this.mode.key, pct: +r.roundPct.toFixed(2), win: pnl > 0 ? 1 : 0, days: r.playedDays });
-        if (isTut) aitLog('tutorial_done', {});
         setTimeout(() => this.maybeAskReview(r, pnl), 1300);
       }
 
@@ -4656,7 +4919,7 @@
       // 노출 여부는 토스가 정하고, 보상·다음 화면과 연결하지 않아요.
       maybeAskReview(r, pnl) {
         try {
-          if (!IN_TOSS || this.reviewAsked || this.mode.key === 'tutorial') return;
+          if (!IN_TOSS || this.reviewAsked) return;
           const d = this.profile.data;
           if ((d.mainCount || 0) < 3 || pnl <= 0 || r.excess <= 0) return;
           if (Date.now() - (d.reviewAt || 0) < 14 * 86400000) return;
@@ -4685,7 +4948,7 @@
 
       // 홈 하단 배너 광고 (토스 앱에서만, 한 번만 붙임 · 실패하면 자리 숨김)
       initHomeBanner() {
-        if (this.bannerTried || !IN_TOSS) return;
+        if (this.bannerTried || !IN_TOSS || this.first) return; // 첫 판이 홈을 가리는 동안은 광고를 띄우지 않음
         this.bannerTried = true;
         const el = document.getElementById('homeBanner');
         try {
@@ -4712,7 +4975,7 @@
           if (cls !== undefined) el.className = cls;
         };
 
-        const badge = r.mainInfo ? `${r.mainInfo.label} 메인 · 오늘 ${r.mainInfo.done}번째 종목 마감` : `${this.mode.label} 마감`;
+        const badge = r.crisis ? '이번 주 위기 판 마감' : r.mainInfo ? `${r.mainInfo.label} 메인 · 오늘 ${r.mainInfo.done}번째 종목 마감` : `${this.mode.label} 마감`;
         setText('repRoundBadge', badge);
         setText('repStockName', this.currentStock.name);
         setText('repStockMarket',
@@ -4725,7 +4988,8 @@
           `font-mono-num text-base font-extrabold ${colorCls(r.excess)}`);
 
         let verdict;
-        if (r.userTrades.length === 0) verdict = '이번엔 매매하지 않았어요. 관망도 전략이지만, 다음엔 한 번 타이밍을 노려보세요.';
+        if (r.userTrades.length === 0 && r.crisis) verdict = '물린 주식을 끝까지 그대로 들고 있었어요. 중간에 팔거나 더 샀다면 어땠을지 복기 차트를 보세요.';
+        else if (r.userTrades.length === 0) verdict = '이번엔 매매하지 않았어요. 관망도 전략이지만, 다음엔 한 번 타이밍을 노려보세요.';
         else if (r.excess >= 5) verdict = `그냥 들고 있는 것보다 ${r.excess.toFixed(1)}%p 잘했어요. 실력으로 번 수익이에요!`;
         else if (r.excess > 0) verdict = `그냥 보유보다 ${r.excess.toFixed(1)}%p 앞섰어요.`;
         else if (r.roundPct > 0) verdict = `수익은 났지만 그냥 들고 있었다면 ${Math.abs(r.excess).toFixed(1)}%p 더 벌었어요.`;
@@ -5299,10 +5563,12 @@
         document.getElementById('autoStopInput').value = this.autoExit.stop;
         document.getElementById('autoTakeInput').value = this.autoExit.take;
         document.getElementById('autoExitFields').classList.toggle('hidden', !this.autoExit.on);
+        document.getElementById('autoExitHint').textContent = this.crisis ? '위기 판에서는 자동 손절·익절이 쉬어요. 직접 팔아 주세요.' : '평단가 기준이에요. 장중 가격이 닿으면 보유 수량 전부를 자동으로 매도해요.';
         document.getElementById('autoExitHint').classList.toggle('hidden', !this.autoExit.on);
       }
 
       autoExitPrices() {
+        if (this.crisis) return null; // 위기 판은 이미 크게 물린 채라 자동 손절·익절을 쉬게 함
         if (!this.autoExit.on || this.qty <= 0 || this.avgPrice <= 0) return null;
         return {
           stop: this.autoExit.stop < 0 ? this.avgPrice * (1 + this.autoExit.stop / 100) : null,
@@ -6313,6 +6579,7 @@
         }
         const cur = this.main.current(false);
         const key = kstKey();
+        if (this.crisisDue()) { this.showCrisisWarn(); return; }
         const day = this.main.dayOf(cur, key);
         const done = day ? day.done : 0;
         const limit = this.main.limit(cur, key);
@@ -6325,9 +6592,92 @@
           this.showToast('자산이 부족해요. 추가 입금을 받아 주세요.');
           return;
         }
-        const spec = this.main.pickMainSpec();
+        const spec = this.main.pickMainSpec(cur);
         if (!spec) { this.showToast('출제할 차트를 찾지 못했어요.'); return; }
         this.startMode('main', { spec, key, week: cur.week, cash: cur.cash, invested: cur.invested });
+      }
+
+      // ---------------------------------------------------------- 위기 판 (주 1번, 수요일부터)
+      // 하던 판이 있으면 그 판이 먼저. 보통 판을 5판 끝낸 사람부터 나옴.
+      crisisDue() {
+        if (this.first || this.hasSave()) return false;
+        const cur = this.main.current(false);
+        if (this.crisisFail === cur.week || (cur.crisis && cur.crisis.done)) return false;
+        return 6 - weekDaysLeft(cur.week) >= CRISIS.FROM_DAY
+          && (this.profile.data.mainCount || 0) >= CRISIS.MIN_ROUNDS && cur.cash >= CRISIS.MIN_CASH;
+      }
+      // 이번 주 종목. 주가 데이터에서 날짜를 못 찾으면 목록의 다음 종목으로
+      async crisisSpec(week) {
+        if (this.crisisPick && this.crisisPick.week === week) return this.crisisPick;
+        for (let k = 0; k < 5; k++) {
+          const [code, buyDay, startDay] = CRISIS.LIST[(weekNo(week) + k) % CRISIS.LIST.length].split(' ');
+          const st = STOCK_POOL.find(x => x.code === code);
+          if (!st) continue;
+          const sd = await loadStockData(st.id);
+          const b = sd.d.indexOf(+buyDay), start = sd.d.indexOf(+startDay);
+          if (b < 0 || start < MAIN.HIST || start + CRISIS.DAYS > sd.d.length) continue;
+          return (this.crisisPick = { week, id: st.id, start, seed: hashString(`${week}-crisis`), buy: sd.c[b], now: sd.o[start],
+            line: sd.c.slice(Math.max(b - 12, 0), start) });
+        }
+        return null;
+      }
+      async showCrisisWarn() {
+        if (this.crisisBusy) return;
+        this.crisisBusy = true;
+        const week = this.main.current(false).week;
+        let c = null;
+        try { c = await this.crisisSpec(week); } catch (e) {
+          this.crisisBusy = false;
+          this.showToast('위기 판을 불러오지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.');
+          return;
+        }
+        this.crisisBusy = false;
+        if (!c) { this.crisisFail = week; this.renderLobby(); return; } // 쓸 차트가 없으면 이번 주는 막지 않음
+        if (!this.crisisDue()) return;
+        const el = document.getElementById('crisisWarn'), cash = this.main.current(false).cash;
+        const hi = Math.max(...c.line), lo = Math.min(...c.line), n = c.line.length - 1;
+        const pt = (v, i) => `${(i / n * 366).toFixed(1)} ${(14 + (hi - v) / (hi - lo || 1) * 200).toFixed(1)}`;
+        const path = 'M' + c.line.map(pt).join('L');
+        const won = (v) => `${Math.round(v).toLocaleString()}원`;
+        el.innerHTML = `
+          <div class="cw-week">이번 주 위기 판</div>
+          <h1 id="crisisTitle" tabindex="-1">위기 판이<br/>발생했습니다</h1>
+          <div class="cw-chart"><svg viewBox="0 0 390 250" preserveAspectRatio="none" aria-hidden="true">
+            <path d="${path}L366 250L0 250Z" fill="#3a1d22"></path>
+            <path d="${path}" stroke="#ff5a61" stroke-width="4" stroke-linejoin="round" fill="none" vector-effect="non-scaling-stroke"></path></svg>
+            <div class="cw-loss">−${Math.abs((c.now / c.buy - 1) * 100).toFixed(0)}%</div></div>
+          <p class="cw-main">내 자산 ${fmtKRW(cash)} 중 ${fmtKRW(cash * CRISIS.SHARE)}이 물렸어요. ${won(c.buy)}에 산 주식이 지금은 ${won(c.now)}이에요.</p>
+          <p class="cw-sub">남은 절반은 현금이에요. ${CRISIS.DAYS}일 안에 빠져나오세요.<br/>이 판을 끝내야 다음 종목을 할 수 있어요.</p>
+          <div class="cw-btns"><button class="cw-go" data-crisis="go">위기 판 시작하기</button>
+            <button class="cw-later" data-crisis="later">홈 먼저 보기</button></div>`;
+        el.classList.remove('hidden');
+        el.scrollTop = 0;
+        el.querySelector('h1').focus({ preventScroll: true });
+        aitLog('crisis_warn', { week });
+      }
+      closeCrisisWarn() { document.getElementById('crisisWarn').classList.add('hidden'); }
+      startCrisis() {
+        const c = this.crisisPick;
+        this.closeCrisisWarn();
+        if (!c || !this.crisisDue()) return; // 켜 둔 사이 주가 바뀐 경우
+        const cur = this.main.current(false);
+        if (c.week !== cur.week) return;
+        this.startMode('main', { spec: { id: c.id, start: c.start, seed: c.seed }, crisis: { buy: c.buy },
+          key: kstKey(), week: cur.week, cash: cur.cash, invested: cur.invested });
+      }
+      // 주가가 내 평균 가격을 넘었는지: 처음 물린 주식을 다 팔기 전까지만 봄
+      checkCrisis() {
+        const c = this.crisis;
+        if (!c || this.roundFinished || c.out || c.escaped) return;
+        if (this.qty > 0) {
+          c.avg = this.avgPrice;
+          if (this.getCurrentPrice() >= c.avg) c.escaped = true;
+        } else {
+          const last = this.roundTrades[this.roundTrades.length - 1];
+          if (last && last.price >= c.avg) c.escaped = true;
+          else c.out = true;
+        }
+        if (c.escaped) this.showToast('🧗 탈출 성공! 주가가 내 평균 가격을 넘었어요.', 3500);
       }
 
       async mainMoreStocks() {
@@ -6401,6 +6751,8 @@
         let action = '';
         if (save) {
           action = `<p class="text-xs text-[#6b7684] text-center">진행 중인 ${save.mode === 'main' ? '종목' : '단타'}이 있어요 · 위 <b>이어하기</b>에서 계속하세요</p>`;
+        } else if (this.crisisDue()) {
+          action = `<button id="mainPlayBtn" class="w-full h-12 rounded-[14px] text-white text-sm font-extrabold cursor-pointer" style="background:#d9363e">위기 판이 발생했습니다 · 시작하기</button>`;
         } else if (done < limit) {
           action = `<button id="mainPlayBtn" class="btn-trendy btn-trendy-blue w-full h-12 rounded-[14px] text-white text-sm font-extrabold cursor-pointer">종목 시작 (${done + 1} / ${limit})</button>`;
         } else if (ads < MAIN.MAX_ADS) {
@@ -6440,7 +6792,7 @@
             </div>
             <div class="h-2 rounded-full bg-[#f2f4f6] overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-[#3182f6] to-[#7c5cff]" style="width:${Math.min(100, done / Math.max(1, limit) * 100)}%"></div></div>
             ${action}
-            <p class="text-[0.6875rem] text-[#6b7684] text-center">${this.attendHint()}</p>
+            <p class="text-[0.6875rem] text-[#6b7684] text-center">이번 주 종목은 모두에게 같은 순서로 나와요<br/>${this.attendHint()}</p>
           </div>`;
       }
 
@@ -6633,7 +6985,8 @@
             ${small('누적 플레이 종목', `${(p.data.mainCount || 0).toLocaleString()}종목`)}
             ${small('단타 최고', sc ? `${fmtKRW(sc.pnl, true)} (${fmtPct(sc.pct)})` : '-', sc ? cc(sc.pnl) : '')}
           </div>
-          <button data-tut-replay class="mt-3 w-full h-11 rounded-[14px] bg-[#ebf4ff] text-[#1b64da] text-[0.875rem] font-extrabold cursor-pointer">📖 튜토리얼 다시 보기</button>`;
+          <button data-first-replay class="mt-3 w-full h-11 rounded-[14px] bg-[#ebf4ff] text-[#1b64da] text-[0.875rem] font-extrabold cursor-pointer">하루씩 넘기는 연습 판 하기</button>
+          ${this.learnLevel() < UNLOCKS.length - 1 ? '<button data-unlock-all class="mt-2 w-full h-11 rounded-[14px] bg-[#f2f4f6] text-[#4e5968] text-[0.875rem] font-extrabold cursor-pointer">본게임 기능 한 번에 열기</button>' : ''}`;
       }
 
       // 최근 메인 종목 매매 이력 (눌러서 매매 내역 펼치기)
@@ -6789,109 +7142,345 @@
         });
       }
 
-      // ---------------------------------------------------------- 튜토리얼
-      showTutIntro() {
-        this.tutSlide = 0;
-        this.renderTutSlide();
-        document.getElementById('tutIntro').classList.remove('hidden');
+      // ---------------------------------------------------------- 첫 판 (하루씩 넘기기)
+      showFirstRound() {
+        this.taste = null;
+        const played = this.profile.data.firstRounds || 0;
+        const plan = played === 0 ? FIRST.OPENING : FirstRound.randomPlan(randomSeed());
+        this.first = { round: played + 1, series: FirstRound.makeSeries(plan), day: 0, trades: [], done: false, volume: played >= FIRST.VOLUME_AFTER };
+        document.getElementById('firstRound').classList.remove('hidden');
+        this.renderFirstPlay();
+        aitLog('first_round_start', { n: played + 1 });
       }
-      renderTutSlide() {
-        const i = this.tutSlide, sl = TUT_INTRO[i];
-        document.getElementById('tutSlide').innerHTML = `
-          <div class="mx-auto w-16 h-16 rounded-[20px] bg-gradient-to-br from-[#3f8bff] to-[#1d3fc4] flex items-center justify-center text-3xl shadow-lg shadow-blue-600/25">${sl.icon}</div>
-          <div class="mt-4 text-[1.25rem] font-extrabold text-[#191f28]">${sl.title}</div>
-          <p class="mt-2 text-[0.875rem] leading-relaxed text-[#4e5968]">${sl.text}</p>`;
-        document.getElementById('tutDots').innerHTML = TUT_INTRO.map((_, k) =>
-          `<span class="h-1.5 rounded-full ${k === i ? 'w-5 bg-[#3182f6]' : 'w-1.5 bg-[#d1d6db]'}"></span>`).join('');
-        document.getElementById('tutNextBtn').textContent = i === TUT_INTRO.length - 1 ? '연습해 보기 ▶' : '다음';
-        document.getElementById('tutSkipBtn').textContent = i === TUT_INTRO.length - 1 ? '바로 시작' : '건너뛰기';
+      closeFirstRound() {
+        if (this.taste) this.markTasteSeen();
+        this.first = this.taste = null;
+        document.getElementById('firstRound').classList.add('hidden');
+        this.initHomeBanner();
+        if (this.crisisDue()) this.showCrisisWarn();
       }
-      closeTutIntro() {
-        document.getElementById('tutIntro').classList.add('hidden');
+      // 건너뛰기: 바로 홈으로
+      skipFirstRound() {
+        this.closeFirstRound();
         this.profile.data.tutSeen = true;
         this.profile.save();
       }
-      pickTutorialSpec() {
-        for (let t = 0; t < 200; t++) {
-          const st = STOCK_POOL[Math.floor(Math.random() * STOCK_POOL.length)];
-          const lo = MIN_HISTORY_DAYS, hi = st.days - GAME_MODES.tutorial.days;
-          if (hi < lo) continue;
-          return { id: st.id, start: lo + Math.floor(Math.random() * (hi - lo + 1)), seed: randomSeed() };
+      firstCoach(now, left) {
+        const f = this.first;
+        if (left === 0) return '마지막 날이에요. 결과를 볼까요?';
+        if (now.holding) {
+          if (now.ret >= 3) return '벌고 있어요. 지금 팔까요, 더 기다릴까요?';
+          if (now.ret <= -3) return '잃고 있어요. 팔아도 되고, 기다려도 돼요.';
+          return '샀어요. 하루씩 넘기면서 언제 팔지 정해요.';
+        }
+        if (f.trades.length) return '팔았어요. 다시 사도 되고, 지켜봐도 돼요.';
+        if (f.day > 0) return '아직 안 샀어요. 오를 것 같을 때 사면 돼요.';
+        return f.volume ? '아래 막대는 거래량이에요. 많이 사고판 날일수록 길어요.' : '연습용으로 만든 차트예요. 오를 것 같으면 사 보세요.';
+      }
+      renderFirstPlay() {
+        document.getElementById('firstRound').innerHTML = `
+          <div class="fr-head"><span>${this.first.round === 1 ? '첫 판' : `${this.first.round}번째 연습 판`}</span><span class="fr-left"></span><button class="fr-skip" data-first="skip">건너뛰기</button></div>
+          <div class="fr-track"><div></div></div>
+          <div class="fr-money"><div style="font-size:15px;color:#4e5968">내 돈</div><div class="fr-asset"></div><div class="fr-ret" style="font-size:16px;font-weight:700"></div></div>
+          <div class="fr-chart"></div>
+          <div class="fr-axis"><span>지난 두 달</span><span class="fr-price"></span></div>
+          <div class="fr-coach" aria-live="polite"></div>
+          <div class="fr-btns"><button class="fr-btn" data-first="trade" style="color:#fff"></button><button class="fr-btn" data-first="next" style="background:#e5e8eb"></button></div>`;
+        this.updateFirstPlay();
+      }
+      firstTone(v) { return v >= 0.05 ? '#c9303a' : v <= -0.05 ? '#1b64da' : '#4e5968'; }
+      firstPct(v) { return Math.abs(v) < 0.05 ? '0.0%' : `${v > 0 ? '+' : '-'}${Math.abs(v).toFixed(1)}%`; }
+      updateFirstPlay() {
+        const f = this.first, root = document.getElementById('firstRound');
+        const q = (sel) => root.querySelector(sel);
+        const now = FirstRound.value(f.series, f.trades, f.day), left = FIRST.DAYS - f.day;
+        q('.fr-left').textContent = left ? `${left}일 남음` : '마지막 날';
+        q('.fr-track > div').style.width = `${f.day / FIRST.DAYS * 100}%`;
+        q('.fr-asset').textContent = `${Math.round(now.asset).toLocaleString('ko-KR')}원`;
+        q('.fr-ret').textContent = f.trades.length ? this.firstPct(now.ret) : '아직 사지 않았어요';
+        q('.fr-ret').style.color = this.firstTone(now.ret);
+        q('.fr-price').textContent = `오늘 ${now.price.toLocaleString('ko-KR')}원`;
+        q('.fr-coach').textContent = this.firstCoach(now, left);
+        const trade = q('[data-first="trade"]');
+        trade.textContent = now.holding ? '팔기' : '사기';
+        trade.style.background = now.holding ? '#1b64da' : '#c9303a';
+        trade.disabled = left === 0;
+        const next = q('[data-first="next"]');
+        next.textContent = left ? '하루 넘기기' : '결과 보기';
+        next.style.background = left ? '#e5e8eb' : '#1b64da';
+        next.style.color = left ? '#191f28' : '#fff';
+        this.drawFirstChart();
+      }
+      drawFirstChart() {
+        const f = this.first, box = document.querySelector('#firstRound .fr-chart');
+        if (!f || !box) return;
+        const view = f.series.slice(0, FIRST.HIST + f.day);
+        box.innerHTML = FirstRound.chartSvg(view, Math.max(200, box.clientWidth), Math.max(120, box.clientHeight), f.trades, f.volume);
+      }
+      tradeFirst() {
+        const f = this.first, last = f.trades[f.trades.length - 1];
+        if (f.day >= FIRST.DAYS) return;
+        if (last && last.day === f.day) f.trades.pop(); // 같은 날 다시 누르면 방금 한 것을 취소
+        else f.trades.push({ day: f.day, type: last && last.type === 'buy' ? 'sell' : 'buy' });
+        aitHaptic('tap');
+        this.updateFirstPlay();
+      }
+      nextFirstDay() {
+        const f = this.first;
+        if (f.day >= FIRST.DAYS) { this.finishFirstRound(); return; }
+        f.day += 1;
+        this.updateFirstPlay();
+      }
+      finishFirstRound() {
+        const f = this.first, d = this.profile.data;
+        if (f.done) return;
+        f.done = true;
+        d.firstRounds = (d.firstRounds || 0) + 1;
+        d.tutSeen = true;
+        this.profile.save();
+        this.profile.unlock('ach', 'first_step');
+        const ret = FirstRound.value(f.series, f.trades, FIRST.DAYS).ret, hold = FirstRound.holdReturn(f.series);
+        const max = Math.max(Math.abs(ret), Math.abs(hold), 1);
+        const bar = (label, v, color) => `<div><div class="fr-row"><span>${label}</span><span style="color:${this.firstTone(v)}">${this.firstPct(v)}</span></div>
+          <div class="fr-bar"><div style="width:${Math.max(3, Math.abs(v) / max * 100)}%;background:${color}"></div></div></div>`;
+        const more = FIRST.VOLUME_AFTER - d.firstRounds;
+        const taste = !d.tasteSeen; // 처음 한 번은 위기 판 맛보기로 이어짐
+        const note = taste ? '이번엔 이미 물린 채로 시작하는 짧은 연습이에요.' : more > 0 ? `${more === 1 ? '한' : '두'} 판 더 하면 거래량 보기가 열려요.` : more === 0 ? '거래량 보기가 열렸어요. 다음 판부터 보여요.' : '';
+        const root = document.getElementById('firstRound');
+        root.innerHTML = `<div class="fr-result">
+          <h1 tabindex="-1">${FirstRound.headline(ret, hold, f.trades.length > 0)}</h1>
+          <div class="fr-bars">${bar('나', ret, '#3182f6')}${bar('처음부터 들고 있었다면', hold, '#8b95a1')}</div>
+          <div class="fr-chart"></div>
+          ${note ? `<p class="fr-note">${note}</p>` : ''}
+          <div class="fr-btns">${taste ? '<button class="fr-btn" data-first="taste" style="background:#1b64da;color:#fff">위기 판 맛보기</button>'
+            : '<button class="fr-btn" data-first="again" style="background:#1b64da;color:#fff">한 판 더</button>'}
+          <button class="fr-btn" data-first="leave" style="background:#ebf4ff;color:#1b64da">본게임 하러 가기</button></div></div>`;
+        root.scrollTop = 0;
+        root.querySelector('h1').focus();
+        this.drawFirstChart();
+        aitLog('first_round_done', { n: d.firstRounds, pct: +ret.toFixed(2), hold: +hold.toFixed(2), trades: f.trades.length });
+      }
+      // ---------------------------------------------------------- 위기 판 맛보기 (연습, 주간 수익에 안 들어감)
+      markTasteSeen() {
+        if (this.profile.data.tasteSeen) return;
+        this.profile.data.tasteSeen = true;
+        this.profile.save();
+      }
+      showTaste() {
+        // 처음 차트는 사람마다 다르고, 다시 하면 다음 차트로
+        this.tasteK = this.tasteK === undefined ? randomSeed() % TASTE.PLANS.length : (this.tasteK + 1) % TASTE.PLANS.length;
+        this.first = null;
+        this.taste = { series: TasteRound.make(this.tasteK), day: 0, trades: [], done: false };
+        const root = document.getElementById('firstRound');
+        root.innerHTML = `
+          <div class="fr-head"><span>위기 판 맛보기</span><span class="fr-left"></span><button class="fr-skip" data-taste="leave">건너뛰기</button></div>
+          <div class="fr-track"><div></div></div>
+          <h1 class="tr-title" tabindex="-1"></h1>
+          <div class="tr-box"></div>
+          <div class="fr-chart"></div>
+          <div class="fr-axis"><span>검은 점선이 내 평균 가격</span><span class="fr-price"></span></div>
+          <div class="tr-coach" aria-live="polite"></div>
+          <div class="tr-acts"><button class="fr-btn" data-taste="sell" style="background:#1b64da">다 팔기</button><button class="fr-btn" data-taste="half" style="background:#1b64da">반만 팔기</button><button class="fr-btn" data-taste="buy" style="background:#c9303a"></button></div>
+          <div class="tr-next"><button class="fr-btn" data-taste="next"></button></div>`;
+        root.scrollTop = 0;
+        this.updateTaste();
+        root.querySelector('h1').focus();
+        aitLog('taste_start', { k: this.tasteK });
+      }
+      tasteCoach(now, left) {
+        const f = this.taste, last = f.trades[f.trades.length - 1];
+        if (left === 0) return '내 선택이 어땠는지 볼까요?';
+        if (f.day === 0 && !last) return '연습이에요. 팔까요, 버틸까요, 더 살까요?';
+        if (!now.qty) return '다 팔았어요. 다시 사도 되고, 지켜봐도 돼요.';
+        if (last && last.day === f.day) return last.type === 'buy' ? '더 샀어요. 하루씩 넘기면서 지켜봐요.' : '반을 팔았어요. 남은 반은 어떻게 할까요?';
+        if (now.price >= now.avg) return '내 평균 가격을 넘었어요! 지금 팔까요?';
+        return `평균 가격까지 ${Math.ceil(now.avg - now.price).toLocaleString('ko-KR')}원 남았어요.`;
+      }
+      updateTaste() {
+        const f = this.taste, root = document.getElementById('firstRound'), q = (sel) => root.querySelector(sel);
+        const now = TasteRound.play(f.series, f.trades, f.day), left = TASTE.DAYS - f.day;
+        const won = (v) => `${Math.round(v).toLocaleString('ko-KR')}원`;
+        const gap = (now.price / now.avg - 1) * 100;
+        const row = (k, v, c) => `<div class="tr-row"><span>${k}</span><b${c ? ` style="color:${c}"` : ''}>${v}</b></div>`;
+        q('.fr-left').textContent = left ? `${left}일 남음` : '마지막 날';
+        q('.fr-track > div').style.width = `${f.day / TASTE.DAYS * 100}%`;
+        q('.tr-title').textContent = f.day === 0 ? '이미 30% 물렸어요' : left ? '어떻게 빠져나올까요?' : '10일이 지났어요';
+        q('.tr-box').innerHTML = (now.qty ? row('물린 주식', `${won(now.qty * now.price)} (${this.firstPct(gap)})`, this.firstTone(gap)) : row('물린 주식', '없음'))
+          + row('남은 현금', won(now.cash)) + row('모두 합치면', won(now.asset));
+        q('.fr-price').textContent = `오늘 ${won(now.price)}`;
+        q('.tr-coach').textContent = this.tasteCoach(now, left);
+        q('[data-taste="sell"]').disabled = !left || !now.qty;
+        q('[data-taste="half"]').disabled = !left || now.qty < 2;
+        q('[data-taste="buy"]').disabled = !left || TasteRound.buyQty(now.cash, now.price) < 1;
+        q('[data-taste="buy"]').textContent = now.qty ? '더 사기' : '다시 사기';
+        const next = q('[data-taste="next"]');
+        next.textContent = !left ? '결과 보기' : now.qty ? '하루 버티기' : '하루 넘기기';
+        next.style.background = left ? '#e5e8eb' : '#1b64da';
+        next.style.color = left ? '#191f28' : '#fff';
+        this.drawTasteChart();
+      }
+      drawTasteChart() {
+        const f = this.taste, box = document.querySelector('#firstRound .fr-chart');
+        if (!f || !box) return;
+        const now = TasteRound.play(f.series, f.trades, f.day);
+        box.innerHTML = FirstRound.chartSvg(f.series.slice(0, TASTE.HIST + f.day), Math.max(200, box.clientWidth), Math.max(90, box.clientHeight),
+          f.trades, false, TASTE, { at: TASTE.BUY_AT, avg: now.avg });
+      }
+      tradeTaste(type) {
+        const f = this.taste;
+        if (f.done || f.day >= TASTE.DAYS) return;
+        f.trades.push({ day: f.day, type });
+        aitHaptic('tap');
+        this.updateTaste();
+      }
+      nextTasteDay() {
+        const f = this.taste;
+        if (f.day < TASTE.DAYS) { f.day += 1; this.updateTaste(); return; }
+        if (!f.done) this.finishTaste();
+      }
+      finishTaste() {
+        const f = this.taste;
+        f.done = true;
+        this.markTasteSeen();
+        const end = (trades) => TasteRound.play(f.series, trades, TASTE.DAYS);
+        const me = end(f.trades), out = f.trades.findIndex(t => t.type === 'sell');
+        const before = out < 0 ? me : TasteRound.play(f.series, f.trades.slice(0, out), f.trades[out].day);
+        const K = crisisKind(f.trades.map(t => ({ day: t.day, type: t.type === 'half' ? 'part' : t.type === 'sell' ? 'out' : 'buy' })),
+          { cheaper: before.avg < f.series[TASTE.BUY_AT].c, gain: out >= 0 && before.price >= before.avg });
+        const row = (k, v) => `<div class="tr-row"><span>${k}</span><b style="color:${this.firstTone(v)}">${this.firstPct(v)}</b></div>`;
+        const root = document.getElementById('firstRound');
+        root.innerHTML = `
+          <div class="tr-top" style="background:${K.color}"><div style="font-size:16px;font-weight:600">내 선택은</div><h1 tabindex="-1">${K.name}</h1><p>${K.line}</p></div>
+          <div class="fr-chart"></div>
+          <div class="tr-box"><div style="font-size:16px;font-weight:700">다르게 했다면</div>${row('내 선택', me.ret)}${row('첫날 다 팔았다면', 0)}${row('그대로 버텼다면', end([]).ret)}${row('첫날 더 샀다면', end([{ day: 0, type: 'buy' }]).ret)}</div>
+          <p class="fr-note">매주 수요일, 이번 주 자산을 건 위기 판이 열려요.</p>
+          <div class="fr-btns" style="grid-template-columns:1fr;gap:8px"><button class="fr-btn" data-taste="leave" style="background:#1b64da;color:#fff">본게임 하러 가기</button>
+          <button class="fr-btn" data-taste="again" style="background:#ebf4ff;color:#1b64da">다른 차트로 다시 해 보기</button></div>`;
+        root.scrollTop = 0;
+        root.querySelector('h1').focus();
+        this.drawTasteChart();
+        aitLog('taste_done', { k: this.tasteK, kind: K.name, pct: +me.ret.toFixed(2) });
+      }
+      bindFirstRound() {
+        const actions = {
+          skip: () => this.skipFirstRound(), trade: () => this.tradeFirst(), next: () => this.nextFirstDay(),
+          again: () => this.showFirstRound(), leave: () => this.closeFirstRound(),
+          taste: () => this.showTaste()
+        };
+        document.getElementById('crisisWarn').addEventListener('click', (e) => {
+          const b = e.target.closest('[data-crisis]');
+          if (b) { if (b.dataset.crisis === 'go') this.startCrisis(); else this.closeCrisisWarn(); }
+        });
+        document.getElementById('firstRound').addEventListener('click', (e) => {
+          const b = e.target.closest('[data-first]');
+          if (b && this.first) { actions[b.dataset.first](); return; }
+          const t = e.target.closest('[data-taste]');
+          if (!t || !this.taste) return;
+          const k = t.dataset.taste;
+          if (k === 'next') this.nextTasteDay();
+          else if (k === 'again') this.showTaste();
+          else if (k === 'leave') this.closeFirstRound();
+          else this.tradeTaste(k);
+        });
+        window.addEventListener('resize', () => { this.drawFirstChart(); this.drawTasteChart(); });
+      }
+
+      // ---------------------------------------------------------- 본게임 기능 단계별로 열기
+      // learn: 끝낸 판 수(기능 여는 용도), tipsSeen: 설명을 본 단계
+      initLearn() {
+        const d = this.profile.data;
+        if (d.learn === undefined) {
+          // 이 기능이 생기기 전부터 하던 사람은 모두 열린 상태로
+          const played = d.tutSeen || d.mainCount || d.rounds.length || this.hasSave();
+          d.learn = played ? LEARN_ALL : 0;
+          d.tipsSeen = played ? UNLOCKS.length : 0;
+          this.profile.save();
+        }
+      }
+      // 지금 열려 있는 마지막 단계
+      learnLevel() {
+        const n = this.profile.data.learn || 0;
+        return UNLOCKS.filter(u => n >= u.after).length - 1;
+      }
+      isOpen(key) { return UNLOCKS.findIndex(u => u.key === key) <= this.learnLevel(); }
+      // 판을 시작할 때만 적용 (하는 도중에는 화면이 바뀌지 않음)
+      applyUnlocks() {
+        const scr = document.getElementById('gameScreen');
+        ['chart', 'order', 'credit'].forEach(k => scr.classList.toggle(`lock-${k}`, !this.isOpen(k)));
+        if (!this.isOpen('chart')) {
+          this.fullIndicators = this.fullIndicators || this.indicators;
+          this.indicators = { maList: [], volume: true };
+        } else if (this.fullIndicators) {
+          this.indicators = this.fullIndicators;
+          this.fullIndicators = null;
+        }
+        if (!this.isOpen('order')) { this.showBookMobile = false; this.miniBookOn = false; }
+        if (!this.isOpen('credit')) this.quickFund = this.fundType = 'cash';
+        this.quickSide = null;
+        this.renderQuickBar();
+        this.applyBookLayout();
+      }
+      // 판을 끝낼 때: 한 판 더한 뒤 결과 창에 보여 줄 한 줄을 돌려줌
+      advanceLearn() {
+        const d = this.profile.data, before = this.learnLevel();
+        if (before === UNLOCKS.length - 1) return '';
+        d.learn = (d.learn || 0) + 1;
+        this.profile.save();
+        const now = this.learnLevel();
+        if (now > before) {
+          aitLog('feature_open', { key: UNLOCKS[now].key });
+          return `다음 판부터 새 기능이 열려요: ${UNLOCKS[now].name}`;
+        }
+        const next = UNLOCKS[now + 1];
+        return `${next.after - d.learn}판 더 하면 열려요: ${next.name}`;
+      }
+      unlockAll() {
+        const d = this.profile.data;
+        d.learn = LEARN_ALL;
+        d.tipsSeen = UNLOCKS.length;
+        this.profile.save();
+        this.renderLobbyTab();
+        this.showToast('본게임 기능을 모두 열었어요. 다음 판부터 보여요.');
+      }
+      // 새 단계의 첫 판에서 한 번만 설명. 읽는 동안 시간은 멈춤
+      showUnlockTip() {
+        const d = this.profile.data, lv = this.learnLevel();
+        if ((d.tipsSeen || 0) > lv) return;
+        this.tip = UNLOCKS[lv];
+        if (!this.tipTarget()) { this.tip = null; return; }
+        this.coachPause = true;
+        this.stopAutoPlay();
+        document.getElementById('coachTitle').textContent = this.tip.title;
+        document.getElementById('coachText').textContent = this.tip.text;
+        document.getElementById('coach').classList.remove('hidden');
+        this.placeTip();
+        document.getElementById('coachOk').focus({ preventScroll: true });
+      }
+      closeTip() {
+        if (!this.tip) return;
+        const first = this.tip.key === 'basic';
+        this.profile.data.tipsSeen = UNLOCKS.indexOf(this.tip) + 1;
+        this.profile.save();
+        this.tip = null;
+        this.coachPause = false;
+        document.getElementById('coach').classList.add('hidden');
+        if (first) this.showToast('「다음 날」은 하루 건너뛰기, 「마감」은 이 판 끝내기예요.', 5000);
+      }
+      tipTarget() {
+        for (const sel of this.tip.target) {
+          const r = document.querySelector(sel).getBoundingClientRect();
+          if (r.width > 4 && r.height > 4) return r;
         }
         return null;
       }
-      startTutorial() {
-        if (this.hasSave()) { this.showToast('진행 중인 종목을 마감한 뒤 연습할 수 있어요.'); return; }
-        const spec = this.pickTutorialSpec();
-        if (!spec) return;
-        this.tut = { started: false, step: 0 };
-        this.startMode('tutorial', { spec });
-      }
-      coachTarget(step) {
-        const wide = window.matchMedia('(min-width: 768px)').matches;
-        for (const sel of step.t) {
-          const el = document.querySelector(sel);
-          if (!el) continue;
-          const r = el.getBoundingClientRect();
-          if (r.width > 4 && r.height > 4 && getComputedStyle(el).display !== 'none') return { el, r, wide };
-        }
-        return { el: null, r: null, wide };
-      }
-      coachRun(i) {
-        clearInterval(this.coachPoll);
-        const step = TUT_STEPS[i];
-        if (!step || !this.tut) { this.coachClose(); return; }
-        this.tut.step = i;
-        const tg = this.coachTarget(step);
-        if (step.t.length && !tg.el) { this.coachRun(i + 1); return; } // 화면에 없으면 다음으로
-        // 직접 해 보는 단계에서 이미 조건이 맞으면 건너뜀
-        if (step.act === 'buy' && this.qty > 0) { this.coachRun(i + 1); return; }
-        if (step.act === 'sell' && this.qty === 0 && (this.roundTrades || []).some(t => (t.pnl !== null && t.type !== '마감청산'))) { this.coachRun(i + 1); return; }
-        this.coachPause = !step.run && !step.last;
-        if (this.coachPause) this.stopAutoPlay();
-        document.getElementById('tutEndChip').classList.add('hidden');
-        const box = document.getElementById('coach');
-        box.classList.remove('hidden');
-        document.getElementById('coachBlock').classList.toggle('hidden', !!step.act);
-        document.getElementById('coachStep').textContent = `${i + 1} / ${TUT_STEPS.length}`;
-        if (step.act === 'sell') { this.quickSide = null; this.renderQuickBar(); }
-        document.getElementById('coachQuit').classList.toggle('hidden', !!step.last);
-        document.getElementById('coachText').innerHTML = tg.wide && step.textWide ? step.textWide : step.text;
-        const btns = document.getElementById('coachBtns');
-        if (step.end) {
-          btns.innerHTML = `<button data-coach="more" class="h-10 px-3 rounded-[12px] bg-[#f2f4f6] text-[#4e5968] text-xs font-extrabold cursor-pointer">더 해 볼게요</button>
-            <button data-coach="finish" class="h-10 px-3 rounded-[12px] bg-[#3182f6] text-white text-xs font-extrabold cursor-pointer">바로 결과 보기</button>`;
-        } else if (step.act) {
-          btns.innerHTML = `<span class="text-[0.6875rem] font-bold text-[#8b95a1]">직접 해 보면 다음으로 넘어가요</span>`;
-        } else {
-          btns.innerHTML = `<button data-coach="next" class="h-10 px-4 rounded-[12px] bg-[#3182f6] text-white text-xs font-extrabold cursor-pointer">${step.last ? '확인' : '다음'}</button>`;
-        }
-        this.coachPlace();
-        if (step.act) {
-          this.coachPoll = setInterval(() => {
-            this.coachPlace();
-            const ok = step.act === 'buy' ? this.qty > 0 : (this.qty === 0 && (this.roundTrades || []).some(t => (t.pnl !== null && t.type !== '마감청산')));
-            if (ok) { clearInterval(this.coachPoll); setTimeout(() => this.coachRun(i + 1), 500); }
-            if (this.roundFinished) { clearInterval(this.coachPoll); }
-          }, 300);
-        }
-      }
-      coachPlace() {
-        if (!this.tut) return;
-        const step = TUT_STEPS[this.tut.step];
-        if (!step) return;
-        const tg = this.coachTarget(step);
+      placeTip() {
+        const r = this.tip && this.tipTarget();
+        if (!r) return;
         const hole = document.getElementById('coachHole');
         const bub = document.getElementById('coachBubble');
         const vw = window.innerWidth, vh = window.innerHeight;
         const bw = Math.min(300, vw - 24);
-        if (!tg.r) {
-          hole.style.cssText += `;left:${vw / 2}px;top:${vh / 2}px;width:0px;height:0px;`;
-          bub.style.left = `${(vw - bw) / 2}px`;
-          bub.style.top = `${vh / 2 - 90}px`;
-          return;
-        }
-        const pad = step.pad || 6, r = tg.r;
+        const pad = 6;
         const L = Math.max(4, r.left - pad), T = Math.max(4, r.top - pad);
         const W = Math.min(vw - 8, r.width + pad * 2), H = Math.min(vh - 8, r.height + pad * 2);
         Object.assign(hole.style, { left: `${L}px`, top: `${T}px`, width: `${W}px`, height: `${H}px` });
@@ -6903,64 +7492,14 @@
         bub.style.left = `${left}px`;
         bub.style.top = `${top}px`;
       }
-      coachClose() {
-        clearInterval(this.coachPoll);
-        this.coachPause = false;
-        document.getElementById('coach').classList.add('hidden');
-        document.getElementById('tutEndChip').classList.add('hidden');
-      }
-      coachAction(kind) {
-        if (!this.tut) return;
-        const i = this.tut.step;
-        if (kind === 'next') {
-          if (TUT_STEPS[i] && TUT_STEPS[i].last) { this.coachClose(); return; }
-          this.coachRun(i + 1);
-        } else if (kind === 'more') {
-          this.coachClose();
-          document.getElementById('tutEndChip').classList.remove('hidden');
-        } else if (kind === 'finish') {
-          this.coachClose();
-          this.finishRound();
-        } else if (kind === 'quit') {
-          this.coachClose();
-          this.tut = null;
-          this.profile.data.tutSeen = true;
-          this.profile.save();
-          if (this.mode && this.mode.key === 'tutorial' && !this.roundFinished) { this.roundFinished = true; this.showLobby(); }
-        }
-      }
-      bindTutorial() {
-        document.getElementById('tutNextBtn').addEventListener('click', () => {
-          if (this.tutSlide < TUT_INTRO.length - 1) { this.tutSlide += 1; this.renderTutSlide(); return; }
-          this.closeTutIntro();
-          this.startTutorial();
-        });
-        document.getElementById('tutSkipBtn').addEventListener('click', () => this.closeTutIntro());
-        document.getElementById('coach').addEventListener('click', (e) => {
-          const b = e.target.closest('[data-coach]');
-          if (b) { this.coachAction(b.dataset.coach); return; }
-          if (e.target.id === 'coachQuit') { this.coachAction('quit'); return; }
-          if (e.target.id === 'coachBlock') {
-            const st = this.tut && TUT_STEPS[this.tut.step];
-            if (st && !st.end && !st.act && !st.last) this.coachAction('next');
-          }
-        });
-        document.getElementById('tutEndChip').addEventListener('click', () => {
-          document.getElementById('tutEndChip').classList.add('hidden');
-          this.finishRound();
-        });
-        window.addEventListener('resize', () => this.coachPlace());
+      bindTip() {
+        document.getElementById('coachOk').addEventListener('click', () => this.closeTip());
+        window.addEventListener('resize', () => this.placeTip());
       }
 
-      // 게임 화면에서 로비로 (연습 판은 저장 없이 종료)
+      // 게임 화면에서 로비로
       leaveGame() {
-        if (this.mode && this.mode.key === 'tutorial') {
-          this.coachClose();
-          this.tut = null;
-          this.roundFinished = true;
-        } else {
-          this.saveGame();
-        }
+        this.saveGame();
         this.showLobby();
       }
 
@@ -7056,8 +7595,9 @@
         const hide = (id) => document.getElementById(id).classList.add('hidden');
         if (open('exitConfirm')) { hide('exitConfirm'); return; }
         if (open('adModal')) { if (this.adResolve) this.adResolve(false); return; }
-        if (open('tutIntro')) { this.closeTutIntro(); return; }
-        if (open('coach')) { this.coachAction('quit'); return; }
+        if (open('firstRound')) { if (this.taste || this.first.done) this.closeFirstRound(); else this.skipFirstRound(); return; }
+        if (open('crisisWarn')) { this.closeCrisisWarn(); return; }
+        if (open('coach')) { this.closeTip(); return; }
         if (open('levelModal')) { hide('levelModal'); return; }
         if (open('styleModal')) { hide('styleModal'); return; }
         if (open('resultModal')) { hide('resultModal'); this.showLobby(); return; }
@@ -7247,7 +7787,8 @@
             document.getElementById(this.lobbyTab === 'home' ? 'lobbyMain' : 'lobbyPageScroll').scrollTop = 0;
             return;
           }
-          if (e.target.closest('[data-tut-replay]')) { this.showTutIntro(); return; }
+          if (e.target.closest('[data-first-replay]')) { this.showFirstRound(); return; }
+          if (e.target.closest('[data-unlock-all]')) { this.unlockAll(); return; }
           if (e.target.closest('[data-toss-rank]')) { this.openTossRank(); return; }
           const hi = e.target.closest('[data-hist]');
           if (hi) { this.histOpen = this.histOpen === hi.dataset.hist ? null : hi.dataset.hist; this.renderLobbyTab(); return; }
@@ -7452,7 +7993,6 @@
         // 가운데 결과 창 버튼
         document.getElementById('endExitBtn').addEventListener('click', () => {
           document.getElementById('endModal').classList.add('hidden');
-          if (this.mode && this.mode.key === 'tutorial') { this.coachClose(); this.tut = null; }
           this.showLobby();
         });
         // 뜸 들이는 동안 누르면 바로 공개 (직전 연타로 넘어가지 않게 0.4초 뒤부터)
@@ -7470,15 +8010,6 @@
             this.endAdMore = false;
           }
           document.getElementById('endModal').classList.add('hidden');
-          if (this.mode.key === 'tutorial') {
-            this.coachClose();
-            this.tut = null;
-            this.showLobby();
-            this.lobbyTab = 'home';
-            this.renderLobbyTab();
-            this.showToast('이제 진짜 게임이에요. 2,000만 원으로 시작해요!');
-            return;
-          }
           const scalp = this.mode.key === 'scalp';
           this.showLobby();
           if (scalp) this.startScalp(); else this.startMain();
@@ -7653,6 +8184,7 @@
       appBooting = true;
       const boot = () => {
         if (!window.chartTraderApp) window.chartTraderApp = new ChartTraderApp();
+        if (window.chartTraderApp.crisisDue()) window.chartTraderApp.showCrisisWarn();
         loadUserKey();
         aitLog('app_open', {});
         setTimeout(() => { try { window.chartTraderApp.initHomeBanner(); } catch (e) {} }, 1500);
